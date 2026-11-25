@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "b b",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "immortalers_delight:stripped_travastruggler_log"
+    },
+    "b": {
+      "item": "immortalers_delight:travaplank"
+    }
+  },
+  "result": {
+    "item": "immortalers_delight:travastruggler_cabinet",
+    "count": 1
+  }
+}

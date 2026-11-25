@@ -159,6 +159,12 @@ public class ImmortalersDelightItems {
     public static final RegistryObject<Item> NO_BURNING_FIRE;
     @ItemData(zhCn = "刺魂针",model = ItemData.ModelType.CUSTOM,group = NOT)
     public static final RegistryObject<Item> SOUL_SWORD;
+    @ItemData(zhCn = "戾怒之断",enUs = "Wrathcleaver",model = ItemData.ModelType.CUSTOM,group = NOT)
+    public static final RegistryObject<Item> HATRED_FIRE_GREATSWORD;
+    @ItemData(zhCn = "执迷之刺",enUs = "Obsesspierce",model = ItemData.ModelType.CUSTOM,group = NOT)
+    public static final RegistryObject<Item> HATRED_FIRE_ESTOC;
+    @ItemData(zhCn = "迷惘之舞",enUs = "Delirtwirl",model = ItemData.ModelType.CUSTOM,group = NOT)
+    public static final RegistryObject<Item> HATRED_FIRE_DUAL_TIPPED_SPEAR;
 
     /*合成材料*/
     @ItemData(zhCn = "金丝织缕")
@@ -1155,6 +1161,10 @@ public class ImmortalersDelightItems {
 
     @ItemData(zhCn = "通天橱柜", model = ItemData.ModelType.BLOCK,group = OFF_MAIN)
     public static final RegistryObject<Item> TRAVASTRUGGLER_CABINET;
+    @ItemData(zhCn = "灵魂砖块",model = ItemData.ModelType.BLOCK,group = OFF_MAIN)
+    public static final RegistryObject<Item> SOUL_BRICKS;
+    @ItemData(zhCn = "灵魂陶瓦",model = ItemData.ModelType.BLOCK,group = OFF_MAIN)
+    public static final RegistryObject<Item> SOUL_TERRACOTTA;
 
 
     static {
@@ -1902,14 +1912,19 @@ public class ImmortalersDelightItems {
                 new RepeatingCrossbowItem((new Item.Properties()).stacksTo(1).durability(465)));
         SPOON = registerWithTab("spoon",()->
                 new SpoonItem(ImmortalersDelightBlocks.UNFINISHED_TANGYUAN.get(), (new Item.Properties()).durability(64)));
-        //隐藏
+        //隐藏3
         SEALED_ANCIENT_RATIONS = register("sealed_ancient_rations",()->
                 new PowerfulAbleFoodItem(new Item.Properties().food(ImmortalersDelightFoodProperties.SEALED_ANCIENT_RATIONS),ImmortalersDelightFoodProperties.SEALED_ANCIENT_RATIONS_POWERED,true,false));
         ANCIENT_NECTAR_JELLY = register("ancient_nectar_jelly",()->
                 new NectarJellyLikeItem((new Item.Properties()).stacksTo(1).durability(465)));
         SOUL_SWORD = register("soul_sword",()->
             new SoulSwordItem((new Item.Properties()).durability(250)));
-
+        HATRED_FIRE_GREATSWORD = register("hatred_fire_greatsword",()->
+                new SoulSwordItem((new Item.Properties()).durability(250)));
+        HATRED_FIRE_ESTOC = register("hatred_fire_estoc",()->
+                new SoulSwordItem((new Item.Properties()).durability(250)));
+        HATRED_FIRE_DUAL_TIPPED_SPEAR = register("hatred_fire_dual_tipped_spear",()->
+                new SoulSwordItem((new Item.Properties()).durability(250)));
         /*
         火把花相关物品
         */
@@ -2316,12 +2331,12 @@ public class ImmortalersDelightItems {
         ABC_LAVA_GLACIER = block(ImmortalersDelightBlocks.ABC_LAVA_GLACIER);
 
         ABC_LAVA_GLACIER_SLICE = registerWithTab("abc_lava_glacier_slice",()->
-                new PieBoostFoodItem(bowlFoodItem(ImmortalersDelightFoodProperties.ABC_LAVA_GLACIER_SLICE),true,false));
+                new PieBoostFoodItem(bowlFoodItem(ImmortalersDelightFoodProperties.ABC_LAVA_GLACIER_SLICE),false,false,14));
 
         SEXTLOTUS_BASQUE_CHEESECAKE = block(ImmortalersDelightBlocks.SEXTLOTUS_BASQUE_CHEESECAKE);
 
         SEXTLOTUS_BASQUE_CHEESECAKE_SLICE = registerWithTab("sextlotus_basque_cheesecake_slice",()->
-                new PieBoostFoodItem(bowlFoodItem(ImmortalersDelightFoodProperties.SEXTLOTUS_BASQUE_CHEESECAKE_SLICE),true,true));
+                new PieBoostFoodItem(bowlFoodItem(ImmortalersDelightFoodProperties.SEXTLOTUS_BASQUE_CHEESECAKE_SLICE),false,true,14));
 
         BAKA_SANDWICH = registerWithTab("baka_sandwich",()->
                 new BakaArmor(ImmortalersArmorMaterials.BAKA,ArmorItem.Type.HELMET,fantasticItem(Rarity.RARE)));
@@ -2380,6 +2395,8 @@ public class ImmortalersDelightItems {
         HOT_SPRING_BUCKET = registerWithTab("hot_spring_bucket",()->new ImmortalersBucketItem(ImmortalersDelightFluids.HOT_SPRING,new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
         HATRED_FIRE = block(ImmortalersDelightBlocks.HATRED_FIRE);
         TRAVASTRUGGLER_CABINET = block(ImmortalersDelightBlocks.TRAVASTRUGGLER_CABINET);
+        SOUL_BRICKS = block(ImmortalersDelightBlocks.SOUL_BRICKS);
+        SOUL_TERRACOTTA = block(ImmortalersDelightBlocks.SOUL_TERRACOTTA);
 
     }
 

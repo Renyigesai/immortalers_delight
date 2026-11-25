@@ -2,13 +2,13 @@ package com.renyigesai.immortalers_delight.client.renderer.special_item;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
 import net.minecraft.client.renderer.RenderType;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.client.renderer.ModRenderTypes;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
@@ -25,9 +25,15 @@ public class LightsaberItemRenderer extends BlockEntityWithoutLevelRenderer {
     // 单例模式
     public static final LightsaberItemRenderer INSTANCE = new LightsaberItemRenderer();
 
-    // 假设这是光刃的模型位置（需在客户端模型加载事件中注册）
-    public static final ModelResourceLocation BLADE_MODEL_LOC =
+    // 光刃的模型位置（需在客户端模型加载事件中注册）
+    public static final ModelResourceLocation SOUL_SWORD_MODEL_LOC =
             new ModelResourceLocation(new ResourceLocation(ImmortalersDelightMod.MODID, "soul_sword_light"), "inventory");
+    public static final ModelResourceLocation HATRED_FIRE_GREATSWORD_MODEL_LOC =
+            new ModelResourceLocation(new ResourceLocation(ImmortalersDelightMod.MODID, "hatred_fire_greatsword_light"), "inventory");
+    public static final ModelResourceLocation HATRED_FIRE_ESTOC_MODEL_LOC =
+            new ModelResourceLocation(new ResourceLocation(ImmortalersDelightMod.MODID, "hatred_fire_estoc_light"), "inventory");
+    public static final ModelResourceLocation HATRED_FIRE_DUAL_TIPPED_SPEAR_MODEL_LOC =
+            new ModelResourceLocation(new ResourceLocation(ImmortalersDelightMod.MODID, "hatred_fire_dual_tipped_spear_light"), "inventory");
     // 光刃绑定的纯色/光效贴图位置
     public static final ResourceLocation BLADE_TEXTURE =
             new ResourceLocation(ImmortalersDelightMod.MODID, "textures/item/soul_sword.png");
@@ -54,14 +60,18 @@ public class LightsaberItemRenderer extends BlockEntityWithoutLevelRenderer {
         // -------------------------------------------------------------
         // 3. 核心步骤：渲染光刃能量体
         // -------------------------------------------------------------
-        BakedModel bladeModel = mc.getModelManager().getModel(BLADE_MODEL_LOC);
+        BakedModel bladeModel = mc.getModelManager().getMissingModel();
+        if (stack.is(ImmortalersDelightItems.SOUL_SWORD.get()))bladeModel = mc.getModelManager().getModel(SOUL_SWORD_MODEL_LOC);
+        if (stack.is(ImmortalersDelightItems.HATRED_FIRE_GREATSWORD.get()))bladeModel = mc.getModelManager().getModel(HATRED_FIRE_GREATSWORD_MODEL_LOC);
+        if (stack.is(ImmortalersDelightItems.HATRED_FIRE_ESTOC.get()))bladeModel = mc.getModelManager().getModel(HATRED_FIRE_ESTOC_MODEL_LOC);
+        if (stack.is(ImmortalersDelightItems.HATRED_FIRE_DUAL_TIPPED_SPEAR.get()))bladeModel = mc.getModelManager().getModel(HATRED_FIRE_DUAL_TIPPED_SPEAR_MODEL_LOC);
 //        BakedModel missingModel = mc.getModelManager().getMissingModel();
 
 //        if (bladeModel == missingModel) {
-//            ImmortalersDelightMod.LOGGER.error("【模型加载失败】BLADE_MODEL_LOC 匹配失败，获取到了兜底方块！当前查询标识: {}", BLADE_MODEL_LOC);
+//            ImmortalersDelightMod.LOGGER.error("【模型加载失败】SOUL_SWORD_MODEL_LOC 匹配失败，获取到了兜底方块！当前查询标识: {}", SOUL_SWORD_MODEL_LOC);
 //        } else {
 //            ImmortalersDelightMod.LOGGER.info("【模型加载成功】成功获取光刃模型: {}, 包含网格面数量: {}",
-//                    BLADE_MODEL_LOC, bladeModel.getQuads(null, null, mc.level.random).size());
+//                    SOUL_SWORD_MODEL_LOC, bladeModel.getQuads(null, null, mc.level.random).size());
 //        }
         // 获取自定义的 RenderType 并取得对应的 VertexConsumer
 

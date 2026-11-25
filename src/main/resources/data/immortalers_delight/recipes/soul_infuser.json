@@ -2,22 +2,22 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "abc",
-    "dad",
-    "eae"
+    "aba",
+    "cdc",
+    "ede"
   ],
   "key": {
     "a": {
-      "item": "minecraft:netherite_upgrade_smithing_template"
+      "item": "immortalers_delight:soul_bricks"
     },
     "b": {
       "item": "minecraft:soul_soil"
     },
     "c": {
-      "item": "minecraft:rib_armor_trim_smithing_template"
+      "item": "minecraft:netherite_scrap"
     },
     "d": {
-      "item": "minecraft:netherite_scrap"
+      "item": "immortalers_delight:soul_terracotta"
     },
     "e": {
       "item": "minecraft:nether_bricks"

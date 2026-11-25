@@ -212,7 +212,7 @@ public class SoulInfuserBlockEntity extends BaseContainerBlockEntity {
                 entity.actions.endFighting();
                 entity.charge=0;
                 //利用方块状态同步到客户端，动画状态切换为无动画
-                level.setBlockAndUpdate(pos, state.setValue(SoulInfuserBlock.AGE,SoulInfuserAttackHelper.ID_NONE));
+                level.setBlockAndUpdate(pos, state.setValue(SoulInfuserBlock.AGE,SoulInfuserAttackHelper.ID_NONE).setValue(SoulInfuserBlock.LIT,false).setValue(SoulInfuserBlock.FILLING,false));
                 setChanged(level, pos, state);
             }
             return;

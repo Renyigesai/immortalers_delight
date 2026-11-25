@@ -210,4 +210,20 @@ public class ImmortalersDelightEntities {
                     .clientTrackingRange(8)
                     .build("focused_soul"));
 
+    public static final RegistryObject<EntityType<FireMonolithEntity>> SHADOW_OF_REVENANT =
+            ENTITY_TYPES.register("shadow_of_revenant", () -> EntityType.Builder.<FireMonolithEntity>of(FireMonolithEntity::new, MobCategory.MONSTER)
+                    .sized(1.0f, 3.0f).build("shadow_of_revenant"));
+
+    public static final RegistryObject<EntityType<EphemoceraEntity>> EPHEMOCERA =
+            ENTITY_TYPES.register("ephemocera", () -> EntityType.Builder.<EphemoceraEntity>of(EphemoceraEntity::new, MobCategory.MONSTER)
+                    .sized(1.0f, 3.0f).build("ephemocera"));
+
+    public static final RegistryObject<EntityType<SoulFireBombEntity>> SOUL_FIRE_BOMB =
+            ENTITY_TYPES.register("soul_fire_bomb", () -> EntityType.Builder.<SoulFireBombEntity>of(SoulFireBombEntity::new, MobCategory.MISC)
+                    .sized(0.875F, 0.875F)
+                    .clientTrackingRange(4)
+                    .updateInterval(10)
+                    .build("soul_fire_bomb"));
+
+
 }

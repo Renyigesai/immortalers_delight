@@ -21,6 +21,7 @@ public class ImmortalersDelightEntityAttributes {
         event.put(ImmortalersDelightEntities.XIA_PIECES.get(), PiecesHitboxEntity.createPiecesAttributes().build());
         event.put(ImmortalersDelightEntities.HIJACKED_SOUL_INFUSER.get(), SoulInfuserEntity.createAttributes().build());
         event.put(ImmortalersDelightEntities.FOCUSED_SOUL.get(), SoulInfuserTargetEntity.createAttributes().build());
-
+        event.put(ImmortalersDelightEntities.SHADOW_OF_REVENANT.get(), FireMonolithEntity.createAttributes().build());
+        event.put(ImmortalersDelightEntities.EPHEMOCERA.get(), EphemoceraEntity.createAttributes().build());
     }
 }

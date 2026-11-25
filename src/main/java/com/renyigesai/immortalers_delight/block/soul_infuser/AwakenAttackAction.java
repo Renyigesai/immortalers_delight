@@ -125,7 +125,6 @@ public class AwakenAttackAction extends SoulInfuserAttackAction {
     @Override
     public void animationTick() {
 
-        System.out.println("出场爆炸的客户端tick");
         int animationTime = this.attackHelper.getAnimationTime();
         BlockPos pos = this.attackHelper.getBlockPos();
         if (this.attackHelper.level() == null) return;
@@ -147,8 +146,8 @@ public class AwakenAttackAction extends SoulInfuserAttackAction {
             ParticleOptions circleTwinkle2 = new CircleTwinkleParticleOption(9);
             ParticleOptions twinkle2 = new TwinkleParticleOption(11);
             ParticleOptions soul_fire = ParticleTypes.SONIC_BOOM;
-            level.addParticle(twinkle,center.x(),center.y() - 3,center.z(),0,0,0);
-            level.addParticle(circleTwinkle,center.x(),center.y() - 3,center.z(),0,0,0);
+            level.addParticle(twinkle,center.x(),center.y() - 8,center.z(),0,0,0);
+            level.addParticle(circleTwinkle,center.x(),center.y() - 8,center.z(),0,0,0);
             level.addParticle(twinkle2,center.x(),center.y() + 1,center.z(),0,0,0);
             level.addParticle(circleTwinkle2,center.x(),center.y() + 1,center.z(),0,0,0);
             float dx = level.getRandom().nextFloat() * 8 - 4;
@@ -209,6 +208,10 @@ public class AwakenAttackAction extends SoulInfuserAttackAction {
             );
             level.addParticle(ParticleTypes.EXPLOSION_EMITTER, targetPos.x, targetPos.y, targetPos.z, 0.5, 0.5, 0.5);
             count++;
+            for (int i = 0;i <= 4;i++) {
+                ParticleOptions twinkle = new TwinkleParticleOption(-165);
+                level.addParticle(twinkle,center.x(),center.y() - 8,center.z(),0,0,0);
+            }
         } while (count <= 8);
     }
 

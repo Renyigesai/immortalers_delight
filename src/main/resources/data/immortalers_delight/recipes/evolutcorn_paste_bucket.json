@@ -1,6 +1,5 @@
-
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "immortalers_delight:crafting_shapeless_consume_bucket",
   "category": "misc",
   "ingredients": [
     {

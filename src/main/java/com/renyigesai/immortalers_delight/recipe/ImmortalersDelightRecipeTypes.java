@@ -18,6 +18,7 @@ public class ImmortalersDelightRecipeTypes {
     public static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, ImmortalersDelightMod.MODID);
     public static final DeferredRegister<RecipeType<?>> RECIPE_TYPE = DeferredRegister.create(ForgeRegistries.RECIPE_TYPES, ImmortalersDelightMod.MODID);
     public static RegistryObject<RecipeSerializer<BreadJamRecipe>> BREAD_JAM_RECIPE;
+    public static RegistryObject<RecipeSerializer<BreadJamRecipe>> CONSUME_BUCKET_SHAPELESS;
 
     @SuppressWarnings("removal")
     @SubscribeEvent
@@ -40,6 +41,7 @@ public class ImmortalersDelightRecipeTypes {
             RECIPE_TYPE.register(SoulInfuserRecipe.Type.ID,() ->SoulInfuserRecipe.Type.INSTANCE);
             BREAD_JAM_RECIPE = SERIALIZERS.register("crafting_special_bread_jam",
                     () -> new SimpleCraftingRecipeSerializer<>(BreadJamRecipe::new));
+            SERIALIZERS.register("crafting_shapeless_consume_bucket", ConsumeBucketShapelessRecipe.Serializer::new);
         });
     }
 }

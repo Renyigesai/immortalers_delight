@@ -65,20 +65,6 @@ public class MochaAobaItem extends EnchantAbleFoodItem {
             items = getItemsFromTagKey(tagkey);
             if (items.contains(stack.getItem())) {
                 eatAll(stack,entity);
-            } else if (DifficultyModeUtil.isPowerBattleMode()) {
-                //超凡模式下也适用于甜点
-                resourcelocation = new ResourceLocation("farmersdelight","sweets");
-                tagkey = TagKey.create(Registries.ITEM, resourcelocation);
-                //遍历可能存在的农夫乐事甜品标签（旧版不存在）
-                items = getItemsFromTagKey(tagkey);
-                if (items.contains(stack.getItem())) {
-                    eatAll(stack,entity);
-                } else {
-                    //如果这标签查不到（大概率说明是1.2乐事），启用备用方案，查千古的本地备份
-                    if (stack.is(ImmortalersDelightTags.Items.FA_SWEETS)) {
-                        eatAll(stack,entity);
-                    }
-                }
             }
         }
     }

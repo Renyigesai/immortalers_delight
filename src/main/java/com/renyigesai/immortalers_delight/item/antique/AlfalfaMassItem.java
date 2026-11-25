@@ -14,7 +14,7 @@ import net.minecraftforge.fml.common.Mod;
 
 public class AlfalfaMassItem extends AbstractAntiqueItem {
     public AlfalfaMassItem() {
-        super(new Item.Properties().stacksTo(1));
+        super(new Item.Properties().stacksTo(1),true);
     }
 
     @Override

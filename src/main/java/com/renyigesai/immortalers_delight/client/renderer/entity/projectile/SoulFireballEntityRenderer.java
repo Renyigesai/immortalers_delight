@@ -62,13 +62,16 @@ public class SoulFireballEntityRenderer extends EntityRenderer<SoulFireballEntit
         this.model.setupAnim(pPartialTicks,0,180,0, -8,0);
         this.model.renderToBuffer(pPoseStack, vertexconsumer, pPackedLight, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
 
-        pPoseStack.mulPose(Axis.XP.rotationDegrees(-90));
-        pPoseStack.translate(-0.5D, 0.25D, -0.75D);
-        pPoseStack.scale(0.99F, 0.99F, 0.99F);
-        //渲染一个方块模型
-        BlockRenderDispatcher blockRenderDispatcher = Minecraft.getInstance().getBlockRenderer();
-        BlockState state = ImmortalersDelightBlocks.OBSIDIAN_WALNUT.get().defaultBlockState().setValue(BlockStateProperties.AGE_7,6);
-        blockRenderDispatcher.renderSingleBlock(state,pPoseStack,pBuffer,pPackedLight,OverlayTexture.NO_OVERLAY);
+        if (pEntity.isLaunched()) {
+            pPoseStack.mulPose(Axis.XP.rotationDegrees(-90));
+            pPoseStack.translate(-0.5D, 0.25D, -0.75D);
+            pPoseStack.scale(0.99F, 0.99F, 0.99F);
+            //渲染一个方块模型
+            BlockRenderDispatcher blockRenderDispatcher = Minecraft.getInstance().getBlockRenderer();
+            BlockState state = ImmortalersDelightBlocks.OBSIDIAN_WALNUT.get().defaultBlockState().setValue(BlockStateProperties.AGE_7,6);
+            blockRenderDispatcher.renderSingleBlock(state,pPoseStack,pBuffer,pPackedLight,OverlayTexture.NO_OVERLAY);
+        }
+
 //        ItemRenderer itemRenderer = Minecraft.getInstance().getItemRenderer();
 //        ItemStack stack = pEntity.getTridentItem();
 //        pPoseStack.mulPose(Axis.YP.rotationDegrees(90.0F)); // 示例：绕X轴旋转90度

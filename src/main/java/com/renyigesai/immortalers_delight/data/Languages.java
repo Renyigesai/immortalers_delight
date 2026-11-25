@@ -261,6 +261,10 @@ public class Languages extends LanguageProvider {
         createTooltip(IS_COLORFUL + "ice_and_fire_cream", "将[冻结吧！]效果转换为[燃起来了！]效果", "Change your [Let it Freeze!] effect to [Warm Current Surges]");
         createTooltip(IS_COLORFUL + "rough_sandwich","可以喂食其他生物，令其获得的[洪荒之力]更加强大","Feedable to other mobs, and makes then next gained [Prehistoric Powers] stronger.");
         createTooltip("antique","佩戴时：","When wearing:");
+        add("immortalers_delight.tooltip.no_burning_fire","When wearing:Ignore fire, but weak in water.","佩戴时：免疫火焰，但在水中变得迟缓而虚弱");
+        add("immortalers_delight.tooltip.alfalfa_mass","When wearing:+20% heal","佩戴时：+20%治疗量");
+        createTooltip(IS_COLORFUL + "abc_lava_glacier_slice", "你食用的下一个派或蛋糕的效果时间翻倍", "The pie or cake you next eat will have double time Effects.");
+        createTooltip(IS_COLORFUL + "sextlotus_basque_cheesecake_slice", "你食用的下一个派或蛋糕的效果等级+1", "The pie or cake you next eat will have +1 level Effects.");
 
         createTooltip("bread_jam.toppings", "加料 (%s/%s)：", "Applied Toppings (%s/%s): ");
 
@@ -325,6 +329,8 @@ public class Languages extends LanguageProvider {
         createContainer("enchantal_cooler","Enchantal Cooler","魔凝机");
         createContainer("hot_spring","Grudge Spring","怨泉");
         createContainer("antique_bag","Antique Bag","古物包");
+        createContainer("soul_infuser","Soul Fryer","灵魂炸锅");
+        createContainer("large_cabinet","Travastruggler Cabinet","通天橱柜");
         add("emi.category.immortalers_delight.enchantal_cooler", "Enchantal Cooler", "魔凝机");
         add("emi.category.immortalers_delight.hot_spring", "Grudge Spring", "怨泉");
     }
@@ -480,7 +486,9 @@ public class Languages extends LanguageProvider {
     }
 
     private void addEntitys(){
-        createEntity(ImmortalersDelightEntities.SKELVERFISH_THRASHER.get(),"Skelverfish Thrasher");
+        createEntity(ImmortalersDelightEntities.SKELVERFISH_AMBUSHER.get(), "匿伏骷蛊");
+        createEntity(ImmortalersDelightEntities.SKELVERFISH_BOMBER.get(), "高能骷蛊");
+        createEntity(ImmortalersDelightEntities.SKELVERFISH_THRASHER.get(),"重击骷蛊");
         createEntity(ImmortalersDelightEntities.SCAVENGER.get(),"拼凑者");
         createEntity(ImmortalersDelightEntities.ANCIENT_MECHANISM_COMMANDER.get(),"古械统领");
         createEntity(ImmortalersDelightEntities.BASE_EFFECT_CLOUD.get(),"区域效果云");
@@ -488,7 +496,18 @@ public class Languages extends LanguageProvider {
         createEntity(ImmortalersDelightEntities.GAS_EFFECT_CLOUD.get(), "绯烬尘霾");
         createEntity(ImmortalersDelightEntities.WARPED_LAUREL_HITBOX.get(), "下界咒焰");
         createEntity(ImmortalersDelightEntities.KI_BLAST.get(),"气功波");
-        createEntity(ImmortalersDelightEntities.MOON_ARROW_HITBOX.get(), "邪月之触");
+        createEntity(ImmortalersDelightEntities.XIA_PIECES.get(), "[瑕]");
+        createEntity(ImmortalersDelightEntities.BLACK_PIECES.get(), "黑子");
+        createEntity(ImmortalersDelightEntities.WHITE_PIECES.get(), "白子");
+        createEntity(ImmortalersDelightEntities.SOUL_FIREBALL.get(), "魂火束");
+        createEntity(ImmortalersDelightEntities.COLLECTIVE_SOUL_BOLT.get(), "魂聚束");
+        createEntity(ImmortalersDelightEntities.SOUL_FIRE_HITBOX.get(), "魂火喷涌");
+        createEntity(ImmortalersDelightEntities.HATREDFIRE_BOLT.get(), "恨火束");
+        createEntity(ImmortalersDelightEntities.HATREDFIRE_HITBOX.get(), "恨火簇");
+        createEntity(ImmortalersDelightEntities.HIJACKED_SOUL_INFUSER.get(), "众魂之恶意");
+        createEntity(ImmortalersDelightEntities.FOCUSED_SOUL.get(), "聚焦魂灵");
+        createEntity(ImmortalersDelightEntities.SHADOW_OF_REVENANT.get(), "魂灵之影");
+        createEntity(ImmortalersDelightEntities.EPHEMOCERA.get(), "蜉脂虫");
         createEntity("himekaido","Himekaido Boat","姬海棠木船");
         createEntity("himekaido.chest_boat","Himekaido Boat","姬海棠木运输船");
         createEntity("ancient_wood","Ancient Wood Boat","古木船");
@@ -503,6 +522,7 @@ public class Languages extends LanguageProvider {
         createMessage("effect.stun","You're reeling!","你头晕目眩！");
         createMessage("effect.freeze","You're freezing up!","你要冻僵了！");
         createMessage("effect.kuuvahki","The moonlight stings you!","月光刺痛了你！");
+        createMessage("soul_infuser.need_filling","You need a soul sand or soul dirt to fill it.","需要填充 灵魂沙 或 灵魂土");
         createMessage("soul_infuser.warming","Warning: Soul Agitation has reached a dangerous threshold!","警告：灵魂躁动达到危险值！");
 
     }

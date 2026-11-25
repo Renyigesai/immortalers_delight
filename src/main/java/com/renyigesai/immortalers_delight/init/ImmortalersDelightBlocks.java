@@ -1188,6 +1188,10 @@ public class ImmortalersDelightBlocks {
     public static final RegistryObject<Block> ALFALFA_FLOWER_TEA = BLOCKS.register("alfalfa_flower_tea",()->new DrinksBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLUE).strength(0.3F)));
     @BlockData(dropType = BlockData.DropType.CUSTOM)
     public static final RegistryObject<Block> PEN_DI_LAO = BLOCKS.register("pen_di_lao",()->new DrinksBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLUE).strength(0.3F)));
+    @BlockData
+    public static final RegistryObject<Block> SOUL_TERRACOTTA = BLOCKS.register("soul_terracotta",()-> new Block(BlockBehaviour.Properties.copy(Blocks.DEEPSLATE_COAL_ORE)));
+    @BlockData
+    public static final RegistryObject<Block> SOUL_BRICKS = BLOCKS.register("soul_bricks",()-> new Block(BlockBehaviour.Properties.copy(Blocks.DEEPSLATE)));
 
 
 

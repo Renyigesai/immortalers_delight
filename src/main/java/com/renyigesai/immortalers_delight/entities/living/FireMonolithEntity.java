@@ -1,9 +1,10 @@
-package com.renyigesai.immortalers_delight.entities.projectile;
+package com.renyigesai.immortalers_delight.entities.living;
 
 
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -18,10 +19,14 @@ import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.TargetGoal;
+import net.minecraft.world.entity.ai.targeting.TargetingConditions;
+import net.minecraft.world.entity.animal.AbstractGolem;
+import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
+import net.minecraft.world.entity.monster.Vex;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
@@ -29,27 +34,37 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumSet;
+import java.util.Optional;
 
-public class FireMonolithEntity extends PathfinderMob implements TraceableEntity {
-
+public class FireMonolithEntity extends AbstractGolem implements TraceableEntity {
+    public static final int FURIOUS = 0;            //戾怒之断
+    public static final int OBSESSED = 1;           //执迷之刺
+    public static final int LOST = 2;               //迷惘之舞
+    public static final int NORMAL = 3;             //魂灵之影
     protected static final EntityDataAccessor<Integer> DATA_VARIANT_ID =
             SynchedEntityData.defineId(FireMonolithEntity.class, EntityDataSerializers.INT);
     protected static final EntityDataAccessor<Direction> DATA_ATTACH_FACE_ID =
             SynchedEntityData.defineId(FireMonolithEntity.class, EntityDataSerializers.DIRECTION);
-
+    private static final EntityDataAccessor<Optional<BlockPos>> DATA_BEAM_TARGET =
+            SynchedEntityData.defineId(FireMonolithEntity.class, EntityDataSerializers.OPTIONAL_BLOCK_POS);
     @javax.annotation.Nullable
     Mob owner;
+
     @javax.annotation.Nullable
     private BlockPos boundOrigin;
     private boolean hasLimitedLife;
     private int limitedLifeTicks;
 
-    protected FireMonolithEntity(EntityType<? extends PathfinderMob> pEntityType, Level pLevel) {
+    public FireMonolithEntity(EntityType<? extends FireMonolithEntity> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
     }
 
     public FireMonolithEntity(Level pLevel) {
-        super(ImmortalersDelightEntities.HIJACKED_SOUL_INFUSER.get(), pLevel);
+        super(ImmortalersDelightEntities.SHADOW_OF_REVENANT.get(), pLevel);
+    }
+
+    public boolean shouldRender(double pX, double pY, double pZ) {
+        return true;
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -62,8 +77,9 @@ public class FireMonolithEntity extends PathfinderMob implements TraceableEntity
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
-        this.entityData.define(DATA_VARIANT_ID, 0);
+        this.entityData.define(DATA_VARIANT_ID, NORMAL);
         this.entityData.define(DATA_ATTACH_FACE_ID, Direction.DOWN);
+        this.entityData.define(DATA_BEAM_TARGET,Optional.empty());
     }
 
     @Override
@@ -72,9 +88,24 @@ public class FireMonolithEntity extends PathfinderMob implements TraceableEntity
         this.goalSelector.addGoal(4, new FireMonolithAttackGoal());
         this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
         this.targetSelector.addGoal(1, (new HurtByTargetGoal(this)).setAlertOthers());
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+        this.targetSelector.addGoal(2, new FireMonolithEntityCopyOwnerTargetGoal(this));
+        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Player.class, true));
     }
 
+    public Direction getAttachFace() {
+        return this.entityData.get(DATA_ATTACH_FACE_ID);
+    }
+
+    private void setAttachFace(Direction pAttachFace) {
+        this.entityData.set(DATA_ATTACH_FACE_ID, pAttachFace);
+    }
+
+    public void setBeamTarget(@javax.annotation.Nullable BlockPos pBeamTarget) {this.getEntityData().set(DATA_BEAM_TARGET, Optional.ofNullable(pBeamTarget));}
+
+    @javax.annotation.Nullable
+    public BlockPos getBeamTarget() {
+        return this.getEntityData().get(DATA_BEAM_TARGET).orElse((BlockPos)null);
+    }
     // ---------- 变种 ----------
 
     public int getVariant() {
@@ -119,34 +150,38 @@ public class FireMonolithEntity extends PathfinderMob implements TraceableEntity
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor pLevel, net.minecraft.world.DifficultyInstance pDifficulty,
                                         MobSpawnType pReason, @Nullable SpawnGroupData pSpawnData, @Nullable CompoundTag pDataTag) {
-        if (this.random.nextInt(10) == 0) {
-            int roll = this.random.nextInt(3);
+//        if (this.random.nextInt(10) == 0) {
+            int roll = this.random.nextInt(4);
             this.setVariant(roll);
-        }
+//        }
         return super.finalizeSpawn(pLevel, pDifficulty, pReason, pSpawnData, pDataTag);
     }
 
     // ---------- 固着 + 瞬移移动（参考 Shulker） ----------
 
-    public Direction getAttachFace() {
-        return this.entityData.get(DATA_ATTACH_FACE_ID);
-    }
-
-    private void setAttachFace(Direction pAttachFace) {
-        this.entityData.set(DATA_ATTACH_FACE_ID, pAttachFace);
-    }
-
     @Override
     public void tick() {
         super.tick();
-        if (!this.level().isClientSide && !this.isPassenger() && !this.canStayAt(this.blockPosition(), this.getAttachFace())) {
-            Direction direction = findAttachableSurface(this.blockPosition());
-            if (direction != null) {
-                this.setAttachFace(direction);
-            } else {
-                this.teleportSomewhere();
+        if (!this.level().isClientSide) {
+            if (!this.isPassenger() && !this.canStayAt(this.blockPosition(), this.getAttachFace())) {
+                //若无容身之地，则瞬移
+                Direction direction = findAttachableSurface(this.blockPosition());
+                if (direction != null) {
+                    this.setAttachFace(direction);
+                } else {
+                    this.teleportSomewhere();
+                }
+            }
+            if (this.owner != null && this.owner.isAlive() && this.owner.blockPosition() != this.getBeamTarget()) {
+                this.setBeamTarget(this.owner.blockPosition().above((int)this.owner.getEyeHeight()));
             }
         }
+
+        if (this.level().isClientSide()) this.level().addParticle(ParticleTypes.SOUL_FIRE_FLAME,
+                this.getX() + (this.random.nextFloat() - 0.5f) * this.getBbWidth(),
+                this.getY() + this.random.nextFloat() * this.getBbHeight(),
+                this.getZ() + (this.random.nextFloat() - 0.5f) * this.getBbWidth(),
+                0,0,0);
     }
 
     @Override
@@ -218,6 +253,10 @@ public class FireMonolithEntity extends PathfinderMob implements TraceableEntity
         return this.owner;
     }
 
+    public void setOwner(Mob pOwner) {
+        this.owner = pOwner;
+    }
+
     // ---------- 攻击 Goal ----------
 
     class FireMonolithAttackGoal extends Goal {
@@ -260,11 +299,6 @@ public class FireMonolithEntity extends PathfinderMob implements TraceableEntity
                 performAttack(target);
             }
         }
-
-        public static final int FURIOUS = 0;
-        public static final int OBSESSED = 1;
-        public static final int LOST = 2;
-        public static final int NORMAL = 3;
         private void performAttack(LivingEntity target) {
             int variant = FireMonolithEntity.this.getVariant();
             switch (variant) {
@@ -363,6 +397,32 @@ public class FireMonolithEntity extends PathfinderMob implements TraceableEntity
                     FireMonolithEntity.this.getEyeY(),
                     FireMonolithEntity.this.getZ() + direction.z);
             level.addFreshEntity(fireball);
+        }
+    }
+
+    //协同攻击Goal
+
+    class FireMonolithEntityCopyOwnerTargetGoal extends TargetGoal {
+        private final TargetingConditions copyOwnerTargeting = TargetingConditions.forNonCombat().ignoreLineOfSight().ignoreInvisibilityTesting();
+
+        public FireMonolithEntityCopyOwnerTargetGoal(PathfinderMob pMob) {
+            super(pMob, false);
+        }
+
+        /**
+         * Returns whether execution should begin. You can also read and cache any state necessary for execution in this
+         * method as well.
+         */
+        public boolean canUse() {
+            return FireMonolithEntity.this.owner != null && FireMonolithEntity.this.owner.getTarget() != null && this.canAttack(FireMonolithEntity.this.owner.getTarget(), this.copyOwnerTargeting);
+        }
+
+        /**
+         * Execute a one shot task or start executing a continuous task
+         */
+        public void start() {
+            FireMonolithEntity.this.setTarget(FireMonolithEntity.this.owner.getTarget());
+            super.start();
         }
     }
 }

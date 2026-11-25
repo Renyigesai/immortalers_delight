@@ -30,65 +30,15 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class HatredFireHitBoxEntityRenderer extends EntityRenderer<HatredFireHitBoxEntity> {
-    public static final ModelLayerLocation MODEL_LOCATION = new ModelLayerLocation(new ResourceLocation(ImmortalersDelightMod.MODID, "ki_blast"), "main");
-    private static final ResourceLocation LOCATION = new ResourceLocation(ImmortalersDelightMod.MODID,"textures/entity/custom/empty.png");
-    // 凋灵头颅的模型实例，基于SkullModel（骷髅头模型）实现
-    private final ModSkullModel model;
+    private static final ResourceLocation LOCATION = new ResourceLocation(ImmortalersDelightMod.MODID,"textures/entity/custom/hatred_fire_warming.png");
+
     public HatredFireHitBoxEntityRenderer(EntityRendererProvider.Context pContext) {
         super(pContext);
-        this.model = new ModSkullModel(pContext.bakeLayer(MODEL_LOCATION));
-    }
-    /**
-     * 创建凋灵头颅的模型层定义（用于模型烘焙）
-     * 定义模型的网格结构、UV坐标映射、部件位置等，是渲染模型的基础数据
-     * @return 凋灵头颅的模型层定义，包含完整的网格信息
-     */
-    public static LayerDefinition createSkullLayer() {
-        // 1. 创建网格定义实例，作为模型的根容器
-        MeshDefinition meshdefinition = new MeshDefinition();
-        // 2. 获取模型根部件定义，所有模型部件都依附于根部件
-        PartDefinition partdefinition = meshdefinition.getRoot();
-        // 3. 向根部件添加/替换"head"（头部）部件
-        //    - CubeListBuilder.create()：创建立方体列表构建器，定义模型的立方体形状
-        //    - texOffs(0, 35)：设置该立方体的UV坐标起始点（对应纹理图的X=0，Y=35）
-        //    - addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F)：定义立方体的尺寸和位置
-        //      前三个参数：立方体的起始坐标（相对部件原点）
-        //      后三个参数：立方体的长宽高（X=8F，Y=8F，Z=8F，对应一个正方体头颅）
-        //    - PartPose.ZERO：设置部件的姿态（无旋转、无平移、无缩放，默认原点姿态）
-        partdefinition.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 20).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F), PartPose.ZERO);
-        // 4. 创建模型层定义，指定网格定义、纹理宽度64、纹理高度64（对应原版凋灵纹理的尺寸）
-        return LayerDefinition.create(meshdefinition, 64, 64);
+
     }
 
     public void render(HatredFireHitBoxEntity pEntity, float pEntityYaw, float pPartialTicks, PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight) {
 
-        // 1. 保存当前矩阵堆栈状态（入栈），避免影响后续其他实体的渲染
-        pPoseStack.pushPose();
-
-        // 2. 对模型进行缩放变换：X轴和Y轴翻转（-1.0F），Z轴保持不变，修正模型的朝向
-        pPoseStack.scale(-1.0F, -1.0F, 1.0F);
-
-        // 3. 计算偏航角（水平旋转）的平滑插值，基于部分游戏刻，实现旋转动作的平滑过渡
-        float f = Mth.rotLerp(pPartialTicks, pEntity.yRotO, pEntity.getYRot());
-        // 4. 计算俯仰角（垂直旋转）的平滑插值，实现上下摆动的平滑过渡
-        float f1 = Mth.lerp(pPartialTicks, pEntity.xRotO, pEntity.getXRot());
-
-        // 5. 获取顶点消费者：根据当前实体的纹理，绑定对应的渲染类型，从多缓冲区中获取可用的顶点缓冲区
-        VertexConsumer vertexconsumer = pBuffer.getBuffer(this.model.renderType(this.getTextureLocation(pEntity)));
-
-        // 6. 初始化模型姿态：设置模型的旋转参数（无额外摆动，传入计算后的偏航角和俯仰角）
-        this.model.setupAnim(0.0F, f, f1);
-
-        // 7. 将模型渲染到顶点缓冲区：提交模型的顶点数据、颜色、光照等信息
-        //    - pPoseStack：当前的矩阵堆栈（包含缩放、旋转变换）
-        //    - vertexconsumer：顶点消费者，用于写入渲染数据
-        //    - pPackedLight：打包光照值，控制模型的明暗
-        //    - OverlayTexture.NO_OVERLAY：无叠加纹理（禁用受伤、发光等叠加效果）
-        //    - 后续四个1.0F：RGBA颜色值（纯白，不修改模型纹理颜色）
-        this.model.renderToBuffer(pPoseStack, vertexconsumer, pPackedLight, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
-
-        // 8. 恢复之前保存的矩阵堆栈状态（出栈），完成当前实体的渲染，不影响后续渲染
-        pPoseStack.popPose();
 
         super.render(pEntity, pEntityYaw, pPartialTicks, pPoseStack, pBuffer, pPackedLight);
     }

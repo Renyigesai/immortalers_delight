@@ -4,7 +4,9 @@ import com.google.common.collect.Lists;
 import com.mojang.datafixers.util.Pair;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightMobEffect;
+import com.renyigesai.immortalers_delight.init.ImmortalersDelightTags;
 import com.renyigesai.immortalers_delight.item.EnchantAbleFoodItem;
+import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -86,6 +88,30 @@ public class PieBoostFoodItem extends EnchantAbleFoodItem {
                         if (tag.contains(GAIN_PIE)) {
                             //是增幅，把buff等级+1；否则把时间翻倍
                             addEffects(stack,livingEntity,tag.getBoolean(GAIN_PIE));
+                        }
+                    } else if (DifficultyModeUtil.isPowerBattleMode()) {
+                        //超凡模式下也适用于甜点
+                        resourcelocation = new ResourceLocation("farmersdelight","sweets");
+                        tagkey = TagKey.create(Registries.ITEM, resourcelocation);
+                        //遍历可能存在的农夫乐事甜品标签（旧版不存在）
+                        items = getItemsFromTagKey(tagkey);
+                        if (items.contains(stack.getItem())) {
+
+                            CompoundTag tag = livingEntity.getPersistentData();
+                            if (tag.contains(GAIN_PIE)) {
+                                //是增幅，把buff等级+1；否则把时间翻倍
+                                addEffects(stack,livingEntity,tag.getBoolean(GAIN_PIE));
+                            }
+                        } else {
+                            //如果这标签查不到（大概率说明是1.2乐事），启用备用方案，查千古的本地备份
+                            if (stack.is(ImmortalersDelightTags.Items.FA_SWEETS)) {
+
+                                CompoundTag tag = livingEntity.getPersistentData();
+                                if (tag.contains(GAIN_PIE)) {
+                                    //是增幅，把buff等级+1；否则把时间翻倍
+                                    addEffects(stack,livingEntity,tag.getBoolean(GAIN_PIE));
+                                }
+                            }
                         }
                     }
                 }

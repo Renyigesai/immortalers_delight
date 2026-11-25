@@ -35,7 +35,6 @@ import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
@@ -252,7 +251,9 @@ public class ImmortalersDelightMod {
             modelLayers.put(SoulBoomModel.LAYER_LOCATION, SoulBoomModel::createBodyLayer);
             modelLayers.put(WarmingLayerModel.LAYER_LOCATION, WarmingLayerModel::createBodyLayer);
             modelLayers.put(SoulFireHitboxEntityModel.LAYER_LOCATION, SoulFireHitboxEntityModel::createBodyLayer);
-            modelLayers.put(HatredFireHitBoxEntityRenderer.MODEL_LOCATION,HatredFireHitBoxEntityRenderer::createSkullLayer);
+            modelLayers.put(SoulFireBombRenderer.MODEL_LOCATION,SoulFireBombRenderer::createSkullLayer);
+            modelLayers.put(FireMonolithEntityModel.LAYER_LOCATION, FireMonolithEntityModel::createBodyLayer);
+            modelLayers.put(EphemoceraModel.LAYER_LOCATION, EphemoceraModel::createBodyLayer);
 
             modelLayers.put(BreadOfWarModel.BREAD_OF_WAR, BreadOfWarModel::createBodyLayer);
             modelLayers.put(RotatingRoastMeatModel.ROTATING_ROAST_MEAT,RotatingRoastMeatModel::createBodyLayer);
@@ -304,6 +305,9 @@ public class ImmortalersDelightMod {
             event.registerEntityRenderer(ImmortalersDelightEntities.HATREDFIRE_HITBOX.get(), HatredFireHitBoxEntityRenderer::new);
             event.registerEntityRenderer(ImmortalersDelightEntities.PIERCE_SOUL.get(), PierceSoulEntityRenderer::new);
             event.registerEntityRenderer(ImmortalersDelightEntities.FOCUSED_SOUL.get(), SoulInfuserTargetRenderer::new);
+            event.registerEntityRenderer(ImmortalersDelightEntities.SHADOW_OF_REVENANT.get(), FireMonolithRenderer::new);
+            event.registerEntityRenderer(ImmortalersDelightEntities.EPHEMOCERA.get(), EphemoceraEntityRenderer::new);
+            event.registerEntityRenderer(ImmortalersDelightEntities.SOUL_FIRE_BOMB.get(), SoulFireBombRenderer::new);
         }
 
         @SubscribeEvent
@@ -370,7 +374,10 @@ public class ImmortalersDelightMod {
         @SubscribeEvent
         public static void onRegisterAdditionalModels(ModelEvent.RegisterAdditional event) {
             // 注册额外需要烘焙的模型
-            event.register(LightsaberItemRenderer.BLADE_MODEL_LOC);
+            event.register(LightsaberItemRenderer.SOUL_SWORD_MODEL_LOC);
+            event.register(LightsaberItemRenderer.HATRED_FIRE_GREATSWORD_MODEL_LOC);
+            event.register(LightsaberItemRenderer.HATRED_FIRE_ESTOC_MODEL_LOC);
+            event.register(LightsaberItemRenderer.HATRED_FIRE_DUAL_TIPPED_SPEAR_MODEL_LOC);
         }
 
         public static void registerItemProperties() {
