@@ -58,5 +58,8 @@ public class EnchantalCoolerEmiRecipe extends BasicEmiRecipe {
             widgets.addSlot(containerSlot, 98, 54).drawBack(false);
         }
         widgets.addSlot(outputs.get(0), 98, 24).drawBack(false).recipeContext(this);
+            widgets.addSlot(containerSlot, 99, 55).drawBack(false);
+        }
+        widgets.addSlot(outputs.get(0), 99, 25).drawBack(false).recipeContext(this);
     }
 }
