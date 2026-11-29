@@ -41,6 +41,7 @@ public class EnchantalCoolerEmiRecipe extends BasicEmiRecipe {
     @Override
     public void addWidgets(WidgetHolder widgets) {
         widgets.addTexture(new EmiTexture(BACKGROUND, 0, 0, 138, 86), 0, 0);
+        // Texture input frames are at (13,16)/(31,16)/(13,34)/(31,34); drawBack(false) aligns to frame origin.
         int x0 = 12;
         int y0 = 15;
         int step = 18;
@@ -52,7 +53,11 @@ public class EnchantalCoolerEmiRecipe extends BasicEmiRecipe {
                 }
             }
         }
+        // Container frame at (98,54) ~18px; output frame at (96,22) is 21px — center an 18px slot at (98,24).
         if (hasContainer) {
+            widgets.addSlot(containerSlot, 98, 54).drawBack(false);
+        }
+        widgets.addSlot(outputs.get(0), 98, 24).drawBack(false).recipeContext(this);
             widgets.addSlot(containerSlot, 99, 55).drawBack(false);
         }
         widgets.addSlot(outputs.get(0), 99, 25).drawBack(false).recipeContext(this);

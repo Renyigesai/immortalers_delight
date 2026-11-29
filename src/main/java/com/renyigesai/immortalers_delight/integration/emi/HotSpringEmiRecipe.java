@@ -49,6 +49,8 @@ public class HotSpringEmiRecipe extends BasicEmiRecipe {
                 inputIndex++;
             }
         }
+        // Texture output frame is 25x25 at (139,52); EMI large slot (26) aligns to that origin.
+        widgets.addSlot(outputs.get(0), 139, 52).large(true).drawBack(false).recipeContext(this);
         widgets.addSlot(outputs.get(0), 144, 57).large(true).drawBack(false).recipeContext(this); // 144, 57 这个位置应该是不对的
     }
 }
