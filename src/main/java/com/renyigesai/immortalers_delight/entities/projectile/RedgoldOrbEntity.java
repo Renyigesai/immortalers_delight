@@ -12,6 +12,8 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -78,9 +80,12 @@ public class RedgoldOrbEntity extends ThrowableItemProjectile {
     private void applyImpact() {
         AABB area = new AABB(getX() - AREA_RADIUS, getY() - AREA_RADIUS, getZ() - AREA_RADIUS,
                 getX() + AREA_RADIUS, getY() + AREA_RADIUS, getZ() + AREA_RADIUS);
+        Entity owner = getOwner();
+        DamageSource source = damageSources().explosion(this, owner);
         for (LivingEntity target : level().getEntitiesOfClass(LivingEntity.class, area,
-                entity -> entity.isAlive() && entity != getOwner())) {
-            target.hurt(damageSources().explosion(this, getOwner()), 3.0F);
+                entity -> entity.isAlive() && entity != owner)) {
+            if (owner instanceof LivingEntity attacker && ErythrovelitisMobEffect.blocksAttack(attacker)) continue;
+            target.hurt(source, 3.0F);
             ErythrovelitisMobEffect.addExposure(target, 3600);
         }
         for (ItemEntity droppedItem : level().getEntitiesOfClass(ItemEntity.class, area)) {

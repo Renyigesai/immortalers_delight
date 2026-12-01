@@ -1,6 +1,7 @@
 package com.renyigesai.immortalers_delight.potion;
 
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
+import com.renyigesai.immortalers_delight.entities.projectile.RedgoldOrbEntity;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightMobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -35,16 +36,22 @@ public class ErythrovelitisMobEffect extends BaseMobEffect {
         }
     }
 
+    public static boolean blocksAttack(LivingEntity attacker) {
+        var instance = attacker.getEffect(ImmortalersDelightMobEffect.ERYTHROVELITIS.get());
+        if (instance == null) return false;
+        double chance = Math.min(1.0D, 0.2D * Math.pow(1.5D, instance.getAmplifier()));
+        return attacker.getRandom().nextFloat() < chance;
+    }
+
     @Mod.EventBusSubscriber(modid = ImmortalersDelightMod.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
     public static class Events {
         @SubscribeEvent(priority = EventPriority.HIGHEST)
         public static void interceptAttack(LivingAttackEvent event) {
             if (event.isCanceled() || event.getEntity().level().isClientSide) return;
-            if (!(event.getSource().getEntity() instanceof LivingEntity attacker)) return;
-            var instance = attacker.getEffect(ImmortalersDelightMobEffect.ERYTHROVELITIS.get());
-            if (instance == null) return;
-            float chance = (float) Math.min(1.0D, 0.2D * Math.pow(1.5D, instance.getAmplifier()));
-            if (attacker.getRandom().nextFloat() < chance) event.setCanceled(true);
+            if (event.getSource().getDirectEntity() instanceof RedgoldOrbEntity) return;
+            if (event.getSource().getEntity() instanceof LivingEntity attacker && blocksAttack(attacker)) {
+                event.setCanceled(true);
+            }
         }
     }
 }
