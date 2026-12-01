@@ -4,6 +4,7 @@ import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.message.AntiqueToolKeyC2SPackage;
 import com.renyigesai.immortalers_delight.message.ImmortalersEffectMessage;
 import com.renyigesai.immortalers_delight.message.KeyAuxiliaryMessage;
+import com.renyigesai.immortalers_delight.message.PowerBattleModeMessage;
 import com.renyigesai.immortalers_delight.message.SnifferSaddleMessage;
 import com.renyigesai.immortalers_delight.message.SnifferRidingViewMessage;
 import com.renyigesai.immortalers_delight.message.SnifferSaddleMenuMessage;
@@ -44,6 +45,11 @@ public class ImmortalersNetwork {
                 .encoder(SnifferSaddleMenuMessage::write)
                 .decoder(SnifferSaddleMenuMessage::read)
                 .consumerMainThread(SnifferSaddleMenuMessage::handle)
+                .add();
+        getChannel().messageBuilder(PowerBattleModeMessage.class, 6, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(PowerBattleModeMessage::write)
+                .decoder(PowerBattleModeMessage::read)
+                .consumerMainThread(PowerBattleModeMessage::handle)
                 .add();
     }
     public static void initChannel() { getChannel(); }

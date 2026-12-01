@@ -6,7 +6,7 @@ modId="immortalers_delight"
 version="${mod_version}"
 displayName="ImmortalersDelight"
 displayURL="https://www.curseforge.com/minecraft/mc-mods/immortalers-delight"
-authors="Komeiji_Hako,Renyigesai,babel491734,ShangguanXi"
+authors="Komeiji_Hako,Renyigesai,babel491734,ShangguanXi,everstone09"
 description='''Immortaler's Delight is a feast for archaeologists and delighted farmers! It brings a bounty of ancient crops, discovered by Sniffers in different biomes, and cooked into various effective delicacies. Welcome to the feast!'''
 logoFile="logo.png"
 [[dependencies."immortalers_delight"]]

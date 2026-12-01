@@ -7,6 +7,7 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.blockentity.SkullBlockRenderer;
@@ -24,10 +25,12 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
@@ -43,10 +46,28 @@ public class ClientProxy extends CommonProxy {
     public static Map<UUID, Integer> bossBarRenderTypes = new HashMap<>();
     public static List<UUID> blockedEntityRenders = new ArrayList<>();
     private Entity referencedMob = null;
+    private static Boolean syncedPowerBattleMode;
 
     @Override
     public void handleEffectMessage(ImmortalersEffectMessage message) {
         ClientPacketHandlers.handleImmortalersEffect(message);
+    }
+
+    @Override
+    public void setSyncedPowerBattleMode(boolean enabled) {
+        syncedPowerBattleMode = enabled;
+    }
+
+    @Override
+    @Nullable
+    public Boolean getSyncedPowerBattleMode() {
+        ClientPacketListener connection = Minecraft.getInstance().getConnection();
+        return connection != null && !connection.getConnection().isMemoryConnection() ? syncedPowerBattleMode : null;
+    }
+
+    @SubscribeEvent
+    public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
+        syncedPowerBattleMode = null;
     }
 
 //    @OnlyIn(Dist.CLIENT)

@@ -16,6 +16,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
@@ -84,6 +85,7 @@ public class RedgoldOrbEntity extends ThrowableItemProjectile {
         DamageSource source = damageSources().explosion(this, owner);
         for (LivingEntity target : level().getEntitiesOfClass(LivingEntity.class, area,
                 entity -> entity.isAlive() && entity != owner)) {
+            if (owner instanceof Player thrower && target instanceof Player player && !player.canHarmPlayer(thrower)) continue;
             if (owner instanceof LivingEntity attacker && ErythrovelitisMobEffect.blocksAttack(attacker)) continue;
             target.hurt(source, 3.0F);
             ErythrovelitisMobEffect.addExposure(target, 3600);
