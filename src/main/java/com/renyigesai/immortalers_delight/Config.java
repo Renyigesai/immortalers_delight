@@ -1,6 +1,9 @@
 package com.renyigesai.immortalers_delight;
 
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -55,6 +58,7 @@ public class Config {
 
     public static final ForgeConfigSpec.ConfigValue<List<? extends List<?>>> REVERSE_NORMAL_EFFECT;
     public static final ForgeConfigSpec.ConfigValue<List<? extends List<?>>> REVERSE_INSTANT_EFFECT;
+    private static final ForgeConfigSpec.ConfigValue<List<? extends String>> SOUL_STAKE_BLACKLIST;
     private static final ForgeConfigSpec.BooleanValue RIGHT_CLICK_HARVEST = BUILDER.comment("After opening, you can right-click to harvest the crops of the module").define("rightClickHarvest", true);
     private static final ForgeConfigSpec.BooleanValue POWER_BATTLE_MODE_HINT = BUILDER.comment("After being turned off, when the Power Battle Mode is enabled, the prompt field will no longer be displayed in the game").define("powerBattleModeHint", true);
     private static final ForgeConfigSpec.BooleanValue POWER_BATTLE_MODE_STRENGTHEN_THE_ENEMIES = BUILDER
@@ -296,6 +300,14 @@ public class Config {
         BUILDER.pop();
 
 
+        BUILDER.push("SoulStakeBlackList")
+                .comment("Entities that the Soul Stake cannot capture. Use entity IDs or #entity_type_tags.");
+        SOUL_STAKE_BLACKLIST = BUILDER.defineListAllowEmpty("entities",
+                List.of("minecraft:ender_dragon", "minecraft:wither", "minecraft:warden",
+                        "minecraft:elder_guardian", "immortalers_delight:terracotta_golem", "#forge:bosses"),
+                entry -> entry instanceof String id && parseEntityEntry(id) != null);
+        BUILDER.pop();
+
         SPEC = BUILDER.build();
     }
 
@@ -330,6 +342,22 @@ public class Config {
 
     private static boolean validateItemName(final Object obj) {
         return obj instanceof final String itemName && ForgeRegistries.ITEMS.containsKey(new ResourceLocation(itemName));
+    }
+
+    private static ResourceLocation parseEntityEntry(String entry) {
+        String id = entry.startsWith("#") ? entry.substring(1) : entry;
+        return id.indexOf(':') > 0 ? ResourceLocation.tryParse(id) : null;
+    }
+
+    public static boolean isSoulStakeBlacklisted(EntityType<?> type) {
+        ResourceLocation entityId = EntityType.getKey(type);
+        for (String entry : SOUL_STAKE_BLACKLIST.get()) {
+            ResourceLocation id = parseEntityEntry(entry);
+            if (id != null && (entry.startsWith("#") ? type.is(TagKey.create(Registries.ENTITY_TYPE, id)) : entityId.equals(id))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public static List<Float> convertToListFloat(List<?> sourceList) {

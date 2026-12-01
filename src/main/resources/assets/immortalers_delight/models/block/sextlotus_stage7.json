@@ -4,6 +4,7 @@
 	"render_type": "minecraft:cutout",
 	"texture_size": [32, 32],
 	"textures": {
+		"particle": "#1",
 		"1": "immortalers_delight:block/sextlotus_stage7"
 	},
 	"elements": [

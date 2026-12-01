@@ -981,6 +981,8 @@ public class ImmortalersDelightBlocks {
     /*烟杆*/
     @BlockData(dropType = BlockData.DropType.CUSTOM)
     public static final RegistryObject<Block> A_BUSH = BLOCKS.register("a_bush",()-> new AbushBlock(BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(SoundType.WOOD).dynamicShape().offsetType(BlockBehaviour.OffsetType.XZ).lightLevel(SimpleLavaloggedBlock.litBlockLight())));
+    public static final RegistryObject<Block> A_BUSH_CUTTING = BLOCKS.register("a_bush_cutting", () ->
+            new AbushCuttingBlock(BlockBehaviour.Properties.copy(Blocks.OAK_FENCE).randomTicks()));
 
     @BlockData
     public static final RegistryObject<BasicsLogsBlock> A_BUSH_LOG = BLOCKS.register("a_bush_log",()-> log(MapColor.WOOD, MapColor.PODZOL));

@@ -45,12 +45,8 @@ public class RepeatingCrossbowItem extends CrossbowItem {
     private static int maxChargeDuration = 35;
     private static int maxCoolDown = 70;
     public int defaultRange = 8;
-    /** Set to {@code true} when the crossbow is 20% charged. */
-    private boolean startSoundPlayed = false;
-    /** Set to {@code true} when the crossbow is 50% charged. */
-    private boolean midLoadSoundPlayed = false;
-    private float startSoundPercent = 0.2F;
-    private float midSoundPercent = 0.5F;
+    private static final float START_SOUND_PROGRESS = 0.2F;
+    private static final float MIDDLE_SOUND_PROGRESS = 0.5F;
     private static float arrowPower = 3.15F;
     private static float fireworkPower = 1.6F;
     public RepeatingCrossbowItem(Properties pProperties) {
@@ -157,8 +153,6 @@ public class RepeatingCrossbowItem extends CrossbowItem {
             return InteractionResultHolder.consume(itemstack);
         } else if (!pPlayer.getProjectile(itemstack).isEmpty()) {
             if (!isModCharged(itemstack)) {
-                this.startSoundPlayed = false;
-                this.midLoadSoundPlayed = false;
                 pPlayer.startUsingItem(pHand);
             }
 
@@ -361,22 +355,17 @@ public class RepeatingCrossbowItem extends CrossbowItem {
     public void onUseTick(Level pLevel, LivingEntity pLivingEntity, ItemStack pStack, int pCount) {
         if (!pLevel.isClientSide) {
             int i = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.QUICK_CHARGE, pStack);
-            SoundEvent soundevent = this.getStartSound(i);
-            SoundEvent soundevent1 = i == 0 ? SoundEvents.CROSSBOW_LOADING_MIDDLE : null;
-            float f = (float)(pStack.getUseDuration() - pCount) / (float) getModChargeDuration(pStack);
-            if (f < 0.2F) {
-                this.startSoundPlayed = false;
-                this.midLoadSoundPlayed = false;
+            int chargeDuration = getModChargeDuration(pStack);
+            int elapsedTicks = pStack.getUseDuration() - pCount;
+
+            if (elapsedTicks == (int) Math.ceil(chargeDuration * START_SOUND_PROGRESS)) {
+                pLevel.playSound(null, pLivingEntity.getX(), pLivingEntity.getY(), pLivingEntity.getZ(),
+                        this.getStartSound(i), SoundSource.PLAYERS, 0.5F, 1.0F);
             }
 
-            if (f >= this.startSoundPercent && !this.startSoundPlayed) {
-                this.startSoundPlayed = true;
-                pLevel.playSound((Player)null, pLivingEntity.getX(), pLivingEntity.getY(), pLivingEntity.getZ(), soundevent, SoundSource.PLAYERS, 0.5F, 1.0F);
-            }
-
-            if (f >= this.midSoundPercent && soundevent1 != null && !this.midLoadSoundPlayed) {
-                this.midLoadSoundPlayed = true;
-                pLevel.playSound((Player)null, pLivingEntity.getX(), pLivingEntity.getY(), pLivingEntity.getZ(), soundevent1, SoundSource.PLAYERS, 0.5F, 1.0F);
+            if (i == 0 && elapsedTicks == (int) Math.ceil(chargeDuration * MIDDLE_SOUND_PROGRESS)) {
+                pLevel.playSound(null, pLivingEntity.getX(), pLivingEntity.getY(), pLivingEntity.getZ(),
+                        SoundEvents.CROSSBOW_LOADING_MIDDLE, SoundSource.PLAYERS, 0.5F, 1.0F);
             }
         }
 

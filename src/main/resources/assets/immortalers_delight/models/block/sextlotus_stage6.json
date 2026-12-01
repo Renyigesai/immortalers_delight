@@ -3,6 +3,7 @@
 	"credit": "Made with Blockbench",
 	"render_type": "minecraft:cutout",
 	"textures": {
+		"particle": "#1",
 		"1": "immortalers_delight:block/sextlotus_stage6"
 	},
 	"elements": [

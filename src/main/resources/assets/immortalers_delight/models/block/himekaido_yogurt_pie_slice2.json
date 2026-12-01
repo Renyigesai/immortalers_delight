@@ -1,10 +1,91 @@
 {
-  "parent": "farmersdelight:block/pie_slice2",
+  "format_version": "1.21.11",
+  "credit": "Made with Blockbench",
+  "parent": "farmersdelight:block/pie",
   "textures": {
+    "3": "immortalers_delight:block/himekaido_yogurt_pie_inner",
+    "bottom": "immortalers_delight:block/himekaido_yogurt_pie_bottom",
+    "side": "immortalers_delight:block/himekaido_yogurt_pie_side",
     "particle": "immortalers_delight:block/himekaido_pie_top",
-    "bottom": "immortalers_delight:block/evolutcorn_pie_bottom",
-    "inner": "immortalers_delight:block/himekaido_yogurt_pie_inner",
-    "side": "immortalers_delight:block/evolutcorn_pie_side",
     "top": "immortalers_delight:block/himekaido_yogurt_pie_top"
-  }
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        4,
+        8
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          2,
+          0,
+          2
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            12,
+            14,
+            16
+          ],
+          "texture": "#side"
+        },
+        "east": {
+          "uv": [
+            8,
+            12,
+            14,
+            16
+          ],
+          "texture": "#side"
+        },
+        "south": {
+          "uv": [
+            2,
+            12,
+            14,
+            16
+          ],
+          "texture": "#3"
+        },
+        "west": {
+          "uv": [
+            2,
+            12,
+            8,
+            16
+          ],
+          "texture": "#side"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            8
+          ],
+          "texture": "#top"
+        },
+        "down": {
+          "uv": [
+            2,
+            8,
+            14,
+            14
+          ],
+          "texture": "#bottom"
+        }
+      }
+    }
+  ]
 }

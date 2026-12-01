@@ -18,7 +18,6 @@ import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.monster.warden.AngerLevel;
 import net.minecraft.world.entity.monster.warden.Warden;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemCooldowns;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
@@ -131,21 +130,7 @@ public class StunEffect {
     }
 
     public static void CheckAndClearMap(Level level) {
-        Map<UUID, EffectData> needClearMap = new HashMap<>();
-        for (UUID uuid : entityHasEffect.keySet()) {
-            EffectData effectData = entityHasEffect.get(uuid);
-            if (effectData == null) {continue;}
-            if (TimekeepingTask.getImmortalTickTime() > effectData.getTime()) {
-                needClearMap.put(uuid, effectData);
-            }
-        }
-        for (UUID uuid : needClearMap.keySet()) {
-            if (level instanceof ServerLevel serverLevel && serverLevel.getEntity(uuid) instanceof LivingEntity living) {
-                removeImmortalEffect(living);
-                entityHasEffect.remove(uuid);
-            }
-            if (level.isClientSide()) {entityHasEffect.remove(uuid);}
-        }
+        TimedEffectCleanup.clearExpired(level, entityHasEffect, StunEffect::removeImmortalEffect);
     }
 
 //====================================具体逻辑部分，通过外部调用或事件执行具体的效果=========================================//
@@ -168,8 +153,8 @@ public class StunEffect {
         if (TimekeepingTask.getImmortalTickTime() <= expireTime) {
             int time = (int) ((expireTime - TimekeepingTask.getImmortalTickTime()) / 50);
             if (entity instanceof Player player) {
-                extendHeldItemCooldown(player.getCooldowns(), player.getItemInHand(InteractionHand.MAIN_HAND), time);
-                extendHeldItemCooldown(player.getCooldowns(), player.getItemInHand(InteractionHand.OFF_HAND), time);
+                extendHeldItemCooldown(player, InteractionHand.MAIN_HAND, time);
+                extendHeldItemCooldown(player, InteractionHand.OFF_HAND, time);
             } else if (entity instanceof Mob mob) {
                 mob.setTarget(null);
                 mob.getBrain().setMemory(MemoryModuleType.ANGRY_AT, Optional.empty());
@@ -187,11 +172,16 @@ public class StunEffect {
         } else removeImmortalEffect(entity);
     }
 
-    private static void extendHeldItemCooldown(ItemCooldowns cooldowns, ItemStack stack, int duration) {
-        if (duration <= 0 || stack.isEmpty()) return;
-        ItemCooldowns.CooldownInstance existing = cooldowns.cooldowns.get(stack.getItem());
+    private static void extendHeldItemCooldown(Player player, InteractionHand hand, int duration) {
+        var stack = player.getItemInHand(hand);
+        if (duration <= 0 || stack.isEmpty()) {
+            return;
+        }
+        var item = stack.getItem();
+        var cooldowns = player.getCooldowns();
+        var existing = cooldowns.cooldowns.get(item);
         if (existing == null || existing.endTime - cooldowns.tickCount < duration) {
-            cooldowns.addCooldown(stack.getItem(), duration);
+            cooldowns.addCooldown(item, duration);
         }
     }
 

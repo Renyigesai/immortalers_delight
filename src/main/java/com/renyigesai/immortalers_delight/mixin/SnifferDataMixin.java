@@ -2,6 +2,7 @@ package com.renyigesai.immortalers_delight.mixin;
 
 import com.renyigesai.immortalers_delight.api.ISnifferSaddleData;
 import com.renyigesai.immortalers_delight.api.SnifferAnimations;
+import com.renyigesai.immortalers_delight.entities.SnifferSaddleStorage;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -24,6 +25,11 @@ public abstract class SnifferDataMixin extends Animal implements ISnifferSaddleD
     @Unique
     private static final EntityDataAccessor<Boolean> immortalersDelight$SADDLE_UPGRADED = 
         SynchedEntityData.defineId(Sniffer.class, EntityDataSerializers.BOOLEAN);
+    @Unique
+    private static final EntityDataAccessor<Boolean> immortalersDelight$THREE_SEAT_SADDLE =
+        SynchedEntityData.defineId(Sniffer.class, EntityDataSerializers.BOOLEAN);
+    @Unique
+    private SnifferSaddleStorage immortalersDelight$saddleStorage;
     
     protected SnifferDataMixin(EntityType<? extends Animal> entityType, Level level) {
         super(entityType, level);
@@ -34,6 +40,7 @@ public abstract class SnifferDataMixin extends Animal implements ISnifferSaddleD
         this.entityData.define(SnifferAnimations.HAPPY_TICKS, 0);
         this.entityData.define(immortalersDelight$HAS_SADDLE, false);
         this.entityData.define(immortalersDelight$SADDLE_UPGRADED, false);
+        this.entityData.define(immortalersDelight$THREE_SEAT_SADDLE, false);
     }
     
     @Override
@@ -44,5 +51,18 @@ public abstract class SnifferDataMixin extends Animal implements ISnifferSaddleD
     @Override
     public EntityDataAccessor<Boolean> immortalersDelight$getSaddleUpgradedAccessor() {
         return immortalersDelight$SADDLE_UPGRADED;
+    }
+
+    @Override
+    public EntityDataAccessor<Boolean> immortalersDelight$getThreeSeatSaddleAccessor() {
+        return immortalersDelight$THREE_SEAT_SADDLE;
+    }
+
+    @Override
+    public SnifferSaddleStorage immortalersDelight$getSaddleStorage() {
+        if (immortalersDelight$saddleStorage == null) {
+            immortalersDelight$saddleStorage = new SnifferSaddleStorage((Sniffer) (Object) this);
+        }
+        return immortalersDelight$saddleStorage;
     }
 }

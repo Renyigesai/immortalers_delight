@@ -177,6 +177,13 @@ public class EnchantalCoolerBlockEntity extends BaseContainerBlockEntity impleme
     @Override
     public void onLoad() {
         super.onLoad();
+        initializeItemHandlers();
+    }
+
+    private void initializeItemHandlers() {
+        if (lazyItemHandler.isPresent()) {
+            return;
+        }
         Direction facing = getDirection();
 
         lazyItemHandler = LazyOptional.of(() -> inventory);
@@ -202,6 +209,14 @@ public class EnchantalCoolerBlockEntity extends BaseContainerBlockEntity impleme
     public void invalidateCaps() {
         super.invalidateCaps();
         lazyItemHandler.invalidate();
+        directionHandlers.values().forEach(LazyOptional::invalidate);
+        directionHandlers.clear();
+    }
+
+    @Override
+    public void reviveCaps() {
+        super.reviveCaps();
+        initializeItemHandlers();
     }
 
     @Override

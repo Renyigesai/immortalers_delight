@@ -57,13 +57,17 @@ public class SnifferSaddleModel<T extends Entity> extends EntityModel<T> {
             CubeListBuilder.create(), 
             PartPose.offset(0.0F, 24.0F, 0.0F));
 
-        PartDefinition bone5 = partdefinition.addOrReplaceChild("bone5", 
+        PartDefinition bone5 = partdefinition.addOrReplaceChild("bone5",
             CubeListBuilder.create()
-                .texOffs(184, 164).addBox(10.0F, -27.0F, -20.0F, 2.0F, 26.0F, 2.0F, new CubeDeformation(0.0F))
-                .texOffs(184, 164).addBox(-12.0F, -27.0F, -20.0F, 2.0F, 26.0F, 2.0F, new CubeDeformation(0.0F))
-                .texOffs(184, 170).addBox(10.0F, -19.0F, 18.0F, 2.0F, 18.0F, 2.0F, new CubeDeformation(0.0F))
-                .texOffs(184, 170).addBox(-12.0F, -19.0F, 18.0F, 2.0F, 18.0F, 2.0F, new CubeDeformation(0.0F)), 
-            PartPose.offset(0.0F, -8.0F, 0.0F));
+                .texOffs(184, 164).addBox(10.0F, -27.0F, -18.0F, 2.0F, 26.0F, 2.0F, new CubeDeformation(0.0F))
+                .texOffs(184, 177).addBox(10.0F, -1.0F, -18.0F, 2.0F, 13.0F, 2.0F, new CubeDeformation(0.0F))
+                .texOffs(184, 177).addBox(-12.0F, -1.0F, -18.0F, 2.0F, 13.0F, 2.0F, new CubeDeformation(0.0F))
+                .texOffs(184, 177).addBox(-12.0F, -1.0F, 16.0F, 2.0F, 13.0F, 2.0F, new CubeDeformation(0.0F))
+                .texOffs(184, 177).addBox(10.0F, -1.0F, 16.0F, 2.0F, 13.0F, 2.0F, new CubeDeformation(0.0F))
+                .texOffs(184, 164).addBox(-12.0F, -27.0F, -18.0F, 2.0F, 26.0F, 2.0F, new CubeDeformation(0.0F))
+                .texOffs(184, 170).addBox(10.0F, -19.0F, 16.0F, 2.0F, 18.0F, 2.0F, new CubeDeformation(0.0F))
+                .texOffs(184, 170).addBox(-12.0F, -19.0F, 16.0F, 2.0F, 18.0F, 2.0F, new CubeDeformation(0.0F)),
+            PartPose.offset(0.0F, -23.0F, 0.0F));
 
         PartDefinition cube_r5 = bone5.addOrReplaceChild("cube_r5", 
             CubeListBuilder.create()

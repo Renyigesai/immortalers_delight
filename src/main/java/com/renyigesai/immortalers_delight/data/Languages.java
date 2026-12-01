@@ -78,6 +78,19 @@ public class Languages extends LanguageProvider {
 
     @Override
     protected void addTranslations() {
+        add("subtitles.immortalers_delight.fragile_soul_stake_break", "Fragile Soul Stake: Turns to Ash",
+                "易碎的天魂桩：化为灰烬");
+        add("block.immortalers_delight.spoon_block.tips.1", "You need a bowl to eat this.", "你需要一个碗以食用它。");
+        add("item.immortalers_delight.soul_stake.filled", "Filled Soul Stake", "充盈天魂桩");
+        add("item.immortalers_delight.fragile_soul_stake.filled", "Filled Fragile Soul Stake", "充盈易碎天魂桩");
+        add("tooltip.immortalers_delight.soul_stake.entity", "Stored mob: %s", "收纳生物：%s");
+        add("tooltip.immortalers_delight.soul_stake.named", "%s (%s)", "%s（%s）");
+        add("tooltip.immortalers_delight.soul_stake.health", "Health: %s", "生命值：%s");
+        add("tooltip.immortalers_delight.soul_stake.id", "Entity ID: %s", "实体 ID：%s");
+        add("tooltip.immortalers_delight.soul_stake.baby", "Age: Baby", "年龄：幼年");
+        add("tooltip.immortalers_delight.soul_stake.adult", "Age: Adult", "年龄：成年");
+        add("tooltip.immortalers_delight.soul_stake.details", "Hold Shift for details", "按住 Shift 查看详情");
+        add("tooltip.immortalers_delight.soul_stake.effect", "%1$s Lv. %2$s (%3$s)", "%1$s %2$s级（%3$s）");
         try {
             addItems();
             addBlocks();
@@ -202,6 +215,7 @@ public class Languages extends LanguageProvider {
         createTooltip("book_progress","修书进度: %d ‰","Repair progress: %d ‰");
         createTooltip("charged_projectiles","剩余 %d 发","Remaining ammunition: %d .");
         createTooltip("is_immortalers_knives","古制刀","Ancient-style Knife");
+        createTooltip("wakimaya_tanto","纳刀后鞘击派生刀气","After sheathing, a scabbard strike unleashes a blade wave.");
         createTooltip("is_immortalers_hammers","松肉锤","Meat Tenderizer");
         createTooltip("hammers_skill_title_1","势大力沉","Powerful and Heavy");
         createTooltip("hammers_skill_1","全力攻击可短暂眩晕目标","A full-powered attack can briefly stun the target.");

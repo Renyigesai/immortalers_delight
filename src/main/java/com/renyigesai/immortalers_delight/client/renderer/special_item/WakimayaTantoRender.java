@@ -1,125 +1,127 @@
 package com.renyigesai.immortalers_delight.client.renderer.special_item;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.item.weapon.WakimayaTantoItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.EntityModelSet;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
-import net.minecraft.client.renderer.entity.ItemRenderer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import org.joml.Matrix4f;
-
-import java.util.function.Function;
 
 public class WakimayaTantoRender extends BlockEntityWithoutLevelRenderer {
-    public WakimayaTantoRender(BlockEntityRenderDispatcher pBlockEntityRenderDispatcher, EntityModelSet pEntityModelSet) {
-        super(pBlockEntityRenderDispatcher, pEntityModelSet);
+    private static final ResourceLocation MODEL = new ResourceLocation(ImmortalersDelightMod.MODID, "item/wakimaya_tanto_render");
+    private static final ResourceLocation[] GLINT_FRAMES = new ResourceLocation[WakimayaTantoItem.CATCH_GLINT_TICKS];
+
+    static {
+        for (int frame = 0; frame < GLINT_FRAMES.length; frame++) {
+            GLINT_FRAMES[frame] = new ResourceLocation(ImmortalersDelightMod.MODID, "textures/particle/blade_light_" + frame + ".png");
+        }
+    }
+
+    public WakimayaTantoRender(BlockEntityRenderDispatcher dispatcher, EntityModelSet models) {
+        super(dispatcher, models);
     }
 
     @Override
-    public void renderByItem(ItemStack pStack, ItemDisplayContext pDisplayContext,
-                             PoseStack poseStack, MultiBufferSource buffer,
-                             int light, int overlay) {
-        Item item = pStack.getItem();
-        if (!(item instanceof WakimayaTantoItem)) {
-            return;
-        }
-        Minecraft mc = Minecraft.getInstance();
-        LocalPlayer player = mc.player;
-        if (player == null) return;
-
-        float partialTick = mc.getPartialTick();
-        float progress = Mth.clamp(WakimayaTantoItem.getProgress(pStack, partialTick), 0f, 1f);
-
-        ItemRenderer itemRenderer = mc.getItemRenderer();
-        BakedModel model = mc.getModelManager().getModel(
-                new ResourceLocation(ImmortalersDelightMod.MODID, "item/wakimaya_tanto_render"));
-        RenderType renderType = Sheets.translucentItemSheet();
-
-        boolean firstPerson = pDisplayContext == ItemDisplayContext.FIRST_PERSON_LEFT_HAND
-                || pDisplayContext == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND;
+    public void renderByItem(ItemStack stack, ItemDisplayContext context, PoseStack poseStack,
+                             MultiBufferSource buffers, int light, int overlay) {
+        Minecraft minecraft = Minecraft.getInstance();
+        BakedModel model = minecraft.getModelManager().getModel(MODEL);
+        float partialTick = minecraft.getPartialTick();
+        float release = WakimayaTantoItem.getReleaseProgress(stack, partialTick);
+        float charge = WakimayaTantoItem.getVisualChargeProgress(stack, partialTick);
+        boolean held = context.firstPerson() || context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND
+                || context == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND;
 
         poseStack.pushPose();
-
-        if (firstPerson && progress > 0f && progress < 0.5f) {
-            // ================== 前半段（0 ~ 0.5）：现有动画 ==================
-            float zRot0 = remapProgress(0f, 0.25f, progress,
-                    time -> easeOutCubic(time) * -360f);
-            float yOffset0 = remapProgress(0f, 0.25f, progress,
-                    time -> (float) Math.sin(time * Math.PI) * 0.5f);
-            float xOffset0 = remapProgress(0.25f, 0.35f, progress, WakimayaTantoRender::easeOutCubic);
-            float xOffset1 = remapProgress(0.35f, 0.45f, progress,
-                    time -> easeOutCubic(time) * -2.5f);
-            float yOffset1 = remapProgress(0.35f, 0.45f, progress,
-                    time -> easeOutCubic(time) * 0.5f);
-            float zOffset0 = remapProgress(0.35f, 0.45f, progress,
-                    time -> easeOutCubic(time) * 0.5f);
-            float zRot1 = remapProgress(0.35f, 0.45f, progress,
-                    time -> easeOutCubic(time) * -135f);
-
-            // ================== 后半段（0.5 ~ 1.0）：骨刀旋转效果 ==================
-            // 把 progress 的 0.5~1.0 映射到 0~1
-            float t = Mth.clamp((progress - 0.5f) * 2f, 0f, 1f);
-
-            float yOffset2 = 0f;
-            float zRot2 = 0f;
-
-            // 抛刀前蓄力：0 ~ 0.15
-            if (t <= 0.15f) {
-                yOffset2 -= t;
-            }
-
-            // 抛刀：0.15 ~ 0.85
-            if (t > 0.15f && t <= 0.85f) {
-                yOffset2 += (float) Math.sin(Math.toRadians((t - 0.18f) * 280));  // ★ 补上
-                zRot2 += (t - 0.15f) * 640f;   // ★ 第一人称的旋转速度
-            }
-
-            // 接刀：0.85 ~ 1.0
-            if (t > 0.85f) {
-                yOffset2 += t - 1f;
-                zRot2 += 90f;
-            }
-
-            // ================== 应用变换 ==================
+        if (held || context == ItemDisplayContext.GUI) {
             poseStack.translate(0.5, 0.5, 0.5);
-            poseStack.translate(zOffset0,
-                    yOffset0 + xOffset0 + xOffset1 + yOffset2,
-                    yOffset1);
-            poseStack.mulPose(Axis.ZP.rotationDegrees(zRot0 + zRot1 + zRot2));
+            if (release > 0f && release < WakimayaTantoItem.RELEASE_ANIMATION_END) {
+                if (context.firstPerson()) {
+                    applyReleaseAnimation(poseStack, release);
+                }
+            } else {
+                applyChargeAnimation(poseStack, context, charge);
+            }
             poseStack.translate(-0.5, -0.5, -0.5);
         }
-        // 非第一人称：不做任何变换，直接渲染
-
-        itemRenderer.renderModelLists(model, pStack, light, overlay,
-                poseStack, buffer.getBuffer(renderType));
-
+        minecraft.getItemRenderer().renderModelLists(model, stack, light, overlay,
+                poseStack, buffers.getBuffer(Sheets.translucentItemSheet()));
+        if (held && charge >= 1f) {
+            int frame = GLINT_FRAMES.length - WakimayaTantoItem.getCatchGlintTicks(stack);
+            if (frame >= 0 && frame < GLINT_FRAMES.length) {
+                renderBladeGlint(poseStack.last(), buffers, GLINT_FRAMES[frame]);
+            }
+        }
         poseStack.popPose();
     }
 
-    private static float easeOutCubic(float t) {
-        float inv = 1f - t;
-        return 1f - inv * inv * inv;
-    }
-
-    public float remapProgress(float from, float to, float progress, Function<Float,Float> transform){
-        if (from == to){
-            return transform.apply(0f);
+    private static void applyChargeAnimation(PoseStack poseStack, ItemDisplayContext context, float charge) {
+        if (charge <= 0.5f) {
+            return;
         }
-        float interval = Mth.clamp((progress - from) / (to - from),0f,1f);
-        return transform.apply(interval);
+        float progress = (charge - 0.5f) * 2f;
+        float flight = smoothProgress(progress, 0.15f, 0.85f);
+        float dip = smoothProgress(progress, 0f, 0.15f) - smoothProgress(progress, 0.85f, 1f);
+        float arc = Mth.sin((float) Math.PI * flight);
+        float y = 0.7f * arc * arc - 0.12f * dip;
+        if (context == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND || context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND) {
+            float offset = -0.2f * smoothProgress(progress, 0f, 1f);
+            poseStack.translate(2f * offset, offset, 0);
+        }
+        poseStack.translate(0, y, 0);
+        poseStack.mulPose(Axis.ZP.rotationDegrees(flight * (context == ItemDisplayContext.GUI ? 270f : 540f)));
     }
 
+    private static float smoothProgress(float progress, float start, float end) {
+        float t = Mth.clamp((progress - start) / (end - start), 0f, 1f);
+        return t * t * (3f - 2f * t);
+    }
+
+    private static void renderBladeGlint(PoseStack.Pose pose, MultiBufferSource buffers, ResourceLocation texture) {
+        VertexConsumer vertices = buffers.getBuffer(RenderType.entityTranslucentCull(texture));
+        float min = 0.39f;
+        float max = 0.77f;
+        glintVertex(vertices, pose, min, min, 0.54f, 0, 1, 1);
+        glintVertex(vertices, pose, max, min, 0.54f, 1, 1, 1);
+        glintVertex(vertices, pose, max, max, 0.54f, 1, 0, 1);
+        glintVertex(vertices, pose, min, max, 0.54f, 0, 0, 1);
+        glintVertex(vertices, pose, max, min, 0.46f, 0, 1, -1);
+        glintVertex(vertices, pose, min, min, 0.46f, 1, 1, -1);
+        glintVertex(vertices, pose, min, max, 0.46f, 1, 0, -1);
+        glintVertex(vertices, pose, max, max, 0.46f, 0, 0, -1);
+    }
+
+    private static void glintVertex(VertexConsumer vertices, PoseStack.Pose pose, float x, float y, float z,
+                                    float u, float v, float normalZ) {
+        vertices.vertex(pose.pose(), x, y, z).color(255, 255, 255, 255).uv(u, v)
+                .overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT)
+                .normal(pose.normal(), 0, 0, normalZ).endVertex();
+    }
+
+    private static void applyReleaseAnimation(PoseStack poseStack, float progress) {
+        float draw = Mth.clamp(progress / 0.25f, 0f, 1f);
+        float windup = easeOut(progress, 0.25f, 0.35f);
+        float sweep = easeOut(progress, 0.35f, 0.45f);
+        float lift = (float) Math.sin(draw * Math.PI) * 0.5f;
+        poseStack.translate(sweep * 0.5f, lift + windup - sweep * 2.5f, sweep * 0.5f);
+        poseStack.mulPose(Axis.ZP.rotationDegrees(-360f * easeOut(progress, 0f, 0.25f) - 135f * sweep));
+    }
+
+    private static float easeOut(float progress, float start, float end) {
+        float remaining = 1f - Mth.clamp((progress - start) / (end - start), 0f, 1f);
+        return 1f - remaining * remaining * remaining;
+    }
 }

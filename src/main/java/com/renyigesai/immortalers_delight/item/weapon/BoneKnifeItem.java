@@ -144,7 +144,7 @@ public class BoneKnifeItem extends ImmortalersKnifeItem {
     }
 
 
-    private static int getMaxLoadTime() {
+    static int getMaxLoadTime() {
         return 20;
     }
 

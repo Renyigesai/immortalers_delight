@@ -4,44 +4,56 @@
 	"render_type": "cutout",
 	"textures": {
 		"0": "immortalers_delight:block/himekaido_jelly",
+		"1": "immortalers_delight:block/himekaido_jelly_glass",
 		"particle": "immortalers_delight:block/himekaido_jelly"
 	},
 	"elements": [
 		{
-			"from": [5, 8.5, 5],
-			"to": [11, 11.5, 11],
-			"rotation": {"angle": 0, "axis": "x", "origin": [3, 3, 2]},
+			"from": [5.5, 9, 5.5],
+			"to": [10.5, 11, 10.5],
+			"rotation": {"angle": 0, "axis": "x", "origin": [2.5, 3.5, 1.5]},
 			"faces": {
-				"north": {"uv": [6, 10, 9, 16], "rotation": 270, "texture": "#0"},
-				"east": {"uv": [6, 10, 9, 16], "rotation": 270, "texture": "#0"},
-				"south": {"uv": [6, 10, 9, 16], "rotation": 270, "texture": "#0"},
-				"west": {"uv": [6, 10, 9, 16], "rotation": 270, "texture": "#0"},
-				"up": {"uv": [0, 10, 6, 16], "texture": "#0"},
-				"down": {"uv": [0, 10, 6, 16], "rotation": 180, "texture": "#0"}
+				"north": {"uv": [5, 14, 10, 16], "texture": "#1"},
+				"east": {"uv": [5, 14, 10, 16], "texture": "#1"},
+				"south": {"uv": [5, 14, 10, 16], "texture": "#1"},
+				"west": {"uv": [5, 14, 10, 16], "texture": "#1"},
+				"up": {"uv": [0, 10, 5, 15], "texture": "#1"},
+				"down": {"uv": [0, 10, 5, 15], "rotation": 180, "texture": "#1"}
 			}
 		},
 		{
-			"from": [4, 0, 4],
-			"to": [12, 10, 12],
+			"from": [4.5, 0, 4.5],
+			"to": [11.5, 9, 11.5],
+			"rotation": {"angle": 0, "axis": "y", "origin": [-0.5, 0, 0.5]},
 			"faces": {
-				"north": {"uv": [0, 0, 8, 10], "texture": "#0"},
-				"east": {"uv": [0, 0, 8, 10], "texture": "#0"},
-				"south": {"uv": [0, 0, 8, 10], "texture": "#0"},
-				"west": {"uv": [0, 0, 8, 10], "texture": "#0"},
-				"up": {"uv": [8, 0, 16, 8], "texture": "#0"},
-				"down": {"uv": [8, 0, 16, 8], "texture": "#0"}
+				"north": {"uv": [0, 0, 7, 9], "texture": "#1"},
+				"east": {"uv": [0, 0, 7, 9], "texture": "#1"},
+				"south": {"uv": [0, 0, 7, 9], "texture": "#1"},
+				"west": {"uv": [0, 0, 7, 9], "texture": "#1"},
+				"up": {"uv": [7, 0, 14, 7], "texture": "#1"},
+				"down": {"uv": [7, 7, 14, 14], "texture": "#1"}
 			}
 		},
 		{
-			"from": [5, 1, 5],
-			"to": [11, 8, 11],
+			"from": [5, 0.5, 5],
+			"to": [11, 8.5, 11],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, -0.5, 0]},
 			"faces": {
-				"north": {"uv": [10, 9, 16, 16], "texture": "#0"},
-				"east": {"uv": [10, 9, 16, 16], "texture": "#0"},
-				"south": {"uv": [10, 9, 16, 16], "texture": "#0"},
-				"west": {"uv": [10, 9, 16, 16], "texture": "#0"},
-				"up": {"uv": [10, 8, 16, 14], "texture": "#0"},
-				"down": {"uv": [10, 8, 16, 14], "texture": "#0"}
+				"north": {"uv": [0, 0, 6, 8], "texture": "#0"},
+				"east": {"uv": [0, 0, 6, 8], "texture": "#0"},
+				"south": {"uv": [0, 0, 6, 8], "texture": "#0"},
+				"west": {"uv": [0, 0, 6, 8], "texture": "#0"},
+				"up": {"uv": [6, 0, 12, 6], "texture": "#0"},
+				"down": {"uv": [6, 6, 12, 12], "texture": "#0"}
+			}
+		},
+		{
+			"from": [4.5, 11, 8.5],
+			"to": [8.5, 13, 8.5],
+			"rotation": {"angle": 45, "axis": "x", "origin": [5.5, 11, 8.5]},
+			"faces": {
+				"north": {"uv": [12, 0, 16, 2], "texture": "#0"},
+				"south": {"uv": [16, 0, 12, 2], "texture": "#0"}
 			}
 		}
 	],
@@ -49,8 +61,10 @@
 		{
 			"name": "group",
 			"origin": [0, 0, 0],
+			"scope": 0,
 			"color": 0,
 			"children": [0, 1, 2]
-		}
+		},
+		3
 	]
 }

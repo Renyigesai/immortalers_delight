@@ -14,6 +14,5 @@ public interface ILivingEntityExtension {
 
     boolean immortalers_delight$ziWenGuiTianing();
     void immortalers_delight$ziWenGuiTian(boolean ziWen);
-
     boolean immortalers_delight$addEffectWithoutApplicabilityCheck(MobEffectInstance effect, @Nullable Entity source);
 }

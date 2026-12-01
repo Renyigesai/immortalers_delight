@@ -2,11 +2,15 @@ package com.renyigesai.immortalers_delight.event;
 
 import com.renyigesai.immortalers_delight.Config;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
+import com.renyigesai.immortalers_delight.api.ISnifferSaddleData;
 import com.renyigesai.immortalers_delight.api.event.SnifferDropSeedEvent;
 import com.renyigesai.immortalers_delight.block.brushable.ModBrushableBlock;
 import com.renyigesai.immortalers_delight.block.brushable.ModBrushableBlockEntity;
+import com.renyigesai.immortalers_delight.entities.SnifferSaddleStorage;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightTags;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
+import com.renyigesai.immortalers_delight.item.SnifferSaddleUpgradeItem;
+import com.renyigesai.immortalers_delight.item.SoulStakeItem;
 import com.renyigesai.immortalers_delight.util.WorldUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -68,6 +72,33 @@ public class SnifferEvent {
         }
     }
 
+    public static void replaceNetherVanillaSeeds(ServerLevel level, BlockPos pos, List<ItemStack> drops) {
+        if (!level.dimension().equals(Level.NETHER) || !drops.removeIf(SnifferEvent::isVanillaSnifferSeed)) {
+            return;
+        }
+
+        Holder<Biome> biome = level.getBiome(pos);
+        Map<TagKey<Biome>, List<ItemStack>> seeds = getSeeds(level, pos);
+        for (TagKey<Biome> biomeTag : List.of(ImmortalersDelightTags.IS_CRIMSON_FOREST,
+                ImmortalersDelightTags.IS_WARPED_FOREST, ImmortalersDelightTags.IS_BASALT_DELTAS,
+                ImmortalersDelightTags.IS_NETHER_WASTES)) {
+            if (biome.is(biomeTag)) {
+                List<ItemStack> replacements = seeds.get(biomeTag).stream()
+                        .filter(stack -> !stack.isEmpty() && !isVanillaSnifferSeed(stack))
+                        .toList();
+                if (!replacements.isEmpty()) {
+                    drops.addAll(replacements);
+                    return;
+                }
+            }
+        }
+        drops.add(new ItemStack(Items.BONE_MEAL));
+    }
+
+    private static boolean isVanillaSnifferSeed(ItemStack stack) {
+        return stack.is(Items.TORCHFLOWER_SEEDS) || stack.is(Items.PITCHER_POD);
+    }
+
     private static HashMap<TagKey<Biome>, List<ItemStack>> getSeeds(Level level,BlockPos pos){
         HashMap<TagKey<Biome>, List<ItemStack>> itemStackHashMap = new HashMap<>();
         itemStackHashMap.put(BiomeTags.IS_JUNGLE, WorldUtils.getFromLootTableItemStack(WorldUtils.getLootTables("immortalers_delight:gameplay/id_sniffer_jungle",level),level,pos));
@@ -88,6 +119,9 @@ public class SnifferEvent {
     @SubscribeEvent
     public static void snifferPrune(PlayerInteractEvent.EntityInteractSpecific event) {
         if (event.getEntity() != null && event.getTarget() instanceof Sniffer sniffer){
+            if (openSaddleWorkstation(event, sniffer)) {
+                return;
+            }
             Player player = event.getEntity();
             Level level = player.level();
             int outputNumber = 0;
@@ -113,7 +147,7 @@ public class SnifferEvent {
                         }
                         flag = true;
                     }
-                    if (tag.getInt(SNIFFER_BRUSHING_COOLDOWN) == 0){
+                    if (!itemStack.isEmpty() && tag.getInt(SNIFFER_BRUSHING_COOLDOWN) == 0){
                         outputNumber += 1 + player.getRandom().nextInt(3);
                         if (!player.getAbilities().instabuild) {
                             tag.putInt(SNIFFER_BRUSHING_COOLDOWN, 10140);
@@ -137,6 +171,9 @@ public class SnifferEvent {
     @SubscribeEvent
     public static void snifferBrushing(PlayerInteractEvent.EntityInteract event) {
         if (event.getEntity() != null && event.getTarget() instanceof Sniffer sniffer){
+            if (openSaddleWorkstation(event, sniffer)) {
+                return;
+            }
             Player player = event.getEntity();
             Level level = player.level();
             CompoundTag tag = sniffer.getPersistentData();
@@ -168,6 +205,22 @@ public class SnifferEvent {
                 }
             }
         }
+    }
+
+    private static boolean openSaddleWorkstation(PlayerInteractEvent event, Sniffer sniffer) {
+        Player player = event.getEntity();
+        var item = event.getItemStack().getItem();
+        if (!player.isShiftKeyDown() || item instanceof SnifferSaddleUpgradeItem || item instanceof SoulStakeItem
+                || !SnifferSaddleStorage.canUse(sniffer, player, false)) {
+            return false;
+        }
+        if (player instanceof ServerPlayer serverPlayer) {
+            ((ISnifferSaddleData) sniffer).immortalersDelight$getSaddleStorage()
+                    .open(serverPlayer, SnifferSaddleStorage.Page.CRAFTING, false);
+        }
+        event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide()));
+        event.setCanceled(true);
+        return true;
     }
 
     @SubscribeEvent

@@ -29,13 +29,14 @@ public class ReapCropBlock extends CropBlock {
 
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        ItemStack harvestTool = level.isClientSide ? ItemStack.EMPTY : player.getItemInHand(hand).copy();
         if (canReap(state, level, pos, player, hand, hitResult)) {
             if (level.isClientSide){
                 return InteractionResult.SUCCESS;
             }
             boolean temp = false;
             if (level instanceof ServerLevel level1) {
-                List<ItemStack> stacks = getDrops(state, level1, pos, null,player,player.getMainHandItem());
+                List<ItemStack> stacks = getDrops(state, level1, pos, null, player, harvestTool);
                 if (!stacks.isEmpty()) {
                     for (ItemStack stack : stacks) {
                         popResource(level, pos, stack);

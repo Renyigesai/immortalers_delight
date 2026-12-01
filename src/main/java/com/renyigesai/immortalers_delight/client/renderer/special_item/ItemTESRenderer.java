@@ -26,7 +26,6 @@ import net.minecraft.client.resources.model.ModelManager;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -91,43 +90,7 @@ public class ItemTESRenderer extends BlockEntityWithoutLevelRenderer {
         if (item  == ImmortalersDelightItems.BONE_KNIFE.get()) {
             pPoseStack.pushPose();
             pPoseStack.translate(0.5F, 0.5F, 0.5F);
-            float xOffset = 0;
-            float yOffset = 0;
-            float zOffset = 0;
-            int xRotation = 0;
-            int yRotation = 0;
-            int zRotation = 0;
-            //实现物品动画，分视角做变换。
-            if (pullAmount > 0.5f) {
-                pullAmount -= 0.5f;
-                pullAmount *= 2;
-                //抛刀前蓄力动画
-                if (pullAmount <= 0.15f) yOffset -= pullAmount;
-                //抛刀动画
-                if (pullAmount > 0.15f && pullAmount <= 0.85f) {
-                    yOffset += Math.sin(getRotation((pullAmount - 0.18f) * 280));
-                    if (isInHand(pDisplayContext,false)) {
-                        zRotation += (pullAmount - 0.15f) * 640;
-                    } else zRotation += (pullAmount - 0.15f) * 385;
-                }
-                //接刀动画
-                if (pullAmount > 0.85f) {
-                    yOffset += pullAmount -1;
-                    if (isInHand(pDisplayContext,false)) {
-                        zRotation += 90;
-                    } else zRotation += 270;
-                }
-                //第三人称下接刀的落点更低
-                if (isInHand(pDisplayContext,false) && !isInHand(pDisplayContext,true)) {
-                    float extraY = -0.2f * Mth.lerp(pullAmount, 0.0f, 1.0f);
-                    pPoseStack.translate(2 * extraY, extraY, 0);
-                }
-            }
-
-            pPoseStack.translate(xOffset, yOffset, zOffset);
-            pPoseStack.mulPose(Axis.XP.rotationDegrees(xRotation));
-            pPoseStack.mulPose(Axis.YP.rotationDegrees(yRotation));
-            pPoseStack.mulPose(Axis.ZP.rotationDegrees(zRotation));
+            applyChargeAnimation(pPoseStack, pDisplayContext, pullAmount);
             ItemStack stack = //new ItemStack(ImmortalersDelightItems.WARPED_LAUREL.get());
                     new ItemStack(ImmortalersDelightItems.DEBUG_ITEM.get());
             stack.setDamageValue(DebugItem.BONE_KNIFE_MODEL);
@@ -177,12 +140,32 @@ public class ItemTESRenderer extends BlockEntityWithoutLevelRenderer {
 //        BakedModel bakedmodel1 = bakedmodel.getOverrides().resolve(bakedmodel, pStack, clientlevel, pEntity, pSeed);
 //        return bakedmodel1 == null ? this.itemModelShaper.getModelManager().getMissingModel() : bakedmodel1;
 //    }
-    private static boolean isInHand(ItemDisplayContext pDisplayContext,boolean needFirstPerson) {
-        if (needFirstPerson) return pDisplayContext.firstPerson();
-        return pDisplayContext == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND || pDisplayContext == ItemDisplayContext.FIRST_PERSON_LEFT_HAND || pDisplayContext == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND || pDisplayContext == ItemDisplayContext.THIRD_PERSON_LEFT_HAND;
+    private static void applyChargeAnimation(PoseStack poseStack, ItemDisplayContext context, float charge) {
+        if (charge <= 0.5f) {
+            return;
+        }
+        float progress = (charge - 0.5f) * 2f;
+        boolean thirdPerson = context == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND
+                || context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND;
+        boolean inHand = context.firstPerson() || thirdPerson;
+        float yOffset;
+        int zRotation = 0;
+        if (progress <= 0.15f) {
+            yOffset = -progress;
+        } else if (progress <= 0.85f) {
+            yOffset = (float) Math.sin(Math.toRadians((progress - 0.18f) * 280f));
+            float spinSpeed = inHand ? 640f : 385f;
+            zRotation = (int) ((progress - 0.15f) * spinSpeed);
+        } else {
+            yOffset = progress - 1f;
+            zRotation = inHand ? 90 : 270;
+        }
+        if (thirdPerson) {
+            float extraY = -0.2f * progress;
+            poseStack.translate(2 * extraY, extraY, 0);
+        }
+        poseStack.translate(0, yOffset, 0);
+        poseStack.mulPose(Axis.ZP.rotationDegrees(zRotation));
     }
-    private static float getRotation(float pDegrees) {
-    return pDegrees * ((float)Math.PI / 180F);
-}
 
 }

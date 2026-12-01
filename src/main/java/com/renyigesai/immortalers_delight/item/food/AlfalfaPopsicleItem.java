@@ -126,7 +126,8 @@ public class AlfalfaPopsicleItem extends EnchantAbleFoodItem {
                     consumer.getBoundingBox().inflate(range,range / 4, range)
             );
             for (LivingEntity livingentity : entities) {
-                if (livingentity.getUUID() != consumer.getUUID() && livingentity.isAlive() && !consumer.isAlliedTo(livingentity) && !livingentity.isAlliedTo(consumer)) {
+                if (livingentity != consumer && livingentity.isAlive() && !consumer.isAlliedTo(livingentity)
+                        && !livingentity.isAlliedTo(consumer) && consumer.hasLineOfSight(livingentity)) {
                     DamageSource source = consumer.damageSources().indirectMagic(consumer,consumer);
                     livingentity.invulnerableTime = 0;
                     livingentity.hurt(source, (float) damage);

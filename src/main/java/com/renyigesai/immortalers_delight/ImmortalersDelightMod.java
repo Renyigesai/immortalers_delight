@@ -15,6 +15,7 @@ import com.renyigesai.immortalers_delight.compat.init.Ltc2Items;
 import com.renyigesai.immortalers_delight.fluid.ImmortalersDelightFluidTypes;
 import com.renyigesai.immortalers_delight.fluid.ImmortalersDelightFluids;
 import com.renyigesai.immortalers_delight.init.*;
+import com.renyigesai.immortalers_delight.item.SoulStakeItem;
 import com.renyigesai.immortalers_delight.item.weapon.RepeatingCrossbowItem;
 import com.renyigesai.immortalers_delight.item.weapon.WakimayaTantoItem;
 import com.renyigesai.immortalers_delight.network.ImmortalersNetwork;
@@ -83,7 +84,7 @@ public class ImmortalersDelightMod {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public static final boolean isLtc2 = ModList.get().isLoaded("ltc2");
-    private static final String PROTOCOL_VERSION = Integer.toString(1);
+    private static final String PROTOCOL_VERSION = Integer.toString(4);
     public static SimpleChannel NETWORK_WRAPPER = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(ImmortalersDelightMod.MODID, "main_channel"), // 通道唯一标识
             () -> PROTOCOL_VERSION, // 获取当前协议版本
@@ -103,6 +104,7 @@ public class ImmortalersDelightMod {
     public ImmortalersDelightMod() {
         MinecraftForge.EVENT_BUS.register(this);
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+        ImmortalersDelightSounds.SOUNDS.register(bus);
 
         bus.addListener(CommonSetup::init);
 
@@ -374,6 +376,11 @@ public class ImmortalersDelightMod {
         }
 
         public static void registerItemProperties() {
+            ResourceLocation filled = new ResourceLocation(MODID, "filled");
+            ItemProperties.register(ImmortalersDelightItems.SOUL_STAKE.get(), filled,
+                    (stack, level, entity, seed) -> SoulStakeItem.isFilled(stack) ? 1.0F : 0.0F);
+            ItemProperties.register(ImmortalersDelightItems.FRAGILE_SOUL_STAKE.get(), filled,
+                    (stack, level, entity, seed) -> SoulStakeItem.isFilled(stack) ? 1.0F : 0.0F);
             ItemProperties.register(ImmortalersDelightItems.DEBUG_ITEM.get(), new ResourceLocation(MODID + "_" + "model_type"), (stack, world, entity, seed) -> stack.getDamageValue());
             ItemProperties.register(ImmortalersDelightItems.REPEATING_CROSSBOW.get(), new ResourceLocation(MODID + "_" + "pull"), (stack, world, entity, seed) -> {
                 if (entity == null || entity.getUseItem() != stack) {

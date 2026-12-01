@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "immortalers_delight:item/soul_stake"
+  },
+  "overrides": [
+    {
+      "predicate": { "immortalers_delight:filled": 1 },
+      "model": "immortalers_delight:item/soul_stake_filled"
+    }
+  ]
+}

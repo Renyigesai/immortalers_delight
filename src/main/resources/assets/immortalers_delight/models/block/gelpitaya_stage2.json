@@ -3,6 +3,7 @@
 	"credit": "Made with Blockbench",
 	"render_type": "minecraft:cutout",
 	"textures": {
+		"particle": "#2",
 		"2": "immortalers_delight:block/gelpitaya_stage2"
 	},
 	"elements": [

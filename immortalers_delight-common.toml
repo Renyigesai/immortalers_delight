@@ -43,3 +43,7 @@ rightClickHarvest = true
 	#Format: [["input-effect-1", "output-effect-1"], ["input-effect-2", "output-effect-2"], ...etc]
 	reverseInstantEffect = [["minecraft:instant_damage", "minecraft:instant_health"], ["minecraft:blindness", "minecraft:night_vision"]]
 
+
+[SoulStakeBlackList]
+	#Entities that the Soul Stake cannot capture. Use entity IDs or #entity_type_tags.
+	entities = ["minecraft:ender_dragon", "minecraft:wither", "minecraft:warden", "minecraft:elder_guardian", "immortalers_delight:terracotta_golem", "#forge:bosses"]

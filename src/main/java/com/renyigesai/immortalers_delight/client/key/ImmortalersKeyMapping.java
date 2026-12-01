@@ -1,5 +1,6 @@
 package com.renyigesai.immortalers_delight.client.key;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.message.AntiqueToolKeyC2SPackage;
 import com.renyigesai.immortalers_delight.message.KeyAuxiliaryMessage;
@@ -8,6 +9,8 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.client.settings.KeyConflictContext;
+import net.minecraftforge.client.settings.KeyModifier;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.lwjgl.glfw.GLFW;
@@ -39,7 +42,8 @@ public class ImmortalersKeyMapping {
         }
     };
 
-    public static final KeyMapping ANTIQUE_TOOL_SLOT_1 = new KeyMapping("key." + ImmortalersDelightMod.MODID + ".antique_tool_slot_1", GLFW.GLFW_KEY_1,CATEGORY){
+    public static final KeyMapping ANTIQUE_TOOL_SLOT_1 = new KeyMapping("key." + ImmortalersDelightMod.MODID + ".antique_tool_slot_1",
+            KeyConflictContext.IN_GAME, KeyModifier.SHIFT, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_1, CATEGORY) {
         private boolean isDownOld = false;
         @Override
         public void setDown(boolean isDown) {
@@ -61,7 +65,8 @@ public class ImmortalersKeyMapping {
         }
     };
 
-    public static final KeyMapping ANTIQUE_TOOL_SLOT_2 = new KeyMapping("key." + ImmortalersDelightMod.MODID + ".antique_tool_slot_2", GLFW.GLFW_KEY_2,CATEGORY){
+    public static final KeyMapping ANTIQUE_TOOL_SLOT_2 = new KeyMapping("key." + ImmortalersDelightMod.MODID + ".antique_tool_slot_2",
+            KeyConflictContext.IN_GAME, KeyModifier.SHIFT, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_2, CATEGORY) {
         private boolean isDownOld = false;
         @Override
         public void setDown(boolean isDown) {
@@ -83,7 +88,8 @@ public class ImmortalersKeyMapping {
         }
     };
 
-    public static final KeyMapping ANTIQUE_TOOL_SLOT_3 = new KeyMapping("key." + ImmortalersDelightMod.MODID + ".antique_tool_slot_3", GLFW.GLFW_KEY_3,CATEGORY){
+    public static final KeyMapping ANTIQUE_TOOL_SLOT_3 = new KeyMapping("key." + ImmortalersDelightMod.MODID + ".antique_tool_slot_3",
+            KeyConflictContext.IN_GAME, KeyModifier.SHIFT, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_3, CATEGORY) {
         private boolean isDownOld = false;
         @Override
         public void setDown(boolean isDown) {
