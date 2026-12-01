@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "combat",
+  "key": {
+    "W": { "item": "immortalers_delight:blazing_obsidian_walnut" },
+    "S": { "item": "minecraft:stick" }
+  },
+  "pattern": ["WWW", " S ", " S "],
+  "result": { "item": "immortalers_delight:smoldering_split_axe" },
+  "show_notification": true
+}

@@ -7,7 +7,6 @@ import com.renyigesai.immortalers_delight.client.model.BoneKnifeBakedModel;
 import com.renyigesai.immortalers_delight.client.model.ItemTESRBakedModel;
 import com.renyigesai.immortalers_delight.client.renderer.special_item.BoneKnifeItemRenderer;
 import com.renyigesai.immortalers_delight.client.renderer.special_item.ItemTESRenderer;
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
 import com.renyigesai.immortalers_delight.item.ImmortalersKnifeItem;
 import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
 import com.renyigesai.immortalers_delight.util.task.TimekeepingTask;
@@ -65,7 +64,8 @@ public class BoneKnifeItem extends ImmortalersKnifeItem {
             int useTime = getUseTime(stack);
             int maxLoadTime = getMaxLoadTime();
             float buffer = 1 + Math.min((float) useTime / maxLoadTime, 1.0F); // 0.0~1.0 的蓄力比例;
-            double damage = buffer > 1.5f ? (baseDamage + (buffer > 1.8f ? 0.5f : -0.5f)) * buffer : baseDamage;
+            double damage = getTypeId() == BONE_KNIFE_TYPE && buffer > 1.5f
+                    ? (baseDamage + (buffer > 1.8f ? 0.5f : -0.5f)) * buffer : baseDamage;
             multimap.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Tool modifier", (double)attackSpeed + (isPowerful ? extra_attackSpeed : 0), AttributeModifier.Operation.ADDITION));
             multimap.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Tool modifier", damage, AttributeModifier.Operation.ADDITION));
             return multimap;
@@ -82,7 +82,7 @@ public class BoneKnifeItem extends ImmortalersKnifeItem {
     public boolean onLeftClickEntity(ItemStack stack, Player player, Entity entity) {
         boolean b = super.onLeftClickEntity(stack, player, entity);
         int useTime = getUseTime(stack);
-        if (!b && useTime > 0.0F) {
+        if (!b && useTime > 0 && (player.level().isClientSide || getTypeId() == BONE_KNIFE_TYPE)) {
             setUseTime(stack, 0);
         }
         return b;
@@ -91,7 +91,9 @@ public class BoneKnifeItem extends ImmortalersKnifeItem {
     public boolean hurtEnemy(@NotNull ItemStack stack, @NotNull LivingEntity target, @NotNull LivingEntity attacker) {
         boolean b = super.hurtEnemy(stack, target, attacker);
 
-        entityLastUsed.put(attacker.getUUID(), TimekeepingTask.getImmortalTickTime());
+        if (getTypeId() == BONE_KNIFE_TYPE) {
+            entityLastUsed.put(attacker.getUUID(), TimekeepingTask.getImmortalTickTime());
+        }
         return b;
     }
 
@@ -113,7 +115,7 @@ public class BoneKnifeItem extends ImmortalersKnifeItem {
 
         boolean holding = b;
         int useTime = getUseTime(stack);
-        if (level.isClientSide()) {
+        if (level.isClientSide() || getTypeId() == COLUMNAR_GOLD_BLADE_TYPE) {
             CompoundTag tag = stack.getOrCreateTag();
             if (tag.getInt(TAG_PREV_USE_TIME) != tag.getInt(TAG_USE_TIME)) {
                 tag.putInt(TAG_PREV_USE_TIME, getUseTime(stack));
@@ -189,7 +191,7 @@ public class BoneKnifeItem extends ImmortalersKnifeItem {
 
             if (event.getSource().getEntity() instanceof LivingEntity attacker){
                 ItemStack toolStack = attacker.getItemInHand(InteractionHand.MAIN_HAND);
-                if (!toolStack.isEmpty() && toolStack.getItem() instanceof BoneKnifeItem knife) {
+                if (toolStack.getItem() instanceof BoneKnifeItem knife && knife.getTypeId() == BONE_KNIFE_TYPE) {
 
                     if (entityLastUsed.containsKey(attacker.getUUID())) {
                         long lastUsedTime = entityLastUsed.get(attacker.getUUID());

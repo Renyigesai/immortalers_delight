@@ -6,6 +6,11 @@
         {
           "type": "minecraft:item",
           "name": "immortalers_delight:rusty_ancient_blade"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 1,
+          "name": "immortalers_delight:columnar_gold"
         }
       ]
     }

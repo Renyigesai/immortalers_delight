@@ -11,12 +11,14 @@ import com.renyigesai.immortalers_delight.client.renderer.*;
 import com.renyigesai.immortalers_delight.client.renderer.entity.*;
 import com.renyigesai.immortalers_delight.client.renderer.entity.projectile.*;
 import com.renyigesai.immortalers_delight.client.renderer.special_item.LightsaberItemRenderer;
+import com.renyigesai.immortalers_delight.client.renderer.special_item.ItemTESRenderer;
 import com.renyigesai.immortalers_delight.compat.init.Ltc2Items;
 import com.renyigesai.immortalers_delight.fluid.ImmortalersDelightFluidTypes;
 import com.renyigesai.immortalers_delight.fluid.ImmortalersDelightFluids;
 import com.renyigesai.immortalers_delight.init.*;
 import com.renyigesai.immortalers_delight.item.SoulStakeItem;
 import com.renyigesai.immortalers_delight.item.weapon.RepeatingCrossbowItem;
+import com.renyigesai.immortalers_delight.item.weapon.SmolderingSplitAxeItem;
 import com.renyigesai.immortalers_delight.item.weapon.WakimayaTantoItem;
 import com.renyigesai.immortalers_delight.network.ImmortalersNetwork;
 import com.renyigesai.immortalers_delight.screen.AntiqueBagScreen;
@@ -288,6 +290,7 @@ public class ImmortalersDelightMod {
             event.registerEntityRenderer(ImmortalersDelightEntities.TERRACOTTA_GOLEM.get(), TerracottaGolemRenderer::new);
             event.registerEntityRenderer(ImmortalersDelightEntities.SURVEYOR_FANG.get(),SurveyorFangRenderer::new);
             event.registerEntityRenderer(ImmortalersDelightEntities.BASE_EFFECT_CLOUD.get(),EffectCloudBaseRenderer::new);
+            event.registerEntityRenderer(ImmortalersDelightEntities.REDGOLD_ORB.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
             event.registerEntityRenderer(ImmortalersDelightEntities.GAS_EFFECT_CLOUD.get(), GasCloudRenderer::new);
             event.registerEntityRenderer(ImmortalersDelightEntities.WARPED_LAUREL_HITBOX.get(), WarpedLaurelHitBoxRenderer::new);
             event.registerEntityRenderer(ImmortalersDelightEntities.KI_BLAST.get(), KiBlastRenderer::new);
@@ -371,6 +374,7 @@ public class ImmortalersDelightMod {
 
         @SubscribeEvent
         public static void onRegisterAdditionalModels(ModelEvent.RegisterAdditional event) {
+            event.register(ItemTESRenderer.COLUMNAR_GOLD_BLADE_MODEL);
             // 注册额外需要烘焙的模型
             event.register(LightsaberItemRenderer.BLADE_MODEL_LOC);
         }
@@ -382,6 +386,8 @@ public class ImmortalersDelightMod {
             ItemProperties.register(ImmortalersDelightItems.FRAGILE_SOUL_STAKE.get(), filled,
                     (stack, level, entity, seed) -> SoulStakeItem.isFilled(stack) ? 1.0F : 0.0F);
             ItemProperties.register(ImmortalersDelightItems.DEBUG_ITEM.get(), new ResourceLocation(MODID + "_" + "model_type"), (stack, world, entity, seed) -> stack.getDamageValue());
+            ItemProperties.register(ImmortalersDelightItems.SMOLDERING_SPLIT_AXE.get(), new ResourceLocation(MODID + "_" + "smoldering"),
+                    (stack, world, entity, seed) -> SmolderingSplitAxeItem.isBurning(stack) ? 1.0F : 0.0F);
             ItemProperties.register(ImmortalersDelightItems.REPEATING_CROSSBOW.get(), new ResourceLocation(MODID + "_" + "pull"), (stack, world, entity, seed) -> {
                 if (entity == null || entity.getUseItem() != stack) {
                     return 0.0F;

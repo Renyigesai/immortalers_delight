@@ -37,6 +37,7 @@ import javax.annotation.Nullable;
 
 public class ItemTESRenderer extends BlockEntityWithoutLevelRenderer {
     //这个类用于处理使用实体模型的物品的模型
+    public static final ResourceLocation COLUMNAR_GOLD_BLADE_MODEL = new ResourceLocation(ImmortalersDelightMod.MODID, "custom/columnar_gold_blade");
     private final EntityModelSet entityModelSet;
     private final ItemModelShaper itemModelShaper;
     private static final ResourceLocation ALFALFA_DABABA_TEXTURE = new ResourceLocation(ImmortalersDelightMod.MODID,"textures/entity/custom/alfalfa_dababa.png");
@@ -87,14 +88,18 @@ public class ItemTESRenderer extends BlockEntityWithoutLevelRenderer {
             }
 
         }
-        if (item  == ImmortalersDelightItems.BONE_KNIFE.get()) {
+        if (item instanceof BoneKnifeItem) {
             pPoseStack.pushPose();
             pPoseStack.translate(0.5F, 0.5F, 0.5F);
             applyChargeAnimation(pPoseStack, pDisplayContext, pullAmount);
-            ItemStack stack = //new ItemStack(ImmortalersDelightItems.WARPED_LAUREL.get());
-                    new ItemStack(ImmortalersDelightItems.DEBUG_ITEM.get());
-            stack.setDamageValue(DebugItem.BONE_KNIFE_MODEL);
-            BakedModel usingbakedmodel = itemRenderer.getModel(stack,minecraft.level,null,0);
+            BakedModel usingbakedmodel;
+            if (item == ImmortalersDelightItems.COLUMNAR_GOLD_BLADE.get()) {
+                usingbakedmodel = minecraft.getModelManager().getModel(COLUMNAR_GOLD_BLADE_MODEL);
+            } else {
+                ItemStack stack = new ItemStack(ImmortalersDelightItems.DEBUG_ITEM.get());
+                stack.setDamageValue(DebugItem.BONE_KNIFE_MODEL);
+                usingbakedmodel = itemRenderer.getModel(stack, minecraft.level, null, 0);
+            }
             itemRenderer.render(pStack, ItemDisplayContext.NONE, false, pPoseStack, pBuffer, pPackedLight, pPackedOverlay, usingbakedmodel);
             pPoseStack.popPose();
         }

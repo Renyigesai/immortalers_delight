@@ -15,4 +15,3 @@ plugins {
 }
 
 rootProject.name = 'immortalers_delight'
-include 'coremod', 'mainmod'

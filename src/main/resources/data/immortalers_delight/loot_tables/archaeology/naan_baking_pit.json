@@ -8,6 +8,11 @@
         {
           "type": "minecraft:item",
           "name": "immortalers_delight:ku_mesh_non"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 1,
+          "name": "immortalers_delight:columnar_gold"
         }
       ]
     }
