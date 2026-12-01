@@ -2,6 +2,7 @@ package com.renyigesai.immortalers_delight.entities.projectile;
 
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightEntities;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
+import com.renyigesai.immortalers_delight.init.ImmortalersDelightParticleTypes;
 import com.renyigesai.immortalers_delight.item.RedgoldConversion;
 import com.renyigesai.immortalers_delight.potion.ErythrovelitisMobEffect;
 import net.minecraft.core.BlockPos;
@@ -54,7 +55,7 @@ public class RedgoldOrbEntity extends ThrowableItemProjectile {
 
     private void spawnFlames(double x, double y, double z) {
         if (level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(ParticleTypes.FLAME, x, y, z,
+            serverLevel.sendParticles(ImmortalersDelightParticleTypes.REDGOLD_FLAME.get(), x, y, z,
                     10, 0.22D, 0.18D, 0.22D, 0.025D);
         }
     }

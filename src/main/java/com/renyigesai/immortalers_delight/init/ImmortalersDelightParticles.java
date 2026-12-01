@@ -1,6 +1,7 @@
 package com.renyigesai.immortalers_delight.init;
 
 import com.renyigesai.immortalers_delight.client.particle.*;
+import net.minecraft.client.particle.FlameParticle;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -30,6 +31,13 @@ public class ImmortalersDelightParticles {
         event.registerSpecial(ImmortalersDelightParticleTypes.SHOCKED_BLOCK.get(), new ShockedBlockParticle.Provider());
         event.registerSpecial(ImmortalersDelightParticleTypes.RISE_BLOCK.get(), new RiseBlockParticle.Provider());
         event.registerSpriteSet(ImmortalersDelightParticleTypes.BLADE_LIGHT.get(), BladeLightParticle::provider);
+        event.registerSpriteSet(ImmortalersDelightParticleTypes.REDGOLD_FLAME.get(), sprites -> {
+            FlameParticle.Provider flameProvider = new FlameParticle.Provider(sprites);
+            return (type, level, x, y, z, xSpeed, ySpeed, zSpeed) -> {
+                float scale = 0.5F + level.random.nextFloat();
+                return flameProvider.createParticle(type, level, x, y, z, xSpeed, ySpeed, zSpeed).scale(scale);
+            };
+        });
         event.registerSpriteSet(ImmortalersDelightParticleTypes.HATRED_FLAME.get(), HatredFlameParticle::provider);
         event.registerSpriteSet(ImmortalersDelightParticleTypes.WARMING_RING_BIG.get(), WarmingRingBigParticle::provider);
 
