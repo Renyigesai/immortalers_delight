@@ -6,7 +6,7 @@
     "3": "immortalers_delight:block/himekaido_yogurt_pie_inner",
     "bottom": "immortalers_delight:block/himekaido_yogurt_pie_bottom",
     "side": "immortalers_delight:block/himekaido_yogurt_pie_side",
-    "particle": "immortalers_delight:block/himekaido_pie_top",
+    "particle": "immortalers_delight:block/himekaido_yogurt_pie_top",
     "top": "immortalers_delight:block/himekaido_yogurt_pie_top"
   },
   "elements": [

@@ -5,7 +5,8 @@ import com.renyigesai.immortalers_delight.init.ImmortalersDelightMobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -36,8 +37,8 @@ public class ErythrovelitisMobEffect extends BaseMobEffect {
 
     @Mod.EventBusSubscriber(modid = ImmortalersDelightMod.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
     public static class Events {
-        @SubscribeEvent
-        public static void interceptAttack(LivingHurtEvent event) {
+        @SubscribeEvent(priority = EventPriority.HIGHEST)
+        public static void interceptAttack(LivingAttackEvent event) {
             if (event.isCanceled() || event.getEntity().level().isClientSide) return;
             if (!(event.getSource().getEntity() instanceof LivingEntity attacker)) return;
             var instance = attacker.getEffect(ImmortalersDelightMobEffect.ERYTHROVELITIS.get());

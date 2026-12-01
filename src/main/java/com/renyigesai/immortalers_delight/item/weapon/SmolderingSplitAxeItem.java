@@ -7,11 +7,16 @@ import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightTags;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -39,6 +44,8 @@ public class SmolderingSplitAxeItem extends DiggerItem {
     private static final int MAX_HEAT = 5;
     private static final int DECAY_TICKS = 60;
     private static final float BURNING_MINING_MULTIPLIER = 2.0F;
+    private static final ResourceKey<DamageType> DIRECT_HIT_BURST = ResourceKey.create(Registries.DAMAGE_TYPE,
+            new ResourceLocation(ImmortalersDelightMod.MODID, "smoldering_split_axe_explosion"));
 
     public SmolderingSplitAxeItem(Properties properties) {
         super(5.0F, -3.1F, Tiers.IRON, ImmortalersDelightTags.Blocks.MINEABLE_HAMMER, properties);
@@ -118,8 +125,11 @@ public class SmolderingSplitAxeItem extends DiggerItem {
         double centerY = center.getY() + center.getBbHeight() * 0.5D;
         AABB area = new AABB(center.getX() - 1.5D, centerY - 1.5D, center.getZ() - 1.5D,
                 center.getX() + 1.5D, centerY + 1.5D, center.getZ() + 1.5D);
+        DamageSource explosion = level.damageSources().explosion(attacker, attacker);
+        DamageSource directHitBurst = new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                .getHolderOrThrow(DIRECT_HIT_BURST), attacker, attacker);
         for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, area, entity -> entity.isAlive() && entity != attacker)) {
-            target.hurt(level.damageSources().explosion(attacker, attacker), 5.0F);
+            target.hurt(target == center ? directHitBurst : explosion, 5.0F);
         }
         level.playSound(null, center.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 0.45F, 1.45F);
         if (level instanceof ServerLevel serverLevel) {
@@ -131,9 +141,10 @@ public class SmolderingSplitAxeItem extends DiggerItem {
     public static class Events {
         @SubscribeEvent
         public static void onLivingHurt(LivingHurtEvent event) {
-            if (event.getEntity().level().isClientSide || event.getSource().is(DamageTypeTags.IS_EXPLOSION)) return;
-            if (!(event.getSource().getEntity() instanceof LivingEntity attacker)
-                    || event.getSource().getDirectEntity() != attacker) return;
+            DamageSource source = event.getSource();
+            if (event.getEntity().level().isClientSide || !(source.is(DamageTypes.PLAYER_ATTACK)
+                    || source.is(DamageTypes.MOB_ATTACK) || source.is(DamageTypes.MOB_ATTACK_NO_AGGRO))) return;
+            if (!(source.getEntity() instanceof LivingEntity attacker) || source.getDirectEntity() != attacker) return;
             ItemStack stack = attacker.getMainHandItem();
             if (!stack.is(ImmortalersDelightItems.SMOLDERING_SPLIT_AXE.get())) return;
 
