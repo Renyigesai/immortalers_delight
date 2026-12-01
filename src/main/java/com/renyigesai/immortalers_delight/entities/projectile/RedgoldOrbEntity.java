@@ -1,5 +1,6 @@
 package com.renyigesai.immortalers_delight.entities.projectile;
 
+import com.renyigesai.immortalers_delight.client.particle.ShockWaveParticleOption;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightEntities;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightParticleTypes;
@@ -42,9 +43,11 @@ public class RedgoldOrbEntity extends ThrowableItemProjectile {
     @Override
     protected void onHit(HitResult result) {
         super.onHit(result);
-        if (!level().isClientSide) {
+        if (level() instanceof ServerLevel serverLevel) {
             setPos(result.getLocation().x, result.getLocation().y, result.getLocation().z);
             spawnFlames(getX(), getY(), getZ());
+            serverLevel.sendParticles(new ShockWaveParticleOption(-1), getX(), getY() + 0.02D, getZ(),
+                    1, 0.0D, 0.0D, 0.0D, 0.0D);
             if (result instanceof BlockHitResult blockHit) {
                 spawnBlockImpactParticles(blockHit);
             }
