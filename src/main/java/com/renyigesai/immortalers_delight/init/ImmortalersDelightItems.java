@@ -95,7 +95,7 @@ public class ImmortalersDelightItems {
     public static final RegistryObject<Item> SNIFFER_FUR_HALF_TATAMI_MAT;
     @ItemData(zhCn = "嗅探兽鞍")
     public static final RegistryObject<Item> SNIFFER_SADDLE;
-    @ItemData(zhCn = "嗅探兽鞍升级套件", model = ItemData.ModelType.CUSTOM)
+    @ItemData(zhCn = "生活升级", enUs = "Utility Upgrade", model = ItemData.ModelType.CUSTOM)
     public static final RegistryObject<Item> SNIFFER_SADDLE_UPGRADE;
     @ItemData(zhCn = "嗅探兽三座鞍升级套件", enUs = "Sniffer Three-Seat Saddle Upgrade", model = ItemData.ModelType.CUSTOM)
     public static final RegistryObject<Item> SNIFFER_THREE_SEAT_UPGRADE;
