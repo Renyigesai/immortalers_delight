@@ -44,7 +44,7 @@ public class Recipes extends RecipeProvider {
                 .define('S', Items.STICK)
                 .unlockedBy("has_blazing_obsidian_walnut", has(ImmortalersDelightItems.BLAZING_OBSIDIAN_WALNUT.get()))
                 .save(consumer);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ImmortalersDelightItems.REDGOLD_ORB.get())
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ImmortalersDelightItems.REDGOLD_ORB.get(), 8)
                 .pattern(" G ")
                 .pattern("GRG")
                 .pattern(" G ")
