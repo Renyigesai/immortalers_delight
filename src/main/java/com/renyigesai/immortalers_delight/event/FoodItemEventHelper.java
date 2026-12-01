@@ -330,8 +330,7 @@ public class FoodItemEventHelper {
                 InebriatedToxicFoodItem.addInebriatedEffect(itemStack,serverLevel,target);
                 CompoundTag nbt = target.getPersistentData();
                 nbt.putBoolean(PrehistoricPowersMobEffect.USE_OLD_BUFFER,true); //添加永久强化标记
-                if (itemStack.getCraftingRemainingItem() != ItemStack.EMPTY && !player.isCreative()) {
-                    player.addItem(itemStack.getCraftingRemainingItem());
+                if (!player.getAbilities().instabuild) {
                     itemStack.shrink(1);
                 }
             }

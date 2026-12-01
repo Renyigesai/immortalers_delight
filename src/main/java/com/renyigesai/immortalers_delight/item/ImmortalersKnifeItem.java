@@ -51,6 +51,7 @@ public class ImmortalersKnifeItem extends KnifeItem {
     public static final int NEW_ANCIENT_KNIFE_TYPE = 2;
     public static final int PILLAGER_KNIFE_TYPE = 3;
     public static final int BONE_KNIFE_TYPE = 4;
+    public static final int COLUMNAR_GOLD_BLADE_TYPE = 5;
     public static final String ANCIENT_KNIFE_COMBO_SKILL = ImmortalersDelightMod.MODID + "_ancient_knife_combo_skill";
     protected int type_id;
     protected final float attackDamage;

@@ -78,6 +78,19 @@ public class Languages extends LanguageProvider {
 
     @Override
     protected void addTranslations() {
+        add("subtitles.immortalers_delight.fragile_soul_stake_break", "Fragile Soul Stake: Turns to Ash",
+                "易碎的天魂桩：化为灰烬");
+        add("block.immortalers_delight.spoon_block.tips.1", "You need a bowl to eat this.", "你需要一个碗以食用它。");
+        add("item.immortalers_delight.soul_stake.filled", "Filled Soul Stake", "充盈天魂桩");
+        add("item.immortalers_delight.fragile_soul_stake.filled", "Filled Fragile Soul Stake", "充盈易碎天魂桩");
+        add("tooltip.immortalers_delight.soul_stake.entity", "Stored mob: %s", "收纳生物：%s");
+        add("tooltip.immortalers_delight.soul_stake.named", "%s (%s)", "%s（%s）");
+        add("tooltip.immortalers_delight.soul_stake.health", "Health: %s", "生命值：%s");
+        add("tooltip.immortalers_delight.soul_stake.id", "Entity ID: %s", "实体 ID：%s");
+        add("tooltip.immortalers_delight.soul_stake.baby", "Age: Baby", "年龄：幼年");
+        add("tooltip.immortalers_delight.soul_stake.adult", "Age: Adult", "年龄：成年");
+        add("tooltip.immortalers_delight.soul_stake.details", "Hold Shift for details", "按住 Shift 查看详情");
+        add("tooltip.immortalers_delight.soul_stake.effect", "%1$s Lv. %2$s (%3$s)", "%1$s %2$s级（%3$s）");
         try {
             addItems();
             addBlocks();
@@ -202,6 +215,7 @@ public class Languages extends LanguageProvider {
         createTooltip("book_progress","修书进度: %d ‰","Repair progress: %d ‰");
         createTooltip("charged_projectiles","剩余 %d 发","Remaining ammunition: %d .");
         createTooltip("is_immortalers_knives","古制刀","Ancient-style Knife");
+        createTooltip("wakimaya_tanto","纳刀后鞘击派生刀气","After sheathing, a scabbard strike unleashes a blade wave.");
         createTooltip("is_immortalers_hammers","松肉锤","Meat Tenderizer");
         createTooltip("hammers_skill_title_1","势大力沉","Powerful and Heavy");
         createTooltip("hammers_skill_1","全力攻击可短暂眩晕目标","A full-powered attack can briefly stun the target.");
@@ -236,6 +250,11 @@ public class Languages extends LanguageProvider {
         createTooltip("blazing_obsidian_walnut","可投掷，在落点处产生爆炸并破碎","Throwable. It explodes and shatters upon impact.");
         createTooltip("blazing_obsidian_walnut_1","[火成]效果的攻击力增益对其生效","Attack damage bonuses from [Ignition Forging] apply to it.");
         createTooltip("blazing_obsidian_walnut_2","[燃起来了]效果将提升爆炸的威力","[Warm Current Surges] increases the explosion's power.");
+        createTooltip("smoldering_split_axe","随着攻击温度上升，数次之后发生燃烧","Heat rises with each strike. After several blows, it ignites.");
+        createTooltip("columnar_gold","柱状金的纹路似乎像眼睛。长期接触可能导致眼部炎症。","Its markings resemble eyes. Prolonged contact may cause eye inflammation.");
+        createTooltip("redgold_orb","投掷出去会碎裂散播结晶，可能会导致某些金制品发生变化以及对生物的损伤","When thrown, it shatters and scatters crystals that may alter certain gold items and harm living creatures.");
+        createTooltip("columnar_gold_blade","旋转后攻击散播炎症","Attacking after a spin spreads inflammation.");
+        createTooltip("columnar_gold_pickaxe","对坚硬的方块抱有敌意","Harbors a grudge against hard blocks.");
         createTooltip("blazing_obsidian_walnut.persistent","非常稳定，不会在携带时爆炸","Extremely stable; will not explode while carried.");
         createTooltip(IS_COLORFUL + "blazing_obsidian_walnut","它是不是在膨胀？","Is it swelling?");
         createTooltip("blazing_obsidian_walnut.progress","！ %d ！","! %d !");
@@ -363,6 +382,7 @@ public class Languages extends LanguageProvider {
         createEffect(ImmortalersDelightMobEffect.VULNERABLE.get(),"脆弱");
         createEffect(ImmortalersDelightMobEffect.INFERNAL_FORGING.get(),"火成");
         createEffect(ImmortalersDelightMobEffect.CRISP_FORTITUDE.get(),"内在酥质");
+        createEffect(ImmortalersDelightMobEffect.ERYTHROVELITIS.get(),"红帘炎");
         /*药水效果描述*/
         add("effect.immortalers_delight.weak_wither.description","Less harmful decay, less damage and no death. Gives 1 blight damage every 50 ticks, doubles each level, stops damage when health is less than 1, and does not make health less than 1.","更低危害的中毒，伤害更低且不会使得生命值低于50%。每40tick将给予1点魔法伤害，每级伤害值翻倍，在生命不大于生命上限的50%时会停止伤害，且该伤害不会令生命值低于50%。由酩酊效果产生时行为与中毒一致。");
         add("effect.immortalers_delight.weak_poison.description","Dissolves the toxic effects of lower levels, turning lower levels of decay into weak decay.","解除等级更低的中毒效果，将高等级的中毒效果转变为弱中毒，将凋零效果转变为弱凋零。超凡模式下，免疫中毒与弱中毒，凋零效果转变为弱凋零时等级降低，持续时间减少。");
@@ -398,6 +418,7 @@ public class Languages extends LanguageProvider {
         add("effect.immortalers_delight.vulnerable","Increases damage taken by 50% per level.","每级令所受伤害提升50%。");
         add("effect.immortalers_delight.infernal_forging","Stack [Heat] on consecutive hits. [Heat] grants attack speed bonus; once attack speed bonus reaches 4, it instead grants fire damage bonus.","连击时叠加[热力]，[热力]提供攻击速度加成，攻击速度达到4后改为提供火焰伤害加成。");
         add("effect.immortalers_delight.crisp_fortitude","After taking damage a set number of times, restore health equal to the total damage taken during this period.","受伤累计到一定次数后，恢复等同期间所受的所有伤害之和的生命。");
+        add("effect.immortalers_delight.erythrovelitis.description","Attacks made by affected creatures have a chance to be intercepted. Each level multiplies the chance by 1.5. Accumulating 5 minutes of duration raises the level and changes the effect duration to 1 minute.","受到效果的生物发起攻击时有概率被拦截。每级将概率乘以1.5。效果时长累计到5分钟后提升一级，并将时长改为1分钟。");
 
     }
 

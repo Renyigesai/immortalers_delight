@@ -50,6 +50,11 @@
           "type": "minecraft:item",
           "name": "immortalers_delight:sealed_ancient_rations",
           "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 1,
+          "name": "immortalers_delight:columnar_gold"
         }
       ]
     }

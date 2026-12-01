@@ -5,6 +5,8 @@ import com.renyigesai.immortalers_delight.message.AntiqueToolKeyC2SPackage;
 import com.renyigesai.immortalers_delight.message.ImmortalersEffectMessage;
 import com.renyigesai.immortalers_delight.message.KeyAuxiliaryMessage;
 import com.renyigesai.immortalers_delight.message.SnifferSaddleMessage;
+import com.renyigesai.immortalers_delight.message.SnifferRidingViewMessage;
+import com.renyigesai.immortalers_delight.message.SnifferSaddleMenuMessage;
 import com.renyigesai.immortalers_delight.message.TerracottaGolemMessage;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.fml.DistExecutor;
@@ -33,6 +35,16 @@ public class ImmortalersNetwork {
         getChannel().registerMessage(KEY_AUXILIARY_MESSAGE_ID, KeyAuxiliaryMessage.class, KeyAuxiliaryMessage::write, KeyAuxiliaryMessage::read, KeyAuxiliaryMessage::handle);
 
         getChannel().registerMessage(ANTIQUE_TOOL_KEY_C2S_PACKAGE_ID, AntiqueToolKeyC2SPackage.class, AntiqueToolKeyC2SPackage::write, AntiqueToolKeyC2SPackage::read, AntiqueToolKeyC2SPackage::handle);
+        getChannel().messageBuilder(SnifferRidingViewMessage.class, 4, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(SnifferRidingViewMessage::write)
+                .decoder(SnifferRidingViewMessage::read)
+                .consumerNetworkThread(SnifferRidingViewMessage::handle)
+                .add();
+        getChannel().messageBuilder(SnifferSaddleMenuMessage.class, 5, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(SnifferSaddleMenuMessage::write)
+                .decoder(SnifferSaddleMenuMessage::read)
+                .consumerMainThread(SnifferSaddleMenuMessage::handle)
+                .add();
     }
     public static void initChannel() { getChannel(); }
 }

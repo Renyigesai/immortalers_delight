@@ -50,6 +50,7 @@ public class KuuvahkiEffect {
      * 需要注意的是这个类的信息不存盘，跟摔落高度一样退出游戏刷新
      * 所以仅适用于短时间(几秒)的一些状态（例如这是眩晕，如果你希望眩晕一分钟，那可阴的没边了）
      **/
+    private static final String SAVED_TIMER = "ImmortalersKuuvahkiTimer";
     private static final Map<UUID, EffectData> entityHasEffect = new ConcurrentHashMap<>();
 
     public static Map<UUID, EffectData> getEntityMap() {return entityHasEffect;}
@@ -72,6 +73,7 @@ public class KuuvahkiEffect {
         /* 将实体与Buff相关数据保存到Map */
         EffectData effectData = new EffectData(entity.blockPosition(),expireTime,amplifier,entity.getRandom().nextInt());
         entityHasEffect.put(uuid,effectData);
+        saveTimer(entity, effectData);
         if (entity instanceof Player player) player.displayClientMessage(
                 Component.translatable("message." +ImmortalersDelightMod.MODID+ ".effect.kuuvahki", new Object[0]),
                 true);
@@ -121,7 +123,15 @@ public class KuuvahkiEffect {
 
             entityHasEffect.remove(uuid);
         }
+        entity.getPersistentData().remove(SAVED_TIMER);
         onImmortalEffectRemove(entity,lv);
+    }
+
+    static void saveTimer(LivingEntity entity, EffectData data) {
+        CompoundTag timer = new CompoundTag();
+        timer.putLong("Expires", data.getTime());
+        timer.putInt("Amplifier", data.getAmplifier());
+        entity.getPersistentData().put(SAVED_TIMER, timer);
     }
 
     public static void safeRemoveEffect(LivingEntity entity) {
@@ -154,21 +164,7 @@ public class KuuvahkiEffect {
     }
 
     public static void CheckAndClearMap(Level level) {
-        Map<UUID, EffectData> needClearMap = new HashMap<>();
-        for (UUID uuid : entityHasEffect.keySet()) {
-            EffectData effectData = entityHasEffect.get(uuid);
-            if (effectData == null) {continue;}
-            if (TimekeepingTask.getImmortalTickTime() > effectData.getTime()) {
-                needClearMap.put(uuid, effectData);
-            }
-        }
-        for (UUID uuid : needClearMap.keySet()) {
-            if (level instanceof ServerLevel serverLevel && serverLevel.getEntity(uuid) instanceof LivingEntity living) {
-                removeImmortalEffect(living);
-                entityHasEffect.remove(uuid);
-            }
-            if (level.isClientSide()) {entityHasEffect.remove(uuid);}
-        }
+        TimedEffectCleanup.clearExpired(level, entityHasEffect, KuuvahkiEffect::removeImmortalEffect);
     }
 
 //====================================具体逻辑部分，通过外部调用或事件执行具体的效果=========================================//
@@ -193,6 +189,11 @@ public class KuuvahkiEffect {
         if (entity.level().isClientSide()) {return;}
         /* 获取当前实体的效果结束时刻 */
         EffectData effectData = entityHasEffect.get(entity.getUUID());
+        if (effectData == null && entity.getPersistentData().contains(SAVED_TIMER, Tag.TAG_COMPOUND)) {
+            CompoundTag timer = entity.getPersistentData().getCompound(SAVED_TIMER);
+            effectData = new EffectData(entity.blockPosition(), timer.getLong("Expires"), timer.getInt("Amplifier"));
+            entityHasEffect.put(entity.getUUID(), effectData);
+        }
         if (effectData == null) {return;}
         long expireTime = effectData.getTime();
         /* 具体效果的实现逻辑 */

@@ -82,6 +82,10 @@ public class ImmortalersDelightEntities {
                     .build("gas_effect_cloud")
             );
 
+    public static final RegistryObject<EntityType<RedgoldOrbEntity>> REDGOLD_ORB =
+            ENTITY_TYPES.register("redgold_orb", () -> EntityType.Builder.<RedgoldOrbEntity>of(RedgoldOrbEntity::new, MobCategory.MISC)
+                    .sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(1).build("redgold_orb"));
+
     public static final RegistryObject<EntityType<WarpedLaurelHitBoxEntity>> WARPED_LAUREL_HITBOX =
             ENTITY_TYPES.register("warped_laurel_hitbox", () -> EntityType.Builder.<WarpedLaurelHitBoxEntity>of(WarpedLaurelHitBoxEntity::new, MobCategory.MISC)
                     .fireImmune()

@@ -13,7 +13,11 @@
     "PlayerMixin",
     "SnifferMixin",
     "SnifferDataMixin",
-    "SnifferNBTMixin"
+    "SnifferNBTMixin",
+    "SnifferSaddleFurnaceMixin"
+  ],
+  "client": [
+    "CameraMixin"
   ],
   "injectors": {
     "defaultRequire": 1

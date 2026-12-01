@@ -13,6 +13,11 @@
         {
           "type": "minecraft:empty",
           "weight": 17
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 1,
+          "name": "immortalers_delight:columnar_gold"
         }
       ]
     }

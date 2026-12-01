@@ -3,6 +3,7 @@
 	"credit": "Made with Blockbench",
 	"render_type": "minecraft:cutout",
 	"textures": {
+		"particle": "#1",
 		"1": "immortalers_delight:block/tray_top",
 		"2": "immortalers_delight:block/tray_bottom"
 	},

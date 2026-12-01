@@ -27,25 +27,15 @@ public class AntiqueBagHandler {
 
     private static void onAntiqueBagTick(Player player){
         BagRecord oldRecord = ((IPlayerLastAntiqueSlot) player).getLastAntiqueSlot();
-        if (oldRecord != null){
-            ItemStack inSlot = getRealBag(oldRecord, player);
-            boolean stillBag = !inSlot.isEmpty() && inSlot.getItem() instanceof AntiqueBagItem;
-            if (stillBag){
-                if (inSlot.getItem() instanceof AntiqueBagItem bagItem) {
-                    player.getAttributes().removeAttributeModifiers(bagItem.getAllAttributeModifier(inSlot));
-                    player.getAttributes().addTransientAttributeModifiers(bagItem.getAllAttributeModifier(inSlot));
-                }
-            }else {
-                if (oldRecord.stack.getItem() instanceof AntiqueBagItem bagItem) {
-                    player.getAttributes().removeAttributeModifiers(bagItem.getAllAttributeModifier(oldRecord.stack));
-                }
-            }
+        if (oldRecord != null && oldRecord.stack.getItem() instanceof AntiqueBagItem oldBag) {
+            player.getAttributes().removeAttributeModifiers(oldBag.getAllAttributeModifier(oldRecord.stack));
         }
         BagRecord bagRecord = getOptimalBag(player);
         ((IPlayerLastAntiqueSlot)player).setLastAntiqueSlot(bagRecord);
         if (bagRecord != null){
             ItemStack realBag = getRealBag(bagRecord, player);
             if (!realBag.isEmpty() && realBag.getItem() instanceof AntiqueBagItem bagItem) {
+                player.getAttributes().addTransientAttributeModifiers(bagItem.getAllAttributeModifier(realBag));
                 AntiqueBagTickEvent antiqueBagTickEvent = new AntiqueBagTickEvent(TickEvent.Phase.START, player, bagRecord);
                 MinecraftForge.EVENT_BUS.post(antiqueBagTickEvent);
                 bagItem.onAllAntiqueTick(realBag, player, player.level());

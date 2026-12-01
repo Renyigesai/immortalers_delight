@@ -29,47 +29,33 @@ public class PillagerKnifeAddPotionRecipe extends EnchantalCoolerRecipe {
      * Used to check if a recipe matches current crafting inventory
      */
     public boolean matches(@NotNull SimpleContainer inv, @NotNull Level pLevel) {
-        boolean hasPotion = false;
-
-        if (this.getContainer().isEmpty() || this.getContainer().is(inv.getItem(4).getItem())) {
-            for (int j = 0; j < 4; ++j) {
-                ItemStack itemstack = inv.getItem(j);
-                if (PotionUtils.getPotion(itemstack) != Potions.EMPTY || PotionUtils.getCustomEffects(itemstack).size() > 0) {
-                    if (hasPotion) {
-                        return false;
-                    } else {
-                        hasPotion = true;
-                    }
-                }
-            }
-        }
-
-        return hasPotion;
+        return inv.getItem(4).is(ImmortalersDelightItems.PILLAGER_KNIFE.get()) && !findPotion(inv).isEmpty();
     }
 
-    public @NotNull ItemStack assemble(SimpleContainer pInv, RegistryAccess pRegistryAccess) {
+    private static ItemStack findPotion(SimpleContainer inventory) {
         ItemStack potion = ItemStack.EMPTY;
-        ItemStack knife = ItemStack.EMPTY;
-        for (int j = 0; j < 4; ++j) {
-            ItemStack itemstack = pInv.getItem(j);
-            if (PotionUtils.getPotion(itemstack) != Potions.EMPTY || PotionUtils.getCustomEffects(itemstack).size() > 0) {
-                potion = itemstack;
+        for (int slot = 0; slot < 4; slot++) {
+            ItemStack stack = inventory.getItem(slot);
+            if (stack.isEmpty()) continue;
+            if (!potion.isEmpty()
+                    || (PotionUtils.getPotion(stack) == Potions.EMPTY && PotionUtils.getCustomEffects(stack).isEmpty())) {
+                return ItemStack.EMPTY;
             }
+            potion = stack;
         }
-        if (pInv.getItem(4).is(ImmortalersDelightItems.PILLAGER_KNIFE.get())) {
-            knife = pInv.getItem(4);
-        }
-        if (potion.isEmpty() || knife.isEmpty()) {
+        return potion;
+    }
+
+    @Override
+    public @NotNull ItemStack assemble(SimpleContainer pInv, RegistryAccess pRegistryAccess) {
+        ItemStack potion = findPotion(pInv);
+        ItemStack knife = pInv.getItem(4);
+        if (potion.isEmpty() || !knife.is(ImmortalersDelightItems.PILLAGER_KNIFE.get())) {
             return ItemStack.EMPTY;
-        } else {
-            ItemStack itemstack1 = knife.copy();
-            PotionUtils.setPotion(itemstack1, PotionUtils.getPotion(potion));
-            PotionUtils.setCustomEffects(itemstack1, PotionUtils.getCustomEffects(potion));
-            if (PotionUtils.getCustomEffects(potion).isEmpty()) {
-                itemstack1.getOrCreateTag().putInt(PillagersKnifeItem.MAX_POTION_COUNT, 8);
-            } else itemstack1.getOrCreateTag().putInt(PillagersKnifeItem.MAX_POTION_COUNT, 3);
-            return itemstack1;
         }
+        ItemStack result = knife.copy();
+        PillagersKnifeItem.setCoating(result, potion);
+        return result;
     }
 
     /**

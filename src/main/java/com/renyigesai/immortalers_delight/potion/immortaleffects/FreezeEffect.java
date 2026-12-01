@@ -107,21 +107,7 @@ public class FreezeEffect {
     }
 
     public static void CheckAndClearMap(Level level) {
-        Map<UUID, EffectData> needClearMap = new HashMap<>();
-        for (UUID uuid : entityHasEffect.keySet()) {
-            EffectData effectData = entityHasEffect.get(uuid);
-            if (effectData == null) {continue;}
-            if (TimekeepingTask.getImmortalTickTime() > effectData.getTime()) {
-                needClearMap.put(uuid, effectData);
-            }
-        }
-        for (UUID uuid : needClearMap.keySet()) {
-            if (level instanceof ServerLevel serverLevel && serverLevel.getEntity(uuid) instanceof LivingEntity living) {
-                removeImmortalEffect(living);
-                entityHasEffect.remove(uuid);
-            }
-            if (level.isClientSide()) {entityHasEffect.remove(uuid);}
-        }
+        TimedEffectCleanup.clearExpired(level, entityHasEffect, FreezeEffect::removeImmortalEffect);
     }
 
 //====================================具体逻辑部分，通过外部调用或事件执行具体的效果=========================================//

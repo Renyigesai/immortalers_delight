@@ -54,12 +54,16 @@ public class SnifferBrushItem extends BrushItem {
         super(pProperties);
     }
 
+    @Override
     public InteractionResult interactLivingEntity(ItemStack pStack, Player pPlayer, LivingEntity pInteractionTarget, InteractionHand pUsedHand) {
-        if (pPlayer != null && this.calculateHitResult(pPlayer).getType() == HitResult.Type.ENTITY) {
+        if (pInteractionTarget instanceof Sniffer
+                && this.calculateHitResult(pPlayer) instanceof EntityHitResult hit
+                && hit.getEntity() == pInteractionTarget) {
             pPlayer.startUsingItem(pUsedHand);
+            return InteractionResult.CONSUME;
         }
 
-        return InteractionResult.CONSUME;
+        return InteractionResult.PASS;
     }
 
     private HitResult calculateHitResult(LivingEntity pEntity) {

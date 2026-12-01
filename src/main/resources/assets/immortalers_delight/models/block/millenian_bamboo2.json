@@ -5,7 +5,8 @@
 	"textures": {
 		"1": "immortalers_delight:block/millenian_bamboo_side",
 		"2": "immortalers_delight:block/millenian_bamboo_top",
-		"3": "immortalers_delight:block/millenian_bamboo"
+		"3": "immortalers_delight:block/millenian_bamboo",
+		"particle": "#1"
 	},
 	"elements": [
 		{

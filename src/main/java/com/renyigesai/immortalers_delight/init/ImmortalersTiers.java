@@ -37,6 +37,9 @@ public enum ImmortalersTiers implements Tier {
     BONE_KNIFE(1, 125, 3.0F, 1.5F, 11, () -> {
         return Ingredient.of(Items.BONE);
     }),
+    COLUMNAR_GOLD(2, 1000, 8.0F, 3.0F, 14, () -> {
+        return Ingredient.of(ImmortalersDelightItems.COLUMNAR_GOLD.get());
+    }),
     PILLAGER_KNIFE(2, 250, 4.0F, 1.0F, 11, () -> {
         return Ingredient.of(Items.IRON_INGOT);
     }),

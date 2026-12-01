@@ -2,7 +2,6 @@ package com.renyigesai.immortalers_delight.item.food;
 
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightTags;
 import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
@@ -45,14 +44,11 @@ public class NeedStrawDrinkItem extends InebriatedToxicFoodItem{
     public @NotNull ItemStack finishUsingItem (@NotNull ItemStack stack, @NotNull Level level, LivingEntity livingEntity) {
         ItemStack itemStack = super.finishUsingItem(stack, level, livingEntity);
         if (livingEntity instanceof Player player && !player.getAbilities().instabuild) {
-            InteractionHand hand = livingEntity.getUsedItemHand();
-            if (player.getMainHandItem().is(ImmortalersDelightTags.Items.STRAW)) {
-                hand = InteractionHand.MAIN_HAND;
-            }
             if (player.getOffhandItem().is(ImmortalersDelightTags.Items.STRAW)) {
-                hand = InteractionHand.OFF_HAND;
+                player.getOffhandItem().shrink(1);
+            } else if (player.getMainHandItem().is(ImmortalersDelightTags.Items.STRAW)) {
+                player.getMainHandItem().shrink(1);
             }
-            player.getItemInHand(hand).shrink(1);
         }
         return itemStack;
     }

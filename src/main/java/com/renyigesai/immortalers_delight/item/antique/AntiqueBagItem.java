@@ -47,7 +47,7 @@ public class AntiqueBagItem extends Item {
                 }
                 NetworkHooks.openScreen(
                         (ServerPlayer) pPlayer,
-                        getMenuProvider(antiqueBag.getToolSlot(itemInHand),antiqueBag.getAntiqueSlot(itemInHand)),
+                        antiqueBag.getMenuProvider(itemInHand),
                         byteBuf -> byteBuf.writeItem(itemInHand));
                 return InteractionResultHolder.success(itemInHand);
             }
@@ -56,8 +56,10 @@ public class AntiqueBagItem extends Item {
         return super.use(pLevel, pPlayer, pUsedHand);
     }
 
-    public MenuProvider getMenuProvider(ItemStackHandler toolSlots,ItemStackHandler antiqueSlots) {
-        return new SimpleMenuProvider((comstructor,title,player) -> new AntiqueBagMenu(comstructor,title,toolSlots,antiqueSlots), Component.translatable("container.immortalers_delight.antique_bag"));
+    public MenuProvider getMenuProvider(ItemStack bag) {
+        return new SimpleMenuProvider((id, inventory, player) ->
+                new AntiqueBagMenu(id, inventory, getToolSlot(bag), getAntiqueSlot(bag), bag),
+                Component.translatable("container.immortalers_delight.antique_bag"));
     }
 
 
@@ -125,10 +127,17 @@ public class AntiqueBagItem extends Item {
     public void onAllAntiqueTick(ItemStack bag,Player player,Level level){
         if (bag.getItem() instanceof AntiqueBagItem bagItem){
             ItemStackHandler antiqueSlot = bagItem.getAntiqueSlot(bag);
+            boolean noBurningFireTicked = false;
             for (int i = 0; i < antiqueSlot.getSlots(); i++) {
                 ItemStack stackInSlot = antiqueSlot.getStackInSlot(i);
                 if (stackInSlot.getItem() instanceof IAntiqueItem antiqueItem){
                     if (antiqueItem.isTick(player,level)){
+                        if (antiqueItem instanceof NoBurningFireItem) {
+                            if (noBurningFireTicked) {
+                                continue;
+                            }
+                            noBurningFireTicked = true;
+                        }
                         antiqueItem.onTick(player,level);
                     }
                 }

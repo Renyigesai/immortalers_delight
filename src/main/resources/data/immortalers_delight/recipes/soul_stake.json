@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": { "item": "minecraft:netherite_upgrade_smithing_template" },
+  "base": { "item": "immortalers_delight:fragile_soul_stake" },
+  "addition": { "item": "minecraft:netherite_ingot" },
+  "result": {
+    "item": "immortalers_delight:soul_stake"
+  }
+}

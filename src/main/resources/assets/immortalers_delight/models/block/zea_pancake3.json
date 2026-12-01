@@ -2,6 +2,7 @@
 	"format_version": "1.9.0",
 	"credit": "Made with Blockbench",
 	"textures": {
+		"particle": "#3",
 		"1": "immortalers_delight:block/tray_top",
 		"2": "immortalers_delight:block/tray_bottom",
 		"3": "immortalers_delight:block/zea_pancake"

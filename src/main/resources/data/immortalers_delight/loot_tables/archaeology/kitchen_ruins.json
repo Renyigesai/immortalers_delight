@@ -39,6 +39,11 @@
           "type": "minecraft:item",
           "name": "minecraft:sniffer_egg",
           "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 1,
+          "name": "immortalers_delight:columnar_gold"
         }
       ]
     }

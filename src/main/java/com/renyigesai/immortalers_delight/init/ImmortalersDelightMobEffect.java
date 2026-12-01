@@ -29,6 +29,7 @@ public class ImmortalersDelightMobEffect {
     public static final RegistryObject<MobEffect> MAGICAL_REVERSE = REGISTRY.register("magical_reverse", MagicalReverseMobEffect::new);
 
     public static final RegistryObject<MobEffect> GAS_POISON = REGISTRY.register("gas_poison", GasPoisonMobEffect::new);
+    public static final RegistryObject<MobEffect> ERYTHROVELITIS = REGISTRY.register("erythrovelitis", ErythrovelitisMobEffect::new);
     public static final RegistryObject<MobEffect> INEBRIATED = REGISTRY.register("inebriated", InebriatedMobEffect::new);
     public static final RegistryObject<MobEffect> BURN_THE_BOATS = REGISTRY.register("burn_the_boats", ()->
             new BurnTheBoatsMobEffect()

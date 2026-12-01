@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "item": "immortalers_delight:a_bush"
+      "item": "immortalers_delight:a_bush_seeds"
     },
     "title": {
       "translate": "advancements.immortalers_delight.get_a_bush.title"
@@ -21,7 +21,7 @@
         "items": [
           {
             "items": [
-              "immortalers_delight:a_bush"
+              "immortalers_delight:a_bush_seeds"
             ]
           }
         ]
