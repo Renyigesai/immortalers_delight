@@ -4,6 +4,7 @@ import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import vectorwing.farmersdelight.common.registry.ModItems;
 
 import javax.annotation.Nullable;
 
@@ -13,7 +14,7 @@ public final class RedgoldConversion {
     @Nullable
     public static Item getOutput(Item input) {
         if (input == Items.GOLD_BLOCK) return ImmortalersDelightItems.COLUMNAR_GOLD.get();
-        if (input == Items.GOLDEN_SWORD) return ImmortalersDelightItems.COLUMNAR_GOLD_BLADE.get();
+        if (input == ModItems.GOLDEN_KNIFE.get()) return ImmortalersDelightItems.COLUMNAR_GOLD_BLADE.get();
         if (input == Items.GOLDEN_PICKAXE) return ImmortalersDelightItems.COLUMNAR_GOLD_PICKAXE.get();
         return null;
     }

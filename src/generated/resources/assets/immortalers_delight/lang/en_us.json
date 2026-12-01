@@ -972,7 +972,7 @@
   "effect.immortalers_delight.erythrovelitis.description": "Attacks made by affected creatures have a chance to be intercepted. Each level multiplies the chance by 1.5. Accumulating 5 minutes of duration raises the level and changes the effect duration to 1 minute.",
   "tooltip.immortalers_delight.smoldering_split_axe": "Hits build heat; each layer fades after 3 seconds. At 5 layers, attacks deal 12 direct damage, ignite the target, and trigger a small 5-damage blast.",
   "tooltip.immortalers_delight.columnar_gold": "Its markings resemble eyes. Prolonged contact may cause eye inflammation.",
-  "tooltip.immortalers_delight.redgold_orb": "On impact, deals 3 damage nearby, applies Red Curtain Blight for 3 minutes, and converts dropped gold blocks, swords, and pickaxes.",
+  "tooltip.immortalers_delight.redgold_orb": "On impact, deals 3 damage nearby, applies Red Curtain Blight for 3 minutes, and converts dropped gold blocks, Farmer's Delight golden knives, and golden pickaxes.",
   "tooltip.immortalers_delight.columnar_gold_blade": "Rotates when wielded; hits apply Red Curtain Blight for 1 minute.",
   "tooltip.immortalers_delight.columnar_gold_pickaxe": "Diamond mining level; mines blocks with hardness above 10 six times faster.",
   "subtitles.immortalers_delight.fragile_soul_stake_break": "Fragile Soul Stake: Turns to Ash",

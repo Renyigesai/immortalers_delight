@@ -972,7 +972,7 @@
   "effect.immortalers_delight.erythrovelitis.description": "受到效果的生物发起攻击时有概率被拦截。每级将概率乘以1.5。效果时长累计到5分钟后提升一级，并将时长改为1分钟。",
   "tooltip.immortalers_delight.smoldering_split_axe": "攻击叠加热度，每层3秒后衰减。达到5层时进入燃烧模式：直击12点并点燃目标，命中后造成5点小范围爆炸伤害。",
   "tooltip.immortalers_delight.columnar_gold": "柱状金的纹路似乎像眼睛。长期接触可能导致眼部炎症。",
-  "tooltip.immortalers_delight.redgold_orb": "投掷后对落点周围造成3点伤害并施加3分钟红帘炎；可转化金块、金剑和金镐掉落物。",
+  "tooltip.immortalers_delight.redgold_orb": "投掷后对落点周围造成3点伤害并施加3分钟红帘炎；可转化金块、农夫乐事的金刀和金镐掉落物。",
   "tooltip.immortalers_delight.columnar_gold_blade": "旋转挥刃，命中后施加1分钟红帘炎。",
   "tooltip.immortalers_delight.columnar_gold_pickaxe": "钻石挖掘等级；挖掘硬度大于10的方块时速度提升6倍。",
   "subtitles.immortalers_delight.fragile_soul_stake_break": "易碎的天魂桩：化为灰烬",
