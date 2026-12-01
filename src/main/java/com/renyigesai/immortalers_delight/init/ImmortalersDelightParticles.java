@@ -34,7 +34,7 @@ public class ImmortalersDelightParticles {
         event.registerSpriteSet(ImmortalersDelightParticleTypes.REDGOLD_FLAME.get(), sprites -> {
             FlameParticle.Provider flameProvider = new FlameParticle.Provider(sprites);
             return (type, level, x, y, z, xSpeed, ySpeed, zSpeed) -> {
-                float scale = 0.5F + level.random.nextFloat();
+                float scale = 0.5F + level.random.nextFloat() * 1.5F;
                 return flameProvider.createParticle(type, level, x, y, z, xSpeed, ySpeed, zSpeed).scale(scale);
             };
         });
