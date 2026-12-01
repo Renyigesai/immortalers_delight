@@ -5,8 +5,9 @@ import com.google.common.collect.Multimap;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightTags;
-import com.renyigesai.immortalers_delight.init.ImmortalersTiers;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -17,14 +18,19 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DiggerItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Tiers;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+
+import javax.annotation.Nullable;
+import java.util.List;
 
 public class SmolderingSplitAxeItem extends DiggerItem {
     private static final String HEAT = "SmolderingHeat";
@@ -32,13 +38,29 @@ public class SmolderingSplitAxeItem extends DiggerItem {
     private static final String BURNING = "SmolderingBurning";
     private static final int MAX_HEAT = 5;
     private static final int DECAY_TICKS = 60;
+    private static final float BURNING_MINING_MULTIPLIER = 2.0F;
 
     public SmolderingSplitAxeItem(Properties properties) {
-        super(6.0F, -3.1F, ImmortalersTiers.GRINDSTONE_HAMMER, ImmortalersDelightTags.Blocks.MINEABLE_HAMMER, properties);
+        super(5.0F, -3.1F, Tiers.IRON, ImmortalersDelightTags.Blocks.MINEABLE_HAMMER, properties);
     }
 
     public static boolean isBurning(ItemStack stack) {
         return stack.hasTag() && stack.getTag().getBoolean(BURNING);
+    }
+
+    @Override
+    public float getDestroySpeed(ItemStack stack, BlockState state) {
+        float speed = super.getDestroySpeed(stack, state);
+        if (isBurning(stack) && state.is(ImmortalersDelightTags.Blocks.MINEABLE_HAMMER)) {
+            return speed * BURNING_MINING_MULTIPLIER;
+        }
+        return speed;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+        super.appendHoverText(stack, level, tooltip, flag);
+        tooltip.add(Component.translatable("tooltip.immortalers_delight.smoldering_split_axe").withStyle(ChatFormatting.GRAY));
     }
 
     @Override

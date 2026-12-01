@@ -250,11 +250,11 @@ public class Languages extends LanguageProvider {
         createTooltip("blazing_obsidian_walnut","可投掷，在落点处产生爆炸并破碎","Throwable. It explodes and shatters upon impact.");
         createTooltip("blazing_obsidian_walnut_1","[火成]效果的攻击力增益对其生效","Attack damage bonuses from [Ignition Forging] apply to it.");
         createTooltip("blazing_obsidian_walnut_2","[燃起来了]效果将提升爆炸的威力","[Warm Current Surges] increases the explosion's power.");
-        createTooltip("smoldering_split_axe","攻击叠加热度，每层3秒后衰减。达到5层时进入燃烧模式：直击12点并点燃目标，命中后造成5点小范围爆炸伤害。","Hits build heat; each layer fades after 3 seconds. At 5 layers, attacks deal 12 direct damage, ignite the target, and trigger a small 5-damage blast.");
+        createTooltip("smoldering_split_axe","随着攻击温度上升，数次之后发生燃烧","Heat rises with each strike. After several blows, it ignites.");
         createTooltip("columnar_gold","柱状金的纹路似乎像眼睛。长期接触可能导致眼部炎症。","Its markings resemble eyes. Prolonged contact may cause eye inflammation.");
-        createTooltip("redgold_orb","投掷后对落点周围造成3点伤害并施加3分钟红帘炎；可转化金块、农夫乐事的金刀和金镐掉落物。","On impact, deals 3 damage nearby, applies Red Curtain Blight for 3 minutes, and converts dropped gold blocks, Farmer's Delight golden knives, and golden pickaxes.");
-        createTooltip("columnar_gold_blade","旋转挥刃，命中后施加1分钟红帘炎。","Rotates when wielded; hits apply Red Curtain Blight for 1 minute.");
-        createTooltip("columnar_gold_pickaxe","钻石挖掘等级；挖掘硬度大于10的方块时速度提升6倍。","Diamond mining level; mines blocks with hardness above 10 six times faster.");
+        createTooltip("redgold_orb","投掷出去会碎裂散播结晶，可能会导致某些金制品发生变化以及对生物的损伤","When thrown, it shatters and scatters crystals that may alter certain gold items and harm living creatures.");
+        createTooltip("columnar_gold_blade","旋转后攻击散播炎症","Attacking after a spin spreads inflammation.");
+        createTooltip("columnar_gold_pickaxe","对坚硬的方块抱有敌意","Harbors a grudge against hard blocks.");
         createTooltip("blazing_obsidian_walnut.persistent","非常稳定，不会在携带时爆炸","Extremely stable; will not explode while carried.");
         createTooltip(IS_COLORFUL + "blazing_obsidian_walnut","它是不是在膨胀？","Is it swelling?");
         createTooltip("blazing_obsidian_walnut.progress","！ %d ！","! %d !");
