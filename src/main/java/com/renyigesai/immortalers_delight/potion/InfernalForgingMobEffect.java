@@ -36,6 +36,7 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -253,41 +254,39 @@ public class InfernalForgingMobEffect extends BaseMobEffect {
         //火成效果的具体实现：在此处实现攻速/火伤叠层，并处理火焰伤害的加伤
         @SubscribeEvent
         public static void onPlayerTickStart(TickEvent.PlayerTickEvent evt) {
-            Player player = evt.player;
-
-            if (!player.level().isClientSide() && playersNeedMSG.get(player.getUUID()) != null) {
-                //缓存要查的表，避免并发修改错误
-                HashMap<UUID,Byte> bufferC = new HashMap<>(entitiesWithCharges);
-                HashMap<UUID,Byte> bufferS = new HashMap<>(entitiesWithStacks);
-
-                byte charge = bufferC.getOrDefault(player.getUUID(),(byte)0);
-                byte buffStack = bufferS.getOrDefault(player.getUUID(),(byte)0);
-
-                //玩家特殊处理：向客户端同步数据
-                MobEffectInstance effectInstance = player.getEffect(ImmortalersDelightMobEffect.INFERNAL_FORGING.get());
-                if (effectInstance != null && effectInstance.getEffect() instanceof BaseMobEffect effect) {
-                    //拿生效等级
-                    int amplifier = effect.getTruthUsingAmplifier(effectInstance.getAmplifier());
-
-                    //实现灼热联动
-                    float buffer = 1;
-                    if (!player.hasEffect(ImmortalersDelightMobEffect.INCANDESCENCE.get())) buffer = 0.6f;
-
-                    //发包
-                    if (player instanceof ServerPlayer serverPlayer) {
-                        boolean isPowerful = DifficultyModeUtil.isPowerBattleMode();
-                        int maxCharge = getMaxCharges(amplifier,buffer);
-                        //计算当前叠层进度：超凡模式两项一起叠所以只算攻速叠层，普通模式两项总计叠层所以相加
-                        int progress = isPowerful ? charge : charge + buffStack;
-                        float apl = (float) progress / maxCharge;
-                        if (apl > 1) apl = 1;
-                        ImmortalersNetwork.sendNonLocal(new ImmortalersEffectMessage(2,apl),serverPlayer);
-                    }
-                }
-
-                playersNeedMSG.remove(player.getUUID());
+            if (evt.player instanceof ServerPlayer player && playersNeedMSG.remove(player.getUUID()) != null) {
+                syncProgress(player);
             }
         }
+
+        @SubscribeEvent
+        public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
+            if (event.getEntity() instanceof ServerPlayer player) {
+                syncProgress(player);
+            }
+        }
+
+        @SubscribeEvent
+        public static void onPlayerChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
+            if (event.getEntity() instanceof ServerPlayer player) {
+                syncProgress(player);
+            }
+        }
+
+        private static void syncProgress(ServerPlayer player) {
+            MobEffectInstance effectInstance = player.getEffect(ImmortalersDelightMobEffect.INFERNAL_FORGING.get());
+            if (effectInstance == null || !(effectInstance.getEffect() instanceof InfernalForgingMobEffect effect)) return;
+
+            int amplifier = effect.getTruthUsingAmplifier(effectInstance.getAmplifier());
+            float buffer = player.hasEffect(ImmortalersDelightMobEffect.INCANDESCENCE.get()) ? 1.0F : 0.6F;
+            int progress = entitiesWithCharges.getOrDefault(player.getUUID(), (byte) 0);
+            if (!DifficultyModeUtil.isPowerBattleMode()) {
+                progress += entitiesWithStacks.getOrDefault(player.getUUID(), (byte) 0);
+            }
+            float overlay = Math.min(1.0F, (float) progress / getMaxCharges(amplifier, buffer));
+            ImmortalersNetwork.sendNonLocal(new ImmortalersEffectMessage(2, overlay), player);
+        }
+
         @SubscribeEvent
         public static void onCreatureAttack(LivingHurtEvent evt) {
             if (evt.isCanceled() || evt.getSource().is(DamageTypeTags.BYPASSES_EFFECTS)) {

@@ -86,7 +86,7 @@ public class ImmortalersDelightMod {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public static final boolean isLtc2 = ModList.get().isLoaded("ltc2");
-    private static final String PROTOCOL_VERSION = Integer.toString(4);
+    private static final String PROTOCOL_VERSION = Integer.toString(5);
     public static SimpleChannel NETWORK_WRAPPER = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(ImmortalersDelightMod.MODID, "main_channel"), // 通道唯一标识
             () -> PROTOCOL_VERSION, // 获取当前协议版本

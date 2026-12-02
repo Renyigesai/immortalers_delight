@@ -16,6 +16,14 @@ public class CommonProxy {
         // 服务端无操作（或者可以加日志，但不需要更新能力）
     }
 
+    public void setSyncedPowerBattleMode(boolean enabled) {
+    }
+
+    @Nullable
+    public Boolean getSyncedPowerBattleMode() {
+        return null;
+    }
+
     public void init() {
     }
     public Player getClientSidePlayer() {
