@@ -91,9 +91,14 @@ public class ItemTESRenderer extends BlockEntityWithoutLevelRenderer {
         if (item instanceof BoneKnifeItem) {
             pPoseStack.pushPose();
             pPoseStack.translate(0.5F, 0.5F, 0.5F);
-            applyChargeAnimation(pPoseStack, pDisplayContext, pullAmount);
+            boolean columnarGoldBlade = item == ImmortalersDelightItems.COLUMNAR_GOLD_BLADE.get();
+            boolean thirdPerson = pDisplayContext == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND
+                    || pDisplayContext == ItemDisplayContext.THIRD_PERSON_LEFT_HAND;
+            if (!columnarGoldBlade || !thirdPerson) {
+                applyChargeAnimation(pPoseStack, pDisplayContext, thirdPerson, pullAmount);
+            }
             BakedModel usingbakedmodel;
-            if (item == ImmortalersDelightItems.COLUMNAR_GOLD_BLADE.get()) {
+            if (columnarGoldBlade) {
                 usingbakedmodel = minecraft.getModelManager().getModel(COLUMNAR_GOLD_BLADE_MODEL);
             } else {
                 ItemStack stack = new ItemStack(ImmortalersDelightItems.DEBUG_ITEM.get());
@@ -145,13 +150,11 @@ public class ItemTESRenderer extends BlockEntityWithoutLevelRenderer {
 //        BakedModel bakedmodel1 = bakedmodel.getOverrides().resolve(bakedmodel, pStack, clientlevel, pEntity, pSeed);
 //        return bakedmodel1 == null ? this.itemModelShaper.getModelManager().getMissingModel() : bakedmodel1;
 //    }
-    private static void applyChargeAnimation(PoseStack poseStack, ItemDisplayContext context, float charge) {
+    private static void applyChargeAnimation(PoseStack poseStack, ItemDisplayContext context, boolean thirdPerson, float charge) {
         if (charge <= 0.5f) {
             return;
         }
         float progress = (charge - 0.5f) * 2f;
-        boolean thirdPerson = context == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND
-                || context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND;
         boolean inHand = context.firstPerson() || thirdPerson;
         float yOffset;
         int zRotation = 0;
