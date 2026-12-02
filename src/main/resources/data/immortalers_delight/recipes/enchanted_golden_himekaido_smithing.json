@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:smithing_transform",
-  "template": { "item": "immortalers_delight:golden_fabric" },
-  "base": { "item": "immortalers_delight:golden_himekaido" },
-  "addition": { "item": "minecraft:gold_block" },
-  "result": { "item": "immortalers_delight:enchanted_golden_himekaido" }
-}
