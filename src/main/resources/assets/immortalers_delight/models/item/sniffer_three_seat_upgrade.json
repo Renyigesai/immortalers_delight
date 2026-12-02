@@ -1,3 +1,6 @@
 {
-  "parent": "immortalers_delight:item/sniffer_saddle_upgrade"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "immortalers_delight:item/sniffer_three_seat_upgrade"
+  }
 }
