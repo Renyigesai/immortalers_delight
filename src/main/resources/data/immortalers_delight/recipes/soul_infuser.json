@@ -2,19 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "abc",
+    "aba",
     "dad",
     "eae"
   ],
   "key": {
     "a": {
-      "item": "minecraft:netherite_upgrade_smithing_template"
+      "item": "minecraft:netherrack"
     },
     "b": {
       "item": "minecraft:soul_soil"
-    },
-    "c": {
-      "item": "minecraft:rib_armor_trim_smithing_template"
     },
     "d": {
       "item": "minecraft:netherite_scrap"
