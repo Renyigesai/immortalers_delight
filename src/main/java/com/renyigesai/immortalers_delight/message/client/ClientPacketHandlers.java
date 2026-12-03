@@ -47,6 +47,7 @@ public class ClientPacketHandlers {
             if (type == 1) cap.setDeathlessData(data);
             else if (type == 2) cap.setInfernalForgingData(data);
             else if (type == 4) cap.setStunData(data);
+            else if (type == 5) cap.setFightProgressData(data);
         });
     }
 }

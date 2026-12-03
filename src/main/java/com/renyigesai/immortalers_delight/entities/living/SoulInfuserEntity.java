@@ -5,16 +5,21 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.context.ParsedCommandNode;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
+import com.renyigesai.immortalers_delight.api.event.SnifferDropSeedEvent;
+import com.renyigesai.immortalers_delight.event.FightProgressChangeEvent;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightEntities;
 import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
 import com.renyigesai.immortalers_delight.util.task.TimekeepingTask;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.*;
@@ -30,9 +35,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.CommandEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.event.level.ExplosionEvent;
 import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -54,22 +61,33 @@ public class SoulInfuserEntity extends Monster {
     public void setHomePos(Vec3 vec3) {homePos = vec3;}
     private int ignoreDamageTime = 0;              //判断当前是否处于无敌状态，这个值仅服务端
     public int getIgnoreDamageTime() {return ignoreDamageTime;};
-    public void setIgnoreDamageTime(int time) {this.ignoreDamageTime = time;}
+    public void setIgnoreDamageTime(int time) {this.ignoreDamageTime = time;this.setIgnoreDamage(time > 0);}
 //    private int deathArmor = 20;                   //死亡护甲，相当于寄生虫的最小击杀数，这个值是双端的，通过flag同步
     // 集成布尔值访问器
-    private static final EntityDataAccessor<Byte> DATA_FLAGS_ID = SynchedEntityData.defineId(SoulInfuserEntity.class, EntityDataSerializers.BYTE);
-    private static final byte FLAG_MODE_3 = 0x01;      // 第0位：是否进入三阶段
-    private static final byte FLAG_INVULNERABLE = 0x02;   // 第1位：是否处于无敌状态
-    private static final byte FLAG_IS_POWERFUL = 0x04;    // 第2位：是否处在超凡模式
-    private static final byte FLAG_MODE_2 = 0x08;    // 第3位：是否进入二阶段
-    private static final byte FLAG_MODE_4 = 0x16;    // 第4位：是否进入四阶段
+//    private static final EntityDataAccessor<Byte> DATA_FLAGS_ID = SynchedEntityData.defineId(SoulInfuserEntity.class, EntityDataSerializers.BYTE);
+//    private static final byte FLAG_MODE_3 = 0x01;      // 第0位：是否进入三阶段
+//    private static final byte FLAG_INVULNERABLE = 0x02;   // 第1位：是否处于无敌状态
+//    private static final byte FLAG_IS_POWERFUL = 0x04;    // 第2位：是否处在超凡模式
+//    private static final byte FLAG_MODE_2 = 0x08;    // 第3位：是否进入二阶段
+//    private static final byte FLAG_MODE_4 = 0x16;    // 第4位：是否进入四阶段
+
+    private static final EntityDataAccessor<Byte> DATA_FLAGS_ID =
+            SynchedEntityData.defineId(SoulInfuserEntity.class, EntityDataSerializers.BYTE);
+
+    private static final byte FLAG_INVULNERABLE = 0x01;       // Bit 0: 无敌状态 (0000 0001)
+    private static final byte FLAG_IS_POWERFUL  = 0x02;       // Bit 1: 超凡模式 (0000 0010)
+    private static final int  MODE_SHIFT        = 2;          // 阶段值起始位偏移
+    private static final byte MASK_MODE         = 0x03 << MODE_SHIFT; // Bit 2~3: 阶段掩码 (0000 1100)
+
 
 //    protected static final EntityDataAccessor<Integer> BROKEN_DEATH_ARMOR = SynchedEntityData.defineId(SoulInfuserEntity.class, EntityDataSerializers.INT);
 //    public int getBrokenDeathArmor() {return this.getEntityData().get(BROKEN_DEATH_ARMOR);}
 //    public void setBrokenDeathArmor(int brokenCount) {this.getEntityData().set(BROKEN_DEATH_ARMOR,brokenCount);}
 
     private static final Map<UUID,Long>  killed = new HashMap<>();          //记录成为kill指令目标的本实体的UUID
-    public static final Map<BlockPos,Long> protectedPos = new HashMap<>();    //记录受保护的方块坐标，这个值仅服务端
+//    public static final Map<BlockPos,Long> protectedPos = new HashMap<>();    //记录受保护的方块坐标，这个值仅服务端
+// 1. 使用 GlobalPos 区分维度，并使用 ConcurrentHashMap 避免并发异常
+    public static final Map<GlobalPos, Long> protectedPos = new ConcurrentHashMap<>();
 
 
     public SoulInfuserEntity(EntityType<? extends Monster> pEntityType, Level pLevel) {
@@ -86,75 +104,142 @@ public class SoulInfuserEntity extends Monster {
 //        this.entityData.define(BROKEN_DEATH_ARMOR,1);
     }
 
+    private boolean getFlag(byte flag) {
+        return (this.entityData.get(DATA_FLAGS_ID) & flag) != 0;
+    }
+
+    private void setFlag(byte flag, boolean value) {
+        byte flags = this.entityData.get(DATA_FLAGS_ID);
+        if (value) {
+            flags |= flag;
+        } else {
+            flags &= ~flag;
+        }
+        this.entityData.set(DATA_FLAGS_ID, flags);
+    }
+
+    public boolean isIgnoreDamage() {
+        return getFlag(FLAG_INVULNERABLE);
+    }
+
+    public void setIgnoreDamage(boolean invulnerable) {
+        setFlag(FLAG_INVULNERABLE, invulnerable);
+    }
+
     public boolean isPowerMode() {
-        return (this.entityData.get(DATA_FLAGS_ID) & FLAG_IS_POWERFUL) != 0;
+        return getFlag(FLAG_IS_POWERFUL);
     }
 
     public void setPowerMode(boolean active) {
-        byte flags = this.entityData.get(DATA_FLAGS_ID);
-        if (active) {
-            flags |= FLAG_IS_POWERFUL;
-        } else {
-            flags &= ~FLAG_IS_POWERFUL;
-        }
-        this.entityData.set(DATA_FLAGS_ID, flags);
+        setFlag(FLAG_IS_POWERFUL, active);
     }
 
-    /**
-     * 设置是否处于无敌状态
-     */
-    public void setIgnoreDamage(boolean invulnerable) {
-        byte flags = this.entityData.get(DATA_FLAGS_ID);
-        if (invulnerable) {
-            flags |= FLAG_INVULNERABLE;  // 设置第1位为1
-        } else {
-            flags &= ~FLAG_INVULNERABLE; // 设置第1位为0
-        }
-        this.entityData.set(DATA_FLAGS_ID, flags);
-    }
-
-    /**
-     * 获取是否处于无敌状态
-     */
-    public boolean isIgnoreDamage() {
-        return (this.entityData.get(DATA_FLAGS_ID) & FLAG_INVULNERABLE) != 0;
-    }
-
-    /**
-     * 设置进入第几阶段
-     */
+    // ===================== 阶段枚举读写（1 ~ 4 阶段） ===================== //
     public void setModeType(int typeID) {
+        // 1. 边界钳制，防止传入非法阶段号污染其他位
+        int clamped = Mth.clamp(typeID, 1, 4);
+        // 2. 映射到 0 ~ 3 并左移到 Bit 2~3
+        byte encodedMode = (byte) ((clamped - 1) << MODE_SHIFT);
+
         byte flags = this.entityData.get(DATA_FLAGS_ID);
-        if (typeID == 4) {
-            flags |= FLAG_MODE_4;  // 设置第0位为1
-        } else {
-            flags &= ~FLAG_MODE_4; // 设置第0位为0
-        }
-        if (typeID == 3) {
-            flags |= FLAG_MODE_3;  // 设置第0位为1
-        } else {
-            flags &= ~FLAG_MODE_3; // 设置第0位为0
-        }
-        if (typeID == 2) {
-            flags |= FLAG_MODE_2;  // 设置第0位为1
-        } else {
-            flags &= ~FLAG_MODE_2; // 设置第0位为0
-        }
+        // 3. 先清空 Bit 2~3，再写入新阶段，完全不影响 Bit 0 和 Bit 1
+        flags = (byte) ((flags & ~MASK_MODE) | encodedMode);
         this.entityData.set(DATA_FLAGS_ID, flags);
     }
 
-    /**
-     * 获取当前阶段
-     */
     public int getModeType() {
-        int mode = 1;
-        if ((this.entityData.get(DATA_FLAGS_ID) & FLAG_MODE_4) != 0) mode++;
-        if ((this.entityData.get(DATA_FLAGS_ID) & FLAG_MODE_3) != 0) mode++;
-        if ((this.entityData.get(DATA_FLAGS_ID) & FLAG_MODE_2) != 0) mode++;
-        return mode;
+        int raw = (this.entityData.get(DATA_FLAGS_ID) & MASK_MODE) >>> MODE_SHIFT;
+        return raw + 1; // 还原为 1 ~ 4
     }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag pCompound) {
+        super.addAdditionalSaveData(pCompound);
+        pCompound.putInt("ModeType", this.getModeType());
+        pCompound.putBoolean("PowerMode", this.isPowerMode());
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag pCompound) {
+        super.readAdditionalSaveData(pCompound);
+        if (pCompound.contains("ModeType")) {
+            this.setModeType(pCompound.getInt("ModeType"));
+        }
+        if (pCompound.contains("PowerMode")) {
+            this.setPowerMode(pCompound.getBoolean("PowerMode"));
+        }
+    }
+//
+//    public boolean isPowerMode() {
+//        return (this.entityData.get(DATA_FLAGS_ID) & FLAG_IS_POWERFUL) != 0;
+//    }
+//
+//    public void setPowerMode(boolean active) {
+//        byte flags = this.entityData.get(DATA_FLAGS_ID);
+//        if (active) {
+//            flags |= FLAG_IS_POWERFUL;
+//        } else {
+//            flags &= ~FLAG_IS_POWERFUL;
+//        }
+//        this.entityData.set(DATA_FLAGS_ID, flags);
+//    }
+//
+//    /**
+//     * 设置是否处于无敌状态
+//     */
+//    public void setIgnoreDamage(boolean invulnerable) {
+//        byte flags = this.entityData.get(DATA_FLAGS_ID);
+//        if (invulnerable) {
+//            flags |= FLAG_INVULNERABLE;  // 设置第1位为1
+//        } else {
+//            flags &= ~FLAG_INVULNERABLE; // 设置第1位为0
+//        }
+//        this.entityData.set(DATA_FLAGS_ID, flags);
+//    }
+//
+//    /**
+//     * 获取是否处于无敌状态
+//     */
+//    public boolean isIgnoreDamage() {
+//        return (this.entityData.get(DATA_FLAGS_ID) & FLAG_INVULNERABLE) != 0;
+//    }
+//
+//    /**
+//     * 设置进入第几阶段
+//     */
+//    public void setModeType(int typeID) {
+//        byte flags = this.entityData.get(DATA_FLAGS_ID);
+//        if (typeID == 4) {
+//            flags |= FLAG_MODE_4;  // 设置第0位为1
+//        } else {
+//            flags &= ~FLAG_MODE_4; // 设置第0位为0
+//        }
+//        if (typeID == 3) {
+//            flags |= FLAG_MODE_3;  // 设置第0位为1
+//        } else {
+//            flags &= ~FLAG_MODE_3; // 设置第0位为0
+//        }
+//        if (typeID == 2) {
+//            flags |= FLAG_MODE_2;  // 设置第0位为1
+//        } else {
+//            flags &= ~FLAG_MODE_2; // 设置第0位为0
+//        }
+//        this.entityData.set(DATA_FLAGS_ID, flags);
+//    }
+//
+//    /**
+//     * 获取当前阶段
+//     */
+//    public int getModeType() {
+//        int mode = 1;
+//        if ((this.entityData.get(DATA_FLAGS_ID) & FLAG_MODE_4) != 0) mode++;
+//        if ((this.entityData.get(DATA_FLAGS_ID) & FLAG_MODE_3) != 0) mode++;
+//        if ((this.entityData.get(DATA_FLAGS_ID) & FLAG_MODE_2) != 0) mode++;
+//        return mode;
+//    }
 
     private boolean isDangerous() {
+//        return false;
         return this.getModeType() >= 3;
     }
     // ==================== 索敌机制 ==================== //
@@ -232,12 +317,12 @@ public class SoulInfuserEntity extends Monster {
     @Override
     public double getAttributeValue(Attribute pAttribute) {
         double amount = super.getAttributeValue(pAttribute);
-        boolean isPowerful = this.level().isClientSide() ? this.isDangerous() : DifficultyModeUtil.isPowerBattleMode();
+        boolean isPowerful = this.level().isClientSide() ? this.isPowerMode() : DifficultyModeUtil.isPowerBattleMode();
         if (isPowerful) {
             if (pAttribute == Attributes.MAX_HEALTH) amount += 700;
             if (pAttribute == Attributes.ATTACK_DAMAGE) amount += 14;
-            if (pAttribute == Attributes.ARMOR) amount += this.isDangerous() ? 60 : 20;
-            if (pAttribute == Attributes.ARMOR_TOUGHNESS) amount += 20;
+            if (pAttribute == Attributes.ARMOR) amount += this.isDangerous() ? 64 : 24;
+            if (pAttribute == Attributes.ARMOR_TOUGHNESS) amount += 24;
         }
         return amount;
     }
@@ -289,10 +374,16 @@ public class SoulInfuserEntity extends Monster {
     }
     @Override
     public void setHealth(float health) {
-        boolean isLost = health < this.getHealth();
+        float old = this.getHealth();
+        if (health == old) return;
+        boolean isLost = health < old;
         if (!isLost || ignoreDamageTime <= 0) {
             super.setHealth(health);
         }
+
+        FightProgressChangeEvent event = new FightProgressChangeEvent(this,isLost,isLost ? old - health : health - old);
+        MinecraftForge.EVENT_BUS.post(event);
+
     }
     @Override
     public float getHealth() {
@@ -325,8 +416,21 @@ public class SoulInfuserEntity extends Monster {
         if (this.isAlive()) {
             //服务端行为
             if (!this.level().isClientSide) {
+
+                // 在 SoulInfuserEntity.tick() 中：
+                if (!this.level().isClientSide) {
+                    // 刷新间隔（10 tick）必须小于有效期（40 tick），消除保护真空期
+                    if (this.tickCount % 10 == 0) {
+                        long now = this.level().getGameTime();
+                        // 同时保护实体所在格与脚下支撑格
+                        protectedPos.put(GlobalPos.of(this.level().dimension(), this.blockPosition()), now);
+                        protectedPos.put(GlobalPos.of(this.level().dimension(), this.blockPosition().below()), now);
+                    }
+                    // ... 其余逻辑
+                }
+
                 //添加受保护的方块坐标
-                if (this.tickCount % 40 == 0) protectedPos.put(this.blockPosition(),this.level().getGameTime());
+//                if (this.tickCount % 40 == 0) protectedPos.put(this.blockPosition(),this.level().getGameTime());
                 //处理独立无敌帧
                 if (ignoreDamageTime > 0) {
                     if (ignoreDamageTime == 1) this.setIgnoreDamage(false);
@@ -354,6 +458,15 @@ public class SoulInfuserEntity extends Monster {
         return 10;
     }
 
+    @Override
+    public void remove(RemovalReason pReason) {
+        if (!this.level().isClientSide) {
+            protectedPos.remove(GlobalPos.of(this.level().dimension(), this.blockPosition()));
+            protectedPos.remove(GlobalPos.of(this.level().dimension(), this.blockPosition().below()));
+        }
+        super.remove(pReason);
+    }
+
     @Mod.EventBusSubscriber(
             modid = ImmortalersDelightMod.MODID,
             bus = Mod.EventBusSubscriber.Bus.FORGE
@@ -374,19 +487,51 @@ public class SoulInfuserEntity extends Monster {
             }
         }
 
-        //保护脚下的方块不可被破坏
+
+        // 2. 在 SoulInfuserEntityEvents 中：
+        private static boolean isPosProtected(Level level, BlockPos pos) {
+            GlobalPos globalPos = GlobalPos.of(level.dimension(), pos);
+            Long lastTick = SoulInfuserEntity.protectedPos.get(globalPos);
+            if (lastTick == null) {
+                return false;
+            }
+            if (level.getGameTime() > lastTick + 40L) {
+                SoulInfuserEntity.protectedPos.remove(globalPos);
+                return false;
+            }
+            return true;
+        }
+
         @SubscribeEvent
         public static void onBlockBreak(BlockEvent.BreakEvent event) {
-            BlockPos pos = event.getPos();
-            if (SoulInfuserEntity.protectedPos.containsKey(pos)) {
-                if (event.getPlayer().level().getGameTime() > SoulInfuserEntity.protectedPos.getOrDefault(pos,0L) + 20) {
-                    protectedPos.remove(pos);
-                } else {
-                    event.setResult(Event.Result.DENY);
+            if (event.getLevel() instanceof Level level) {
+                if (isPosProtected(level, event.getPos())) {
                     event.setCanceled(true);
                 }
             }
         }
+
+        @SubscribeEvent
+        public static void onExplosionDetonate(ExplosionEvent.Detonate event) {
+            Level level = event.getLevel();
+            if (!level.isClientSide) {
+                event.getAffectedBlocks().removeIf(pos -> isPosProtected(level, pos));
+            }
+        }
+
+        //保护脚下的方块不可被破坏
+//        @SubscribeEvent
+//        public static void onBlockBreak(BlockEvent.BreakEvent event) {
+//            BlockPos pos = event.getPos();
+//            if (SoulInfuserEntity.protectedPos.containsKey(pos)) {
+//                if (event.getPlayer().level().getGameTime() > SoulInfuserEntity.protectedPos.getOrDefault(pos,0L) + 20) {
+//                    protectedPos.remove(pos);
+//                } else {
+//                    event.setResult(Event.Result.DENY);
+//                    event.setCanceled(true);
+//                }
+//            }
+//        }
 
         @SubscribeEvent(priority = EventPriority.LOWEST)
         public static void onOpUseCommand(CommandEvent event) {

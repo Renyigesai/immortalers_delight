@@ -2,32 +2,21 @@ package com.renyigesai.immortalers_delight.block.soul_infuser;
 
 import com.renyigesai.immortalers_delight.entities.projectile.SoulFireHitboxEntity;
 import com.renyigesai.immortalers_delight.entities.projectile.SoulFireballEntity;
-import com.renyigesai.immortalers_delight.message.ImmortalersEffectMessage;
-import com.renyigesai.immortalers_delight.network.ImmortalersNetwork;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.monster.Silverfish;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import com.renyigesai.immortalers_delight.entities.projectile.SoulFireballEntity;
 import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nullable;
@@ -39,7 +28,7 @@ public class FireColumnAttackAction extends SoulInfuserAttackAction{
         super(attackHelper);
         this.cooldown = 320;
         this.duration = 45;
-        this.minDuration = 15;
+        this.minDelay = 15;
     }
 
     @Override
@@ -49,7 +38,7 @@ public class FireColumnAttackAction extends SoulInfuserAttackAction{
 
     @Override
     public boolean isReady() {
-        if (this.attackHelper.getDestroyTarget() == null || !this.attackHelper.getDestroyTarget().isAlive()) return false;
+        if (!isDangerous() || this.attackHelper.getDestroyTarget() == null || !this.attackHelper.getDestroyTarget().isAlive()) return false;
         else return super.isReady();
     }
     @Override
@@ -61,9 +50,9 @@ public class FireColumnAttackAction extends SoulInfuserAttackAction{
 
         if (level.isClientSide()) return;
         //第一段攻击：球状散射火球
-        if (actionTime == 2) {
-            shootOmniSoulFireballBurst(level,pos.above(2).getCenter(), attackHelper.toolEntity, attackHelper.getDestroyTarget());
-        }
+//        if (isDangerous() && actionTime == 2) {
+//            shootOmniSoulFireballBurst(level,pos.above(2).getCenter(), attackHelper.toolEntity, attackHelper.getDestroyTarget());
+//        }
         if (actionTime >= 32) {
 
             LivingEntity target = this.attackHelper.getDestroyTarget();

@@ -15,7 +15,7 @@ public class IgniteAttackAction extends SoulInfuserAttackAction{
         super(attackHelper);
         this.cooldown = 140;
         this.duration = 40;
-        this.minDuration = 20;
+        this.minDelay = 20;
     }
 
 
@@ -48,6 +48,15 @@ public class IgniteAttackAction extends SoulInfuserAttackAction{
         level.addFreshEntity(fireball);
     }
 
+
+    @Override
+    public void endAction() {
+        super.endAction();
+        if (isDangerous()) {
+            this.cooldown = 380;
+        }
+    }
+
     @Override
     public void animationTick() {
         int animationTime = this.attackHelper.getAnimationTime();
@@ -68,7 +77,7 @@ public class IgniteAttackAction extends SoulInfuserAttackAction{
      */
     private void spawnBurstParticles(Level level, ParticleOptions particle,
                                      Vec3 origin, int count, double spread, double speed) {
-        System.out.println("塔露拉点燃攻击生成粒子");
+//        System.out.println("塔露拉点燃攻击生成粒子");
         RandomSource random = level.random;
         for (int i = 0; i < count; i++) {
             double offsetX = random.nextGaussian() * spread;

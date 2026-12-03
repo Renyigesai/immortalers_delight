@@ -58,7 +58,7 @@ public class SoulFireballEntity extends AbstractArrow {
     private static final EntityDataAccessor<Boolean> ID_FOIL = SynchedEntityData.defineId(SoulFireballEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> ID_LAUNCHED = SynchedEntityData.defineId(SoulFireballEntity.class, EntityDataSerializers.BOOLEAN);
 
-    private static final int LAUNCH_TICK = 100;
+    private static final int LAUNCH_TICK = 10;
 
     private static final EntityDataAccessor<Boolean> DATA_DANGEROUS =
             SynchedEntityData.defineId(SoulFireballEntity.class, EntityDataSerializers.BOOLEAN);
@@ -221,7 +221,7 @@ public class SoulFireballEntity extends AbstractArrow {
             launchDir = this.getLookAngle().lengthSqr() > 1.0E-4 ? this.getLookAngle().normalize() : new Vec3(0, 1, 0);
         }
 
-        double boltSpeed = 1.6D;
+        double boltSpeed = 0.8D;
         this.setDeltaMovement(launchDir.scale(boltSpeed));
         this.hasImpulse = true;
 
@@ -259,7 +259,7 @@ public class SoulFireballEntity extends AbstractArrow {
     }
 
     private void triggerExplosion() {
-        float explosionPower = DifficultyModeUtil.isPowerBattleMode() ? 2.0F : 1.0F;
+        float explosionPower = DifficultyModeUtil.isPowerBattleMode() ? 1.5F : 1.0F;
         this.level().explode(this, this.getX(), this.getY(), this.getZ(), explosionPower, false, Level.ExplosionInteraction.NONE);
         this.discard();
     }

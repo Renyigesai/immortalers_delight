@@ -110,7 +110,7 @@ public class SoulInfuserRenderer implements BlockEntityRenderer<SoulInfuserBlock
 
             if (blockEntity.getActions().getAnimationTime() > 0 && blockEntity.getActions().getAnimationTime() <= endTime) {
                 poseStack.pushPose();
-                System.out.println("开始渲染警告图层");
+//                System.out.println("开始渲染警告图层");
                 //修正倒转
                 poseStack.translate(0.5D, 0.5D, 0.5D);
                 poseStack.mulPose(Axis.XP.rotationDegrees(180.0F));

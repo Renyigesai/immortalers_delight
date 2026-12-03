@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.client.model.projectile.ModSkullModel;
+import com.renyigesai.immortalers_delight.client.renderer.ModRenderTypes;
 import com.renyigesai.immortalers_delight.entities.projectile.SoulFireBombEntity;
 import com.renyigesai.immortalers_delight.entities.projectile.SoulFireballEntity;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightBlocks;
@@ -32,6 +33,7 @@ import org.jetbrains.annotations.NotNull;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
+
 public class SoulFireBombRenderer extends EntityRenderer<SoulFireBombEntity> {
     public static final ModelLayerLocation MODEL_LOCATION = new ModelLayerLocation(new ResourceLocation(ImmortalersDelightMod.MODID, "soul_fire_bomb"), "main");
     private static final ResourceLocation LOCATION = new ResourceLocation(ImmortalersDelightMod.MODID,"textures/entity/projectile/soul_fire_bomb.png");
@@ -48,6 +50,30 @@ public class SoulFireBombRenderer extends EntityRenderer<SoulFireBombEntity> {
 
         // 1. 保存当前矩阵堆栈状态（入栈），避免影响后续其他实体的渲染
         pPoseStack.pushPose();
+
+
+        BlockPos blockpos = pEntity.getBeamTarget();
+        if (blockpos != null) {
+            float f3 = (float)blockpos.getX() + 0.5F;
+            float f4 = (float)blockpos.getY() + 0.5F;
+            float f5 = (float)blockpos.getZ() + 0.5F;
+            float f6 = (float)((double)f3 - pEntity.getX());
+            float f7 = (float)((double)f4 - pEntity.getY());
+            float f8 = (float)((double)f5 - pEntity.getZ());
+
+            pPoseStack.pushPose();
+            pPoseStack.translate(f6, f7, f8);
+
+            //渲染光束起点模型
+            float boomRot = ((float)pEntity.tickCount + pPartialTicks) * 4.0F; // 可自定义自转速度
+            this.model.setupAnim(boomRot, 0,0);
+            VertexConsumer boomVertexConsumer = pBuffer.getBuffer(ModRenderTypes.UNLIT_TRANSLUCENT.apply(LOCATION));
+            this.model.renderToBuffer(pPoseStack, boomVertexConsumer, pPackedLight, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+            pPoseStack.popPose();
+
+        }
+
+
 
         //射出后，渲染本体与单个火焰拖尾
         if (pEntity.tickCount > pEntity.getLaunchTick()) {
@@ -76,9 +102,9 @@ public class SoulFireBombRenderer extends EntityRenderer<SoulFireBombEntity> {
 
             //渲染一个方块模型
             pPoseStack.mulPose(Axis.YP.rotationDegrees(Mth.lerp(pPartialTicks, pEntity.yRotO, pEntity.getYRot()) - 90.0F));
-            pPoseStack.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(pPartialTicks, pEntity.xRotO, pEntity.getXRot()) + 90.0F));
-            pPoseStack.mulPose(Axis.XP.rotationDegrees(-90));
-            pPoseStack.translate(-0.75D, 0.5D, -0.5D);
+            pPoseStack.mulPose(Axis.ZP.rotationDegrees(-Mth.lerp(pPartialTicks, pEntity.xRotO, pEntity.getXRot()) - 90.0F));
+//            pPoseStack.mulPose(Axis.XP.rotationDegrees(180));
+            pPoseStack.translate(-0.25D, 0.5D, -0.5D);
             pPoseStack.scale(1.01F, 1.01F, 1.01F);
 
             BlockRenderDispatcher blockRenderDispatcher = Minecraft.getInstance().getBlockRenderer();

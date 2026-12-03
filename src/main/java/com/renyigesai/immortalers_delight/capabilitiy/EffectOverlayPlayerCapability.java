@@ -8,6 +8,10 @@ public class EffectOverlayPlayerCapability implements INBTSerializable<CompoundT
     private float infernalForgingData;
     private float crispFortitudeData;
     private float stunData;
+    private float fightProgressData;
+
+    public float getFightProgressData() {return fightProgressData;}
+    public void setFightProgressData(float fightProgressData) {this.fightProgressData = fightProgressData;}
 
     public float getDeathlessData() {
         return deathlessData;
@@ -42,6 +46,7 @@ public class EffectOverlayPlayerCapability implements INBTSerializable<CompoundT
         compoundTag.putFloat("InfernalForgingData",this.infernalForgingData);
         compoundTag.putFloat("CrispFortitudeData",this.crispFortitudeData);
         compoundTag.putFloat("StunData", this.stunData);
+        compoundTag.putFloat("FightProgressData",this.fightProgressData);
         return compoundTag;}
     @Override
     public void deserializeNBT(CompoundTag nbt) {
@@ -49,5 +54,6 @@ public class EffectOverlayPlayerCapability implements INBTSerializable<CompoundT
         this.infernalForgingData = nbt.getFloat("InfernalForgingData");
         this.crispFortitudeData = nbt.getFloat("CrispFortitudeData");
         this.stunData = nbt.getFloat("StunData");
+        this.fightProgressData = nbt.getFloat("FightProgressData");
     }
 }

@@ -24,6 +24,6 @@ public class ImmortalersEffectMessage {
         else ImmortalersDelightMod.LOGGER.warn("Ignoring {} from direction {}", ImmortalersEffectMessage.class.getSimpleName(), direction);
         context.setPacketHandled(true);
     }
-    public static void handleServer(Player player,int type,float data) { Capability<EffectOverlayPlayerCapability> cap=ImmortalersCapabilities.PLAYER_EFFECT_OVERLAY; player.getCapability(cap).ifPresent(value->{if(type==1)value.setDeathlessData(data);else if(type==2)value.setInfernalForgingData(data);else ImmortalersDelightMod.LOGGER.warn("Ignoring effect message with unknown type {}",type);}); }
+    public static void handleServer(Player player,int type,float data) { Capability<EffectOverlayPlayerCapability> cap=ImmortalersCapabilities.PLAYER_EFFECT_OVERLAY; player.getCapability(cap).ifPresent(value->{if(type==1)value.setDeathlessData(data);else if(type==2)value.setInfernalForgingData(data);else if(type==5)value.setFightProgressData(data);else ImmortalersDelightMod.LOGGER.warn("Ignoring effect message with unknown type {}",type);}); }
     public int getType(){return type;} public float getData(){return data;}
 }

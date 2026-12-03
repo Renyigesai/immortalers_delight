@@ -131,7 +131,7 @@ public class SoulInfuserBlockEntity extends BaseContainerBlockEntity {
     }
 
     public boolean isFuel(ItemStack stack) {
-        return stack.is(ImmortalersDelightItems.MOON_OIL.get());
+        return stack.is(ImmortalersDelightItems.MOON_OIL.get()) || stack.is(ImmortalersDelightItems.DEBUG_ITEM.get());
     }
 
     public void recordFuelSupplier(ServerPlayer player) {
@@ -251,6 +251,9 @@ public class SoulInfuserBlockEntity extends BaseContainerBlockEntity {
                                 pos.getX(),pos.getY(),pos.getZ(),0.0f,0.0f,0.0f);
                     }
                     consumedFuelSupplier = entity.fuelSupplier;
+
+                    if (fuelStack.is(ImmortalersDelightItems.DEBUG_ITEM.get())) entity.charge += 114;
+
                     fuelStack.shrink(1);
                     if (fuelStack.isEmpty()) entity.fuelSupplier = null;
                     entity.charge += 15;

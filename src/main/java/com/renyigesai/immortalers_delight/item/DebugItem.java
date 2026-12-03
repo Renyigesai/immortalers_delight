@@ -9,32 +9,37 @@ import com.renyigesai.immortalers_delight.Config;
 //import com.renyigesai.immortalers_delight.util.datautil.datasaveloadhelper.MagicalReverseMapSaveLoadHelper;
 import com.renyigesai.immortalers_delight.api.ILivingEntityExtension;
 import com.renyigesai.immortalers_delight.entities.living.PiecesHitboxEntity;
-import com.renyigesai.immortalers_delight.entities.projectile.HatredFireHitBoxEntity;
-import com.renyigesai.immortalers_delight.entities.projectile.HatredfireBoltEntity;
-import com.renyigesai.immortalers_delight.entities.projectile.PierceSoulEntity;
-import com.renyigesai.immortalers_delight.entities.projectile.SoulFireHitboxEntity;
+import com.renyigesai.immortalers_delight.entities.living.SoulfugueEntity;
+import com.renyigesai.immortalers_delight.entities.projectile.*;
+import com.renyigesai.immortalers_delight.init.ImmortalersDelightEntities;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
 import com.renyigesai.immortalers_delight.message.ImmortalersEffectMessage;
 import com.renyigesai.immortalers_delight.network.ImmortalersNetwork;
+import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
 import com.renyigesai.immortalers_delight.util.EffectUtils;
 import com.renyigesai.immortalers_delight.util.LivingDamageUtil;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.IntArrayTag;
 import net.minecraft.nbt.NbtUtils;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.SmallFireball;
 import net.minecraft.world.entity.projectile.ThrownTrident;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -43,6 +48,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.PacketDistributor;
 import org.jetbrains.annotations.NotNull;
 
@@ -71,19 +77,30 @@ public class DebugItem extends Item {
         }
 
         if (!pLevel.isClientSide()) {
+
             List<LivingEntity> targets = pLevel.getEntitiesOfClass(
-                    LivingEntity.class, new AABB(pPlayer.getOnPos().above()).inflate(11),
+                    LivingEntity.class, new AABB(pPlayer.getOnPos().above()).inflate(21),
                     e ->e instanceof Enemy && e.isAlive());
             for (LivingEntity entity : targets) {
-                HatredfireBoltEntity fireball = new HatredfireBoltEntity(pLevel,pPlayer,entity, 100);
-                pLevel.addFreshEntity(fireball);
+                double d0 = pPlayer.distanceToSqr(entity);
+                double d1 = entity.getX() - pPlayer.getX();
+                double d2 = entity.getY(0.5D) - pPlayer.getY(0.5D);
+                double d3 = entity.getZ() - pPlayer.getZ();
+                double d4 = Math.sqrt(Math.sqrt(d0)) * 0.5D;
+                SoulFireBombEntity fireBomb = new SoulFireBombEntity( entity, pPlayer, pPlayer.getRandom().triangle(d1, 2.297D * d4), d2, pPlayer.getRandom().triangle(d3, 2.297D * d4),pLevel);
+                fireBomb.setPos( fireBomb.getX(), pPlayer.getY(0.5D) + 0.5D,  fireBomb.getZ());
+                pLevel.addFreshEntity(fireBomb);
+//                SoulFireBombEntity fireBomb = new SoulFireBombEntity()
+//                HatredfireBoltEntity fireball = new HatredfireBoltEntity(pLevel,pPlayer,entity, 100);
+//                pLevel.addFreshEntity(fireball);
                 break;
             }
-            int j = 0;
-            PierceSoulEntity throwntrident = new PierceSoulEntity(pLevel, pPlayer, new ItemStack(ImmortalersDelightItems.SOUL_SWORD.get()));
-            throwntrident.shootFromRotation(pPlayer, pPlayer.getXRot(), pPlayer.getYRot(), 0.0F, 2.5F + (float)j * 0.5F, 1.0F);
+//            int j = 0;
+//            PierceSoulEntity throwntrident = new PierceSoulEntity(pLevel, pPlayer, new ItemStack(ImmortalersDelightItems.SOUL_SWORD.get()));
+//            throwntrident.shootFromRotation(pPlayer, pPlayer.getXRot(), pPlayer.getYRot(), 0.0F, 2.5F + (float)j * 0.5F, 1.0F);
+//
+//            pLevel.addFreshEntity(throwntrident);
 
-            pLevel.addFreshEntity(throwntrident);
         }
 //        IntArrayTag tag = NbtUtils.createUUID(BASE_ATTACK_DAMAGE_UUID);
 //        System.out.println("攻击力" + tag);
@@ -95,6 +112,7 @@ public class DebugItem extends Item {
 
         return super.use(pLevel, pPlayer, pUsedHand);
     }
+
 
     public InteractionResult useOn(UseOnContext pContext) {
         Map<MobEffect, Float[]> map = EffectUtils.getMobEffectWithLevelConfig(Config.EFFECTS_USING_LINEAR_GROWTH.get());

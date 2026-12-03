@@ -1,5 +1,6 @@
 package com.renyigesai.immortalers_delight.entities.projectile;
 
+import com.renyigesai.immortalers_delight.client.particle.IntParticleOption;
 import com.renyigesai.immortalers_delight.client.particle.ShockWaveParticleOption;
 import com.renyigesai.immortalers_delight.fluid.ImmortalersDelightFluids;
 import com.renyigesai.immortalers_delight.init.*;
@@ -251,7 +252,7 @@ public class BlazingObsidianWalnutThrowingEntity extends ThrowableItemProjectile
                     ParticleTypes.LAVA, false, x, y, z, 0, 0.025, 0
             );
         }
-        ShockWaveParticleOption particleOption = new ShockWaveParticleOption(7);
+        IntParticleOption particleOption = new IntParticleOption(ImmortalersDelightParticleTypes.SHOCK_WAVE.get(),7);
         this.level().addAlwaysVisibleParticle(particleOption, false, this.getX(), this.getY() + 0.25, this.getZ(), 0.0D, 0.0D, 0.0D);
 
         for(int i = 0; i < 8; ++i) {

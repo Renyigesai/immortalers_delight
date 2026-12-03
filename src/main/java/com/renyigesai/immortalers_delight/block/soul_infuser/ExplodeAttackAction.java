@@ -33,10 +33,10 @@ import java.util.Map;
 public class ExplodeAttackAction extends SoulInfuserAttackAction {
     public ExplodeAttackAction(SoulInfuserAttackHelper attackHelper) {
         super(attackHelper);
-        this.cooldown = 800;
+        this.cooldown = 400;
         this.duration = 75;
         this.nextReadyTime = 400;
-        this.minDuration = 10;
+        this.minDelay = 10;
     }
 
     @Override
@@ -78,12 +78,15 @@ public class ExplodeAttackAction extends SoulInfuserAttackAction {
 
         //连招：在结束时直接开启火环的攻击
 //        BlockPos pos = this.attackHelper.getBlockPos();
-        if (this.attackHelper.level() == null) return;
-        Level level = this.attackHelper.level();
-        if (level.isClientSide()) return;
+        if (isDangerous()) {
+            this.cooldown = 800;
 
-        if (this.attackHelper.getActionMap().containsKey(SoulInfuserAttackHelper.ID_ATTACK_FIRE_RING)) {
-            attackHelper.nextActions.add(SoulInfuserAttackHelper.ID_ATTACK_FIRE_RING);
+            if (this.attackHelper.level() == null) return;
+            Level level = this.attackHelper.level();
+            if (level.isClientSide()) return;
+
+            if (this.attackHelper.getActionMap().containsKey(SoulInfuserAttackHelper.ID_ATTACK_FIRE_RING)) {
+                attackHelper.nextActions.add(SoulInfuserAttackHelper.ID_ATTACK_FIRE_RING);
 //                    if (this.attackHelper.getActionMap().get(SoulInfuserAttackHelper.ID_ATTACK_FIRE_RING) instanceof FireRingAttackAction fireRing) {
 //                fireRing.setCanUse(true);
 //                attackHelper.setAttackType(SoulInfuserAttackHelper.ID_ATTACK_FIRE_RING);
@@ -93,8 +96,8 @@ public class ExplodeAttackAction extends SoulInfuserAttackAction {
 //                if (state.hasProperty(SoulInfuserBlock.AGE)) level.setBlockAndUpdate(pos, state.setValue(SoulInfuserBlock.AGE,SoulInfuserAttackHelper.ID_ATTACK_FIRE_RING));
 //
 //            }
+            }
         }
-
     }
 
     protected final Map<Entity, Integer> victims = Maps.newHashMap(); // 记录受影响实体及下次可再次受影响的刻数
@@ -134,7 +137,7 @@ public class ExplodeAttackAction extends SoulInfuserAttackAction {
 
     @Override
     public void animationTick() {
-        System.out.println("爆炸行为的客户端tick");
+//        System.out.println("爆炸行为的客户端tick");
         int animationTime = this.attackHelper.getAnimationTime();
         BlockPos pos = this.attackHelper.getBlockPos();
         if (this.attackHelper.level() == null) return;

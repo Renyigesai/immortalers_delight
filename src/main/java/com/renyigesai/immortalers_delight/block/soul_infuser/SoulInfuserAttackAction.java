@@ -9,7 +9,7 @@ public class SoulInfuserAttackAction implements IActions {
     protected int cooldown;                         // 冷却时间
     protected int actionTime;                       // 当前行为已经进行的时间（服务端）
     protected int duration;                         // 持续时间
-    protected int minDuration;                      // 技能结束时锁定其他技能发动的最小冷却时间，这是为了避免出现无缝连招
+    protected int minDelay;                         // 技能结束时锁定其他技能发动的最小冷却时间，这是为了避免出现无缝连招
     protected SoulInfuserAttackHelper attackHelper; // 行为驱动器，注意以上字段都是仅服务端，这个是双端
 
     public SoulInfuserAttackAction(SoulInfuserAttackHelper attackHelper) {
@@ -18,8 +18,11 @@ public class SoulInfuserAttackAction implements IActions {
         this.actionTime = 0;
         this.cooldown = 99999;
         this.duration = 99;
-        this.minDuration = 1;
+        this.minDelay = 1;
     }
+
+    //是否是强化阶段
+    public boolean isDangerous() {return this.attackHelper.getModeID() > 1;}
 
     //判断行为是否可以启动的方法，用于检查冷却以及其他条件（注意出场爆炸没有目标也执行，所以这里没有放目标判定）
     @Override
@@ -48,9 +51,9 @@ public class SoulInfuserAttackAction implements IActions {
     //行为结束时的方法，用于重置冷却以及其他行为
     @Override
     public void endAction() {
-        this.nextReadyTime = this.attackHelper.getAttackTime() + cooldown;
+        this.nextReadyTime = this.attackHelper.getAttackTime() + (int) (cooldown * (isDangerous() ? 1.4f : 0.6f));
         this.actionTime = 0;
-        this.attackHelper.weakTime = this.minDuration;
+        this.attackHelper.weakTime = this.minDelay;
     }
 
     // =================== 客户端行为 =================== //

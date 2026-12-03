@@ -1,9 +1,6 @@
 package com.renyigesai.immortalers_delight.block.soul_infuser;
 
 import com.google.common.collect.Maps;
-import com.renyigesai.immortalers_delight.client.particle.CircleTwinkleParticleOption;
-import com.renyigesai.immortalers_delight.client.particle.SpiralSoulParticleOption;
-import com.renyigesai.immortalers_delight.client.particle.TwinkleParticleOption;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightParticleTypes;
 import com.renyigesai.immortalers_delight.message.ImmortalersEffectMessage;
 import com.renyigesai.immortalers_delight.network.ImmortalersNetwork;
@@ -11,12 +8,10 @@ import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -38,7 +33,7 @@ public class FireRingAttackAction extends SoulInfuserAttackAction {
         super(attackHelper);
         this.duration = 30;
         this.nextReadyTime = 99999;
-        this.minDuration = 25;
+        this.minDelay = 25;
     }
 //    @Override
 //    public boolean isReady() {
@@ -112,7 +107,7 @@ public class FireRingAttackAction extends SoulInfuserAttackAction {
 
     @Override
     public void animationTick() {
-        System.out.println("火环行为的客户端tick");
+//        System.out.println("火环行为的客户端tick");
         int animationTime = this.attackHelper.getAnimationTime();
         BlockPos pos = this.attackHelper.getBlockPos();
         if (this.attackHelper.level() == null) return;

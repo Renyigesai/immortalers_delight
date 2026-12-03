@@ -254,6 +254,7 @@ public class ImmortalersDelightMod {
             modelLayers.put(SoulFireBombRenderer.MODEL_LOCATION,SoulFireBombRenderer::createSkullLayer);
             modelLayers.put(FireMonolithEntityModel.LAYER_LOCATION, FireMonolithEntityModel::createBodyLayer);
             modelLayers.put(EphemoceraModel.LAYER_LOCATION, EphemoceraModel::createBodyLayer);
+            modelLayers.put(SoulfugueModel.LAYER_LOCATION, SoulfugueModel::createBodyLayer);
 
             modelLayers.put(BreadOfWarModel.BREAD_OF_WAR, BreadOfWarModel::createBodyLayer);
             modelLayers.put(RotatingRoastMeatModel.ROTATING_ROAST_MEAT,RotatingRoastMeatModel::createBodyLayer);
@@ -307,6 +308,7 @@ public class ImmortalersDelightMod {
             event.registerEntityRenderer(ImmortalersDelightEntities.FOCUSED_SOUL.get(), SoulInfuserTargetRenderer::new);
             event.registerEntityRenderer(ImmortalersDelightEntities.SHADOW_OF_REVENANT.get(), FireMonolithRenderer::new);
             event.registerEntityRenderer(ImmortalersDelightEntities.EPHEMOCERA.get(), EphemoceraEntityRenderer::new);
+            event.registerEntityRenderer(ImmortalersDelightEntities.SOULFUGUE.get(), SoulfugueEntityRenderer::new);
             event.registerEntityRenderer(ImmortalersDelightEntities.SOUL_FIRE_BOMB.get(), SoulFireBombRenderer::new);
         }
 
@@ -420,6 +422,7 @@ public class ImmortalersDelightMod {
             event.registerAboveAll("infernal_forging_hud", InfernalForgingHUD.getInstance());
             event.registerAboveAll("crisp_fortitude_hud", CrispFortitudeHUD.getInstance());
             event.registerAboveAll("food_progress", FoodProgressIndicatorHUD.getInstance());
+            event.registerAboveAll("fight_progress", FightProgressHUD.getInstance());
         }
 
         @SubscribeEvent

@@ -191,7 +191,7 @@ public class ShockWaveParticle extends TextureSheetParticle {
      * 尖啸粒子工厂类，用于创建粒子实例（适配Forge粒子注册规范）
      */
     @OnlyIn(Dist.CLIENT)
-    public static class ShockWaveParticleProvider implements ParticleProvider<ShockWaveParticleOption> {
+    public static class ShockWaveParticleProvider implements ParticleProvider<IntParticleOption> {
         private final SpriteSet sprite; // 粒子纹理精灵集（存储多个纹理帧）
 
         /**
@@ -214,8 +214,8 @@ public class ShockWaveParticle extends TextureSheetParticle {
          * @param pZSpeed Z轴速度（未使用）
          * @return 初始化后的尖啸粒子实例
          */
-        public Particle createParticle(ShockWaveParticleOption pType, ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed) {
-            ShockWaveParticle shockwaveparticle = new ShockWaveParticle(pLevel, pX, pY, pZ, sprite, pType.getCountdown());
+        public Particle createParticle(IntParticleOption pType, ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed) {
+            ShockWaveParticle shockwaveparticle = new ShockWaveParticle(pLevel, pX, pY, pZ, sprite, pType.getValue());
             shockwaveparticle.setAlpha(1.0F);          // 初始化透明度为1.0F（完全不透明）
             return shockwaveparticle;
         }

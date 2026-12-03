@@ -1,6 +1,7 @@
 package com.renyigesai.immortalers_delight.item.food.obsidian_walnut;
 
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
+import com.renyigesai.immortalers_delight.client.particle.IntParticleOption;
 import com.renyigesai.immortalers_delight.client.particle.ScreenLayerParticleOption;
 import com.renyigesai.immortalers_delight.client.particle.ShockWaveParticleOption;
 import com.renyigesai.immortalers_delight.entities.projectile.BlazingObsidianWalnutThrowingEntity;
@@ -292,7 +293,7 @@ public class BlazingObsidianWalnutItem extends Item {
                     ParticleTypes.LAVA, false, x, y, z, 0, 0.025, 0
             );
         }
-        ShockWaveParticleOption particleOption = new ShockWaveParticleOption(7);
+        IntParticleOption particleOption = new IntParticleOption(ImmortalersDelightParticleTypes.SHOCK_WAVE.get(),7);
         level.addAlwaysVisibleParticle(particleOption, false, pPos.x, pPos.y + 0.25, pPos.z, 0.0D, 0.0D, 0.0D);
 
         for(int i = 0; i < 8; ++i) {

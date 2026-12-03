@@ -15,14 +15,14 @@ public class FireRainAttackAction extends SoulInfuserAttackAction{
         super(attackHelper);
         this.cooldown = 900;
         this.duration = 210;
-        this.minDuration = 110;
+        this.minDelay = 110;
     }
 
 
 
     @Override
     public boolean isReady() {
-        if (this.attackHelper.getDestroyTarget() == null || !this.attackHelper.getDestroyTarget().isAlive()) return false;
+        if (!isDangerous() || this.attackHelper.getDestroyTarget() == null || !this.attackHelper.getDestroyTarget().isAlive()) return false;
         else return super.isReady();
     }
     @Override
@@ -83,7 +83,7 @@ public class FireRainAttackAction extends SoulInfuserAttackAction{
      */
     private void spawnBurstParticles(Level level, ParticleOptions particle,
                                      Vec3 origin, int count, double spread, double speed) {
-        System.out.println("塔露拉点燃攻击生成粒子");
+//        System.out.println("塔露拉点燃攻击生成粒子");
         RandomSource random = level.random;
         for (int i = 0; i < count; i++) {
             double offsetX = random.nextGaussian() * spread;

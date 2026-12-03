@@ -2,6 +2,7 @@ package com.renyigesai.immortalers_delight.entities.projectile;
 
 import com.google.common.collect.Lists;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
+import com.renyigesai.immortalers_delight.client.particle.IntParticleOption;
 import com.renyigesai.immortalers_delight.client.particle.ShockWaveParticleOption;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightEntities;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
@@ -218,7 +219,7 @@ public class GasCloudEntity extends EffectCloudBaseEntity{
     public static void spawnShriekParticle(Level level, double x, double y, double z, int delay, int type) {
         if (level == null) return;
         if (type == 0) {
-            ShockWaveParticleOption particleOption = new ShockWaveParticleOption(delay);
+            IntParticleOption particleOption = new IntParticleOption(ImmortalersDelightParticleTypes.SHOCK_WAVE.get(),delay);
             if (level instanceof ServerLevel serverLevel && !serverLevel.isClientSide()) {
                 serverLevel.sendParticles(
                         particleOption,  // 粒子参数（含SHRIEK类型+delay）

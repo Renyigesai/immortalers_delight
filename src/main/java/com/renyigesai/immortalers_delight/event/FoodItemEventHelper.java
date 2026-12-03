@@ -2,11 +2,13 @@ package com.renyigesai.immortalers_delight.event;
 
 import com.mojang.datafixers.util.Pair;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
+import com.renyigesai.immortalers_delight.client.particle.IntParticleOption;
 import com.renyigesai.immortalers_delight.client.particle.ShockWaveParticleOption;
 import com.renyigesai.immortalers_delight.entities.projectile.KiBlastEntity;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightFoodProperties;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightMobEffect;
+import com.renyigesai.immortalers_delight.init.ImmortalersDelightParticleTypes;
 import com.renyigesai.immortalers_delight.item.food.InebriatedToxicFoodItem;
 import com.renyigesai.immortalers_delight.potion.GasPoisonMobEffect;
 import com.renyigesai.immortalers_delight.potion.MagicalReverseMobEffect;
@@ -203,7 +205,7 @@ public class FoodItemEventHelper {
     }
     public static void spawnShriekParticle(ServerLevel serverLevel, double x, double y, double z, int delay) {
         // 1. 创建粒子参数（封装delay）
-        ShockWaveParticleOption particleOption = new ShockWaveParticleOption(delay);
+        IntParticleOption particleOption = new IntParticleOption(ImmortalersDelightParticleTypes.SHOCK_WAVE.get(),delay);
 
         // 2. 调用带ParticleOptions的sendParticles重载方法
         serverLevel.sendParticles(

@@ -216,8 +216,11 @@ public class ImmortalersDelightEntities {
 
     public static final RegistryObject<EntityType<EphemoceraEntity>> EPHEMOCERA =
             ENTITY_TYPES.register("ephemocera", () -> EntityType.Builder.<EphemoceraEntity>of(EphemoceraEntity::new, MobCategory.MONSTER)
-                    .sized(1.0f, 3.0f).build("ephemocera"));
+                    .sized(0.9F, 0.5F).clientTrackingRange(8).build("ephemocera"));
 
+    public static final RegistryObject<EntityType<SoulfugueEntity>> SOULFUGUE =
+            ENTITY_TYPES.register("soulfugue", () -> EntityType.Builder.<SoulfugueEntity>of(SoulfugueEntity::new, MobCategory.MONSTER)
+                    .sized(0.9F, 0.5F).clientTrackingRange(8).build("soulfugue"));
     public static final RegistryObject<EntityType<SoulFireBombEntity>> SOUL_FIRE_BOMB =
             ENTITY_TYPES.register("soul_fire_bomb", () -> EntityType.Builder.<SoulFireBombEntity>of(SoulFireBombEntity::new, MobCategory.MISC)
                     .sized(0.875F, 0.875F)

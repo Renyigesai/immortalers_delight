@@ -23,5 +23,6 @@ public class ImmortalersDelightEntityAttributes {
         event.put(ImmortalersDelightEntities.FOCUSED_SOUL.get(), SoulInfuserTargetEntity.createAttributes().build());
         event.put(ImmortalersDelightEntities.SHADOW_OF_REVENANT.get(), FireMonolithEntity.createAttributes().build());
         event.put(ImmortalersDelightEntities.EPHEMOCERA.get(), EphemoceraEntity.createAttributes().build());
+        event.put(ImmortalersDelightEntities.SOULFUGUE.get(), EphemoceraEntity.createAttributes().build());
     }
 }

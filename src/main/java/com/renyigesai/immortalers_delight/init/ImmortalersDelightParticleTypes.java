@@ -22,15 +22,17 @@ public class ImmortalersDelightParticleTypes {
     // 第一个参数：粒子ID（yourmod:extra_size）
     // 第二个参数：是否为“永远显示”（false=按常规视距渲染）
     // 第三个参数：关联ParticleOption的反序列化器
-    public static final RegistryObject<ParticleType<ShockWaveParticleOption>> SHOCK_WAVE =
+
+    public static final RegistryObject<ParticleType<IntParticleOption>> SHOCK_WAVE =
             REGISTRY.register("shock_wave",
-                    () -> new ParticleType<>(false, ShockWaveParticleOption.DESERIALIZER) {
+                    () -> new ParticleType<>(false, IntParticleOption.DESERIALIZER) {
                         @Override
-                        public Codec<ShockWaveParticleOption> codec() {
-                            return ShockWaveParticleOption.CODEC;
+                        public Codec<IntParticleOption> codec() {
+                            return IntParticleOption.codec(this);
                         }
                     }
             );
+
     public static final RegistryObject<ParticleType<SpiralSoulParticleOption>> SPIRAL_SOUL =
             REGISTRY.register("spiral_soul",
                     () -> new ParticleType<>(false, SpiralSoulParticleOption.DESERIALIZER) {
@@ -106,5 +108,18 @@ public class ImmortalersDelightParticleTypes {
                     });
     public static final RegistryObject<SimpleParticleType> HATRED_FLAME = REGISTRY.register("hatred_flame", () -> new SimpleParticleType(false));
     public static final RegistryObject<SimpleParticleType> WARMING_RING_BIG = REGISTRY.register("warming_ring_big", () -> new SimpleParticleType(false));
+
+    public static final RegistryObject<ParticleType<IntParticleOption>> SOUL_SHOCK_WAVE =
+            REGISTRY.register("soul_shock_wave",
+                    () -> new ParticleType<>(false, IntParticleOption.DESERIALIZER) {
+                        @Override
+                        public Codec<IntParticleOption> codec() {
+                            // 传入 this，将当前匿名内部类实例（即 SOUL_SHOCK_WAVE 的 ParticleType）绑定到 Codec
+                            return IntParticleOption.codec(this);
+                        }
+                    }
+            );
+    public static final RegistryObject<SimpleParticleType> SOUL_EXPLOSION = REGISTRY.register("explosion_soul", () -> new SimpleParticleType(false));
+
 
 }

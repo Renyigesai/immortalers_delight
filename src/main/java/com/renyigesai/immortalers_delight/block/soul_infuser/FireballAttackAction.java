@@ -1,32 +1,20 @@
 package com.renyigesai.immortalers_delight.block.soul_infuser;
 
-import com.renyigesai.immortalers_delight.client.particle.CircleTwinkleParticleOption;
-import com.renyigesai.immortalers_delight.client.particle.SpiralSoulParticleOption;
-import com.renyigesai.immortalers_delight.client.particle.TwinkleParticleOption;
-import com.renyigesai.immortalers_delight.entities.projectile.HatredfireBoltEntity;
 import com.renyigesai.immortalers_delight.entities.projectile.SoulFireballEntity;
-import com.renyigesai.immortalers_delight.message.ImmortalersEffectMessage;
-import com.renyigesai.immortalers_delight.network.ImmortalersNetwork;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.PacketDistributor;
-
-import java.util.List;
 
 public class FireballAttackAction extends SoulInfuserAttackAction{
     public FireballAttackAction(SoulInfuserAttackHelper attackHelper) {
         super(attackHelper);
         this.cooldown = 100;
         this.duration = 30;
-        this.minDuration = 10;
+        this.minDelay = 10;
     }
 
     @Override

@@ -1,18 +1,25 @@
 package com.renyigesai.immortalers_delight.block.soul_infuser;
 
+import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.entities.living.SoulInfuserEntity;
 import com.renyigesai.immortalers_delight.entities.projectile.SoulFireballEntity;
+import com.renyigesai.immortalers_delight.event.FightProgressChangeEvent;
+import com.renyigesai.immortalers_delight.message.ImmortalersEffectMessage;
+import com.renyigesai.immortalers_delight.network.ImmortalersNetwork;
 import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -62,13 +69,15 @@ public class SoulInfuserAttackHelper {
     private boolean isFighting = false; // 判定是否还在战斗状态，类似实体的死亡判定
     public boolean isFighting() {return isFighting;}
     private void setFighting(boolean fighting) {isFighting = fighting;}
-    private int checkmateProgress = 0; // 击破进度，功能相当于实体中的血量。
-    public int getCheckmateProgress() {return checkmateProgress;}
+    private int mode = 0; // 阶段ID，共有4个阶段。
+    public int getModeID() {return mode;}
+    // 脱战计时器
+    private int outOfCombatTicks = 0;
     @Nullable
     public SoulInfuserEntity toolEntity = null;    // 绑定的工具实体，用于记录血量等信息
     @Nullable
     private UUID toolEntityUUID;   // 工具实体的 UUID
-    private int progress = 0;      // 当前战斗的进度，用于表示百分比血量。当进度达到100战斗结束
+    private int checkmateProgress = 0;      // 当前战斗的进度，用于表示百分比血量。当进度达到100战斗结束
     private int brokenDeathArmor;  //已被击破的死亡护甲，用于计数
 
     public int getBrokenDeathArmor() {return brokenDeathArmor;}
@@ -88,6 +97,7 @@ public class SoulInfuserAttackHelper {
     public int lostShootCount = 0;//空过的随机普通攻击的次数，用于火球技能一次性结算
     public List<Integer> nextActions = new LinkedList<Integer>(); //下一次指定使用的技能，用于连招或者转阶段技能，仅服务端
     public int weakTime = 0; //不能释放技能的冷却时间，用于防止无缝连招
+    public boolean needCheckHud = false;
 
     public SoulInfuserAttackHelper(Level level, BlockPos blockPos) {
         this.level = level;
@@ -104,6 +114,7 @@ public class SoulInfuserAttackHelper {
         this.actionMap.put(ID_ATTACK_EXPLODE, new ExplodeAttackAction(this));
         this.actionMap.put(ID_ATTACK_COLUMN, new FireColumnAttackAction(this));
         this.actionMap.put(ID_ATTACK_IGNITE, new IgniteAttackAction(this));
+        this.actionMap.put(ID_ATTACK_SUMMON, new SummonAttackAction(this));
         this.actionMap.put(ID_ATTACK_FIREBALL, new FireballAttackAction(this));
         this.actionMap.put(ID_ATTACK_FIRE_RING, new FireRingAttackAction(this));
         this.actionMap.put(ID_DIE, new DeathAttackAction(this));
@@ -214,9 +225,9 @@ public class SoulInfuserAttackHelper {
         setFighting(true);
         this.brokenDeathArmor = 0;
         this.deathArmor = DifficultyModeUtil.isPowerBattleMode() ? 18 : 20;
-        this.progress = 0;
+        this.checkmateProgress = 0;
         this.nextActions.add(ID_AWAKEN);
-//        System.out.println("初始化战斗：" + brokenDeathArmor + " " + deathArmor + " " + progress);
+//        System.out.println("初始化战斗：" + brokenDeathArmor + " " + deathArmor + " " + checkmateProgress);
     }
 
     //判定战斗是否结束
@@ -225,8 +236,8 @@ public class SoulInfuserAttackHelper {
 //            System.out.println("实体被kill了战斗结束");
             return true;
         }
-        if (this.progress >= 100) {
-//            System.out.println("进度条打满了:" + this.progress + this.level.isClientSide());
+        if (this.checkmateProgress >= 100) {
+//            System.out.println("进度条打满了:" + this.checkmateProgress + this.level.isClientSide());
             if (this.getBrokenDeathArmor() >= this.deathArmor) {
 //                System.out.println("死亡护甲打空了" + this.getBrokenDeathArmor() + this.level.isClientSide() + this.deathArmor);
 
@@ -240,10 +251,11 @@ public class SoulInfuserAttackHelper {
     public void endFighting() {
         setFighting(false);
         this.attackTime=0;
-        this.progress = 0;
+        this.checkmateProgress = 0;
         this.brokenDeathArmor = 0;
         this.attackType = ID_NONE;
         if (this.toolEntity != null) this.toolEntity.discard();
+        applyHUD(this.level,this.blockPos,999);
     }
 
     //服务端tick
@@ -316,7 +328,11 @@ public class SoulInfuserAttackHelper {
                     if (level.getRandom().nextInt(5) == 0) this.lostShootCount++;
                 }
             }
-
+            //处理血条变化
+            if (this.needCheckHud) {
+                applyHUD(level,pos,this.checkmateProgress);
+                this.needCheckHud = false;
+            }
             //从工具实体同步信息（仇恨和血量）
             if (this.toolEntity != null) {
                 //同步仇恨
@@ -331,12 +347,42 @@ public class SoulInfuserAttackHelper {
 
                 //检测死亡护甲并定期更新护甲上限
                 int dhType = isAddOrLost(100 - (int)(100 * f));
-                if (dhType < 0) this.tryBreakDeathArmor(this.toolEntity);
-                if (dhType > 0) this.tryAddDeathArmor(f);
+                if (dhType < 0) {
+                    if (this.tryBreakDeathArmor(this.toolEntity)) {
+                        //检查阶段
+                        //已损失75%血限，转入四阶段
+                        if (this.mode < 3 && this.brokenDeathArmor >= this.deathArmor * 3 / 4) {
+                            this.mode++;
+                            toolEntity.setModeType(this.mode + 1);
+                            //已损失50%血限，转入三阶段
+                        } else if (this.mode < 2 && this.brokenDeathArmor >= this.deathArmor / 2) {
+                            this.mode++;
+                            toolEntity.setModeType(this.mode + 1);
+                            //已损失25%血限，转入二阶段
+                        } else if (this.mode < 1 && this.brokenDeathArmor >= this.deathArmor / 4) {
+                            this.mode++;
+                            toolEntity.setModeType(this.mode + 1);
+                        } else if (this.brokenDeathArmor <= 1) {
+                            boolean lostTarget = this.destroyTarget == null || !this.destroyTarget.isAlive() || this.destroyTarget.distanceToSqr(this.blockPos.getCenter()) > 4096;
+                            if (lostTarget) {
+                                this.mode = 0;
+                                toolEntity.setModeType(this.mode + 1);
+                            }
+                        }
+                    }
+                    this.needCheckHud = true;
+                }
+                if (dhType > 0 && !toolEntity.isIgnoreDamage()) {
+                    this.tryAddDeathArmor(f);
+                    this.needCheckHud = true;
+                }
 
                 if (this.attackTime % 40 == 1) {
                     boolean isPowerful = DifficultyModeUtil.isPowerBattleMode();
-                    if (isPowerful) this.deathArmor = 18;
+                    if (isPowerful) {
+                        this.deathArmor = 18;
+                        if (this.brokenDeathArmor > 18) this.brokenDeathArmor = 18;
+                    }
                     else this.deathArmor = 20;
                 }
 
@@ -358,36 +404,55 @@ public class SoulInfuserAttackHelper {
 
     //判定进度的变化——如果进度增加，意味着血量减少，所以返回-1；反之意味着血量增加，返回1
     public int isAddOrLost(int i) {
-//        System.out.println("查血量：传入什么？" + i + " 现在进度是什么？" + this.progress);
-        if (i != this.progress) {
-            if (i < this.progress) {
-                this.progress = i;
+//        System.out.println("查血量：传入什么？" + i + " 现在进度是什么？" + this.checkmateProgress);
+        if (i != this.checkmateProgress) {
+            if (i < this.checkmateProgress) {
+                this.checkmateProgress = i;
                 return 1;
             }
-            this.progress = i;
+            this.checkmateProgress = i;
             return -1;
         }
         return 0;
     }
 
-
     public boolean tryAddDeathArmor(float p) {
         int breakedDeathArmor = getBrokenDeathArmor();
-        float f = (float) (deathArmor - breakedDeathArmor) / deathArmor;
-        if (p < f) {
-            int newOne = (int) (( 1 - p ) * deathArmor);
-            if (newOne > breakedDeathArmor) {
-                this.brokenDeathArmor = newOne;
-                return true;
+        // 计算根据当前血量 p，理论上应该处于的破损护甲层数
+        // 例如：满血 p=1.0 -> 破损 0 层；残血 p=0.1 -> 破损大量
+        int targetBrokenArmor = (int) Math.ceil((1.0f - p) * this.deathArmor);
+
+        // 确保 targetBrokenArmor 在合法范围 [0, deathArmor]
+        targetBrokenArmor = Math.max(0, Math.min(this.deathArmor, targetBrokenArmor));
+
+        // 回血时，目标破损层数必须【小于】当前破损层数，才说明护甲在恢复
+        if (targetBrokenArmor < breakedDeathArmor) {
+            this.brokenDeathArmor = targetBrokenArmor;
+            if ((float)this.checkmateProgress / 100 < (float) targetBrokenArmor / this.deathArmor) {
+                this.checkmateProgress = (int) (100 * ((float) targetBrokenArmor / this.deathArmor));
             }
+
+            return true;
         }
         return false;
     }
+
+//    public boolean tryAddDeathArmor(float p) {
+//        int breakedDeathArmor = getBrokenDeathArmor();
+//        float f = (float) (deathArmor - breakedDeathArmor) / deathArmor;
+//        if (p < f) {
+//            int newOne = (int) (( 1 - p ) * deathArmor);
+//            if (newOne > breakedDeathArmor) {
+//                this.brokenDeathArmor = newOne;
+//                return true;
+//            }
+//        }
+//        return false;
+//    }
     /** 击破一层死亡护甲，这个方法仅服务端 */
     public boolean tryBreakDeathArmor(@NotNull SoulInfuserEntity entity) {
         if (!entity.isAlive()) return false;
         if (entity.level().isClientSide()) return false;
-
 //        System.out.println("检查死亡护甲：" + this.attackTime + " " + entity.tickCount);
         int breakedDeathArmor = getBrokenDeathArmor();
         float f = (float) (deathArmor - breakedDeathArmor) / deathArmor;
@@ -403,6 +468,9 @@ public class SoulInfuserAttackHelper {
             } else entity.setOldHealth(entity.getMaxHealth() * f + ex);
 
             this.brokenDeathArmor++;
+            if ((float)this.checkmateProgress / 100 > (float) this.brokenDeathArmor / this.deathArmor) {
+                this.checkmateProgress = (int) (100 * ((float) this.brokenDeathArmor / this.deathArmor));
+            }
             entity.setIgnoreDamageTime(entity.getIgnoreDamageTime() + (isPowerful ? 2 : 6));
 //            System.out.println("成功破除死亡护甲");
             return true;
@@ -469,6 +537,29 @@ public class SoulInfuserAttackHelper {
         this.level.addFreshEntity(entity);
         this.toolEntity = entity;
         this.toolEntityUUID = entity.getUUID();
+    }
+
+    //向客户端发包，显示血量
+    private static void applyHUD(Level pLevel, BlockPos pPos, int progress) {
+        if (pLevel == null || pLevel.isClientSide()) return;
+        if (pPos == null) return;
+        int i = 21;
+        int j = i / 7 * 16;
+        int k = pPos.getX();
+        int l = pPos.getY();
+        int i1 = pPos.getZ();
+        AABB aabb = (new AABB((double)k, (double)l, (double)i1, (double)(k + 1), (double)(l + 1), (double)(i1 + 1))).inflate((double)j).expandTowards(0.0D, (double)pLevel.getHeight(), 0.0D);
+        List<ServerPlayer> list = pLevel.getEntitiesOfClass(ServerPlayer.class, aabb);
+        if (!list.isEmpty()) {
+            for(ServerPlayer serverPlayer : list) {
+                int maxCharge = 100;
+                float apl = (float) (maxCharge - progress) / maxCharge;
+                if (apl > 1) apl = 1;
+                if (apl < 0) apl = -1;
+                ImmortalersNetwork.sendNonLocal(new ImmortalersEffectMessage(5,apl),serverPlayer);
+            }
+
+        }
     }
 
     public void shootSoulFireBallRandom(Level level, BlockPos pos) {
@@ -567,5 +658,29 @@ public class SoulInfuserAttackHelper {
             }
         }
     }
+
+    private final Map<UUID,Integer> changeProgress = new HashMap<>(); // 标记血量发生变化的实体;
+
+    @Mod.EventBusSubscriber(
+            modid = ImmortalersDelightMod.MODID,
+            bus = Mod.EventBusSubscriber.Bus.FORGE
+    )
+    public static class SoulInfuserEntityEvents {
+
+        @SubscribeEvent
+        public static void onLostOrAdded(FightProgressChangeEvent event) {
+            boolean isLost = event.isLost();
+            float dh = event.getDProgress();
+            Entity entity = event.getEntity();
+
+            if (entity instanceof SoulInfuserEntity soulInfuser) {
+                float maxHealth = soulInfuser.getMaxHealth();
+
+            }
+
+        }
+    }
+
+
 
 }
