@@ -1,0 +1,8 @@
+{
+  "fragile_soul_stake_break": {
+    "subtitle": "subtitles.immortalers_delight.fragile_soul_stake_break",
+    "sounds": [
+      { "name": "minecraft:entity.wither.shoot", "type": "event" }
+    ]
+  }
+}

@@ -1,23 +1,24 @@
 {
-  "credit": "Made with Blockbench",
-  "textures": {
-    "particle": "immortalers_delight:block/sniffer_fur_tatami_mat_even",
-    "half": "immortalers_delight:block/sniffer_fur_tatami_mat_half",
-    "side": "immortalers_delight:block/sniffer_fur_tatami_mat_side"
-  },
-  "elements": [
-    {
-      "name": "sniffer_fur_tatami_mat_half",
-      "from": [0, 0, 0],
-      "to": [16, 2, 16],
-      "faces": {
-        "north": {"uv": [0, 14, 16, 16], "texture": "#side"},
-        "east": {"uv": [0, 14, 16, 16], "texture": "#side"},
-        "south": {"uv": [0, 14, 16, 16], "texture": "#side"},
-        "west": {"uv": [0, 14, 16, 16], "texture": "#side"},
-        "up": {"uv": [0, 0, 16, 16], "texture": "#half"},
-        "down": {"uv": [0, 0, 16, 16], "texture": "#half"}
-      }
-    }
-  ]
+	"format_version": "1.21.11",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"particle": "#half",
+		"3": "immortalers_delight:block/sniffer_fur_tatami_mat_half_bottom",
+		"half": "immortalers_delight:block/sniffer_fur_tatami_mat_half"
+	},
+	"elements": [
+		{
+			"name": "sniffer_fur_tatami_mat_half",
+			"from": [0, 0, 0],
+			"to": [16, 2, 16],
+			"faces": {
+				"north": {"uv": [0, 14, 16, 16], "texture": "#3"},
+				"east": {"uv": [0, 14, 16, 16], "texture": "#3"},
+				"south": {"uv": [0, 14, 16, 16], "texture": "#3"},
+				"west": {"uv": [0, 14, 16, 16], "texture": "#3"},
+				"up": {"uv": [0, 0, 16, 16], "texture": "#half"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#3"}
+			}
+		}
+	]
 }

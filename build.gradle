@@ -197,6 +197,11 @@ sourceSets.main.resources {
 }
 
 dependencies {
+    def mixinExtrasForge = file('src/main/resources/META-INF/jarjar/mixinextras-forge-0.5.0.jar')
+    def mixinExtrasCommon = zipTree(mixinExtrasForge).matching { include 'META-INF/jars/MixinExtras-0.5.0.jar' }
+    compileOnly mixinExtrasCommon
+    annotationProcessor mixinExtrasCommon
+    runtimeOnly files(mixinExtrasForge)
     // Specify the version of Minecraft to use.
     // Any artifact can be supplied so long as it has a "userdev" classifier artifact and is a compatible patcher artifact.
     // The "userdev" classifier will be requested and setup by ForgeGradle.

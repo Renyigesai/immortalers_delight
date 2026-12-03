@@ -29,6 +29,7 @@ public class ImmortalersDelightMobEffect {
     public static final RegistryObject<MobEffect> MAGICAL_REVERSE = REGISTRY.register("magical_reverse", MagicalReverseMobEffect::new);
 
     public static final RegistryObject<MobEffect> GAS_POISON = REGISTRY.register("gas_poison", GasPoisonMobEffect::new);
+    public static final RegistryObject<MobEffect> ERYTHROVELITIS = REGISTRY.register("erythrovelitis", ErythrovelitisMobEffect::new);
     public static final RegistryObject<MobEffect> INEBRIATED = REGISTRY.register("inebriated", InebriatedMobEffect::new);
     public static final RegistryObject<MobEffect> BURN_THE_BOATS = REGISTRY.register("burn_the_boats", ()->
             new BurnTheBoatsMobEffect()
@@ -68,7 +69,7 @@ public class ImmortalersDelightMobEffect {
             new InfernalForgingMobEffect()
                     .addAttributeModifier(Attributes.ATTACK_SPEED, "542ED100-19FA-469B-84DE-75366F22C68D", 0.05D, AttributeModifier.Operation.ADDITION)
                     .addAttributeModifier(Attributes.ATTACK_DAMAGE, "BD000FB3-BAF4-4655-B917-27F6E9086DC5", 0.05D, AttributeModifier.Operation.MULTIPLY_TOTAL));
-    public static final RegistryObject<MobEffect> CRISP_FORTITUDE = REGISTRY.register("crisp_fortitude", MoonBrightMobEffect::new);
+    public static final RegistryObject<MobEffect> CRISP_FORTITUDE = REGISTRY.register("crisp_fortitude", CrispFortitudeMobEffect::new);
 
 
 }

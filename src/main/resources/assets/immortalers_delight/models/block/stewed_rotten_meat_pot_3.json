@@ -1,7 +1,143 @@
 {
-  "parent": "immortalers_delight:block/stewed_rotten_meat_pot",
-  "textures": {
-    "1": "immortalers_delight:block/stewed_rotten_meat_pot_3",
-		"particle": "immortalers_delight:block/stewed_rotten_meat_pot_3"
-  }
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"render_type": "minecraft:cutout",
+	"textures": {
+		"2": "immortalers_delight:block/food_pot_side",
+		"3": "immortalers_delight:block/food_pot_base_top",
+		"4": "immortalers_delight:block/food_pot_top",
+		"5": "immortalers_delight:block/food_pot_bottom",
+		"6": "immortalers_delight:block/food_pot_inner",
+		"7": "immortalers_delight:block/stewed_rotten_meat_pot",
+		"8": "immortalers_delight:block/stewed_rotten_meat_pot_top",
+		"particle": "immortalers_delight:block/stewed_rotten_meat_pot_top"
+	},
+	"elements": [
+		{
+			"from": [1, 0, 1],
+			"to": [15, 10, 15],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 0, 7]},
+			"faces": {
+				"north": {"uv": [1, 6, 15, 16], "texture": "#2"},
+				"east": {"uv": [1, 6, 15, 16], "texture": "#2"},
+				"south": {"uv": [1, 6, 15, 16], "texture": "#2"},
+				"west": {"uv": [1, 6, 15, 16], "texture": "#2"},
+				"up": {"uv": [1, 1, 15, 15], "texture": "#3"},
+				"down": {"uv": [1, 1, 15, 15], "texture": "#5"}
+			}
+		},
+		{
+			"from": [3, 10, 3],
+			"to": [13, 12, 13],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 10, 7]},
+			"faces": {
+				"north": {"uv": [3, 4, 13, 6], "texture": "#2"},
+				"east": {"uv": [3, 4, 13, 6], "texture": "#2"},
+				"south": {"uv": [3, 4, 13, 6], "texture": "#2"},
+				"west": {"uv": [3, 4, 13, 6], "texture": "#2"}
+			}
+		},
+		{
+			"from": [2, 12, 2],
+			"to": [14, 14, 14],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 12, 7]},
+			"faces": {
+				"north": {"uv": [2, 2, 14, 4], "texture": "#2"},
+				"east": {"uv": [2, 2, 14, 4], "texture": "#2"},
+				"south": {"uv": [2, 2, 14, 4], "texture": "#2"},
+				"west": {"uv": [2, 2, 14, 4], "texture": "#2"},
+				"up": {"uv": [2, 2, 14, 14], "texture": "#4"},
+				"down": {"uv": [2, 2, 14, 14], "texture": "#5"}
+			}
+		},
+		{
+			"from": [12, 10, 4],
+			"to": [4, 14, 12],
+			"rotation": {"angle": 0, "axis": "y", "origin": [12, 12, 4]},
+			"faces": {
+				"north": {"uv": [0, 0, 8, 4], "texture": "#6"},
+				"east": {"uv": [0, 0, 8, 4], "texture": "#6"},
+				"south": {"uv": [0, 0, 8, 4], "texture": "#6"},
+				"west": {"uv": [0, 0, 8, 4], "texture": "#6"}
+			}
+		},
+		{
+			"from": [15, 10, 15],
+			"to": [1, 0, 1],
+			"rotation": {"angle": 0, "axis": "z", "origin": [8, 5, 8]},
+			"faces": {
+				"north": {"uv": [1, 6, 15, 16], "rotation": 180, "texture": "#6"},
+				"east": {"uv": [1, 6, 15, 16], "rotation": 180, "texture": "#6"},
+				"south": {"uv": [1, 6, 15, 16], "rotation": 180, "texture": "#6"},
+				"west": {"uv": [1, 6, 15, 16], "rotation": 180, "texture": "#6"},
+				"up": {"uv": [1, 1, 15, 15], "rotation": 180, "texture": "#5"}
+			}
+		},
+		{
+			"from": [9, 1.08658, 9.3806],
+			"to": [12, 3.08658, 12.3806],
+			"rotation": {"angle": -22.5, "axis": "x", "origin": [10, 1.08658, 9.3806]},
+			"faces": {
+				"north": {"uv": [3, 10, 6, 12], "texture": "#7"},
+				"east": {"uv": [5, 8, 8, 10], "texture": "#7"},
+				"south": {"uv": [3, 10, 6, 12], "texture": "#7"},
+				"west": {"uv": [3, 8, 6, 10], "texture": "#7"},
+				"up": {"uv": [0, 8, 3, 11], "texture": "#7"}
+			}
+		},
+		{
+			"from": [9, 5.08169, 11.80179],
+			"to": [12, 5.08169, 13.80179],
+			"rotation": {"angle": -45, "axis": "x", "origin": [10.5, 4.08169, 12.80179]},
+			"faces": {
+				"up": {"uv": [6, 10, 9, 12], "rotation": 180, "texture": "#7"},
+				"down": {"uv": [9, 10, 6, 12], "texture": "#7"}
+			}
+		},
+		{
+			"from": [4, 3, 7],
+			"to": [6, 5, 9],
+			"rotation": {"angle": 0, "axis": "y", "origin": [28, 28.998, 17]},
+			"faces": {
+				"north": {"uv": [8, 7, 10, 9], "texture": "#7"},
+				"east": {"uv": [10, 7, 8, 9], "texture": "#7"},
+				"south": {"uv": [8, 7, 10, 9], "texture": "#7"},
+				"west": {"uv": [9, 9, 11, 11], "texture": "#7"},
+				"up": {"uv": [10, 7, 12, 9], "texture": "#7"}
+			}
+		},
+		{
+			"from": [5.8862, 3.5731, 7],
+			"to": [8.8862, 3.5731, 9],
+			"rotation": {"angle": 22.5, "axis": "z", "origin": [7.3862, 3.5731, 8]},
+			"faces": {
+				"up": {"uv": [15, 7, 12, 9], "rotation": 180, "texture": "#7"},
+				"down": {"uv": [12, 7, 15, 9], "texture": "#7"}
+			}
+		},
+		{
+			"from": [1, 3, 1],
+			"to": [15, 3, 15],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 3, 0]},
+			"faces": {
+				"up": {"uv": [1, 1, 15, 15], "texture": "#8"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "pot",
+			"origin": [7, 0, 7],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1, 2, 3, 4]
+		},
+		{
+			"name": "food",
+			"origin": [10, 12.999, 4],
+			"scope": 0,
+			"color": 0,
+			"children": [5, 6, 7, 8, 9]
+		}
+	]
 }

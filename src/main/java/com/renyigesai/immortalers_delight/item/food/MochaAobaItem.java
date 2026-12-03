@@ -43,22 +43,24 @@ public class MochaAobaItem extends EnchantAbleFoodItem {
     @Override
     public @NotNull ItemStack finishUsingItem(@NotNull ItemStack stack, Level level, @NotNull LivingEntity consumer) {
         //定位另一只手的物品
-        ItemStack inhand = consumer.getItemInHand(InteractionHand.MAIN_HAND);
-        if (inhand.is(stack.getItem())) inhand = consumer.getItemInHand(InteractionHand.OFF_HAND);
-        eatAllInHand(inhand,consumer);
+        InteractionHand foodHand = consumer.getMainHandItem().is(stack.getItem())
+                ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
+        ItemStack food = consumer.getItemInHand(foodHand);
+        ItemStack remaining = eatAllInHand(food, consumer);
+        if (remaining != food) {
+            consumer.setItemInHand(foodHand, remaining);
+        }
         return super.finishUsingItem(stack,level,consumer);
     }
-    public void eatAllInHand(ItemStack stack,LivingEntity entity) {
-        if (stack.isEmpty()) return;
-        if (stack.getItem() instanceof MochaAobaItem) return;
-        if (stack.getCount() <= 1) return;
+    public ItemStack eatAllInHand(ItemStack stack, LivingEntity entity) {
+        if (stack.getCount() <= 1 || stack.getItem() instanceof MochaAobaItem) return stack;
 
         //遍历所有可能的面包食物
         ResourceLocation resourcelocation = new ResourceLocation("forge","bread");
         TagKey<Item> tagkey = TagKey.create(Registries.ITEM, resourcelocation);
         Collection<Item> items = getItemsFromTagKey(tagkey);
         if (items.contains(stack.getItem())) {
-            eatAll(stack,entity);
+            return eatAll(stack, entity);
         } else {
             resourcelocation = new ResourceLocation("forge","bread_slices");
             tagkey = TagKey.create(Registries.ITEM, resourcelocation);
@@ -67,9 +69,10 @@ public class MochaAobaItem extends EnchantAbleFoodItem {
                 eatAll(stack,entity);
             }
         }
+        return stack;
     }
 
-    public void eatAll(ItemStack stack, LivingEntity eater) {
+    public ItemStack eatAll(ItemStack stack, LivingEntity eater) {
         //判定消耗的数量
         int count = stack.getCount();
         //强力效果的食物的食用上限更低
@@ -135,14 +138,18 @@ public class MochaAobaItem extends EnchantAbleFoodItem {
         }
 
         //执行使用物品的方法
-        for (int i = 0;i < count;i++) {
-            stack.getItem().finishUsingItem(stack,eater.level(),eater);
+        for (int i = 0; i < count && !stack.isEmpty(); i++) {
+            ItemStack remaining = stack.getItem().finishUsingItem(stack, eater.level(), eater);
+            if (remaining != stack && !remaining.isEmpty()) {
+                return remaining;
+            }
         }
         //生存模式下消耗物品
         if (!(eater instanceof Player player && player.getAbilities().instabuild)) {
             int need = stack.getCount() - newCount;
             if (need > 0) stack.shrink(need);
         }
+        return stack;
     }
 
     //乐事的部分Tag在1.3有，在1.2是没有的，所以我们用类似合成配方的方式检测乐事的tag

@@ -2,6 +2,8 @@ package com.renyigesai.immortalers_delight.util;
 
 import com.renyigesai.immortalers_delight.Config;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
+import com.renyigesai.immortalers_delight.message.PowerBattleModeMessage;
+import com.renyigesai.immortalers_delight.network.ImmortalersNetwork;
 import com.renyigesai.immortalers_delight.util.datautil.datasaveloadhelper.DifficultyModeSaveLoadHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -9,7 +11,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -18,6 +22,7 @@ import net.minecraftforge.fml.common.Mod;
 public class DifficultyModeUtil {
 
     private static boolean isPowerBattleMode = false;
+    private static boolean lastBroadcastMode;
     private static byte damageProgress = 0;
     private static byte healthProgress = 0;
     private static byte armorProgress = 0;
@@ -25,6 +30,7 @@ public class DifficultyModeUtil {
     @SubscribeEvent
     public static void onPlayerAttackOrHurt(LivingHurtEvent evt) {
         LivingEntity hurtOne = evt.getEntity();
+        if (hurtOne.level().isClientSide()) return;
         Entity attacker = evt.getSource().getEntity();
         //System.out.println("这里是难度控制");
         if (Config.powerBattleMode != null && Config.powerBattleMode.equals("false")){
@@ -77,9 +83,31 @@ public class DifficultyModeUtil {
     }
 
     public static boolean isPowerBattleMode() {
+        Boolean syncedMode = ImmortalersNetwork.PROXY.getSyncedPowerBattleMode();
+        return syncedMode != null ? syncedMode : getServerPowerBattleMode();
+    }
+
+    private static boolean getServerPowerBattleMode() {
         if (Config.powerBattleMode != null && Config.powerBattleMode.equals("true")) return true;
         if (Config.powerBattleMode != null && Config.powerBattleMode.equals("false")) return false;
         return isPowerBattleMode;
+    }
+
+    @SubscribeEvent
+    public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            ImmortalersNetwork.sendNonLocal(new PowerBattleModeMessage(getServerPowerBattleMode()), player);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onServerTick(TickEvent.ServerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
+        boolean enabled = getServerPowerBattleMode();
+        if (enabled != lastBroadcastMode) {
+            lastBroadcastMode = enabled;
+            ImmortalersNetwork.sendMSGToAll(new PowerBattleModeMessage(enabled));
+        }
     }
 
     @SubscribeEvent

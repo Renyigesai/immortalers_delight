@@ -1,50 +1,52 @@
 {
   "type": "minecraft:block",
   "functions": [
-    {
-      "function": "minecraft:explosion_decay"
-    }
+    { "function": "minecraft:explosion_decay" }
   ],
   "pools": [
     {
-      "bonus_rolls": 0,
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "immortalers_delight:a_bush"
-        }
-      ],
-      "rolls": 1
-    },
-    {
-      "bonus_rolls": 0,
-      "conditions": [
-        {
-          "block": "immortalers_delight:a_bush",
-          "condition": "minecraft:block_state_property",
-          "properties": {
-            "stage": "3"
-          }
-        }
-      ],
-      "entries": [
-        {
-          "type": "minecraft:item",
+          "name": "immortalers_delight:a_bush_seeds",
           "functions": [
             {
-              "enchantment": "minecraft:fortune",
-              "formula": "minecraft:binomial_with_bonus_count",
-              "function": "minecraft:apply_bonus",
-              "parameters": {
-                "extra": 3,
-                "probability": 0.5714286
-              }
+              "function": "minecraft:set_count",
+              "count": { "type": "minecraft:uniform", "min": 1, "max": 2 },
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "immortalers_delight:a_bush",
+                  "properties": { "stage": "3" }
+                }
+              ]
             }
-          ],
-          "name": "immortalers_delight:a_bush"
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "immortalers_delight:a_bush",
+          "properties": { "stage": "3" }
         }
       ],
-      "rolls": 1
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "immortalers_delight:a_bush",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": { "type": "minecraft:uniform", "min": 3, "max": 4 }
+            }
+          ]
+        }
+      ]
     }
   ],
   "random_sequence": "immortalers_delight:blocks/a_bush"

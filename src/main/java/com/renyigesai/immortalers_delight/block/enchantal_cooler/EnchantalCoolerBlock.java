@@ -59,7 +59,11 @@ public class EnchantalCoolerBlock extends BaseEntityBlock {
     public void animateTick(BlockState pState, Level pLevel, BlockPos pPos, RandomSource pRandom) {
         BlockEntity blockEntity = pLevel.getBlockEntity(pPos);
         if (blockEntity instanceof EnchantalCoolerBlockEntity enchantalCoolerBlockEntity && enchantalCoolerBlockEntity.cookingTotalTime > 0){
-            pLevel.addParticle(ParticleTypes.SMOKE,pPos.getX() + 0.5,pPos.getY() + 0.5,pPos.getZ() + 0.5,0.0,0.0,0.0);
+            // ENCHANT particles start at the supplied offset and travel toward the origin.
+            double xOffset = (pRandom.nextDouble() - 0.5) * 0.5;
+            double zOffset = (pRandom.nextDouble() - 0.5) * 0.5;
+            pLevel.addParticle(ParticleTypes.ENCHANT, pPos.getX() + 0.5, pPos.getY() + 2.3, pPos.getZ() + 0.5,
+                    xOffset, -1.6, zOffset);
         }
     }
 

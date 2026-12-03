@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "GFG",
+    "GGG"
+  ],
+  "key": {
+    "G": { "item": "minecraft:gold_ingot" },
+    "F": { "item": "immortalers_delight:golden_fabric" }
+  },
+  "result": {
+    "item": "immortalers_delight:golden_fabric",
+    "count": 2
+  }
+}

@@ -79,6 +79,9 @@ public class ShieldLikeFoodItem extends PowerfulAbleFoodItem implements AntiFeed
     }
     @Override
     public InteractionResult useOn(UseOnContext pContext) {
+        if (this.type == 3) {
+            return InteractionResult.PASS;
+        }
         Player player = pContext.getPlayer();
         Level level = pContext.getLevel();
         BlockPos blockpos = pContext.getClickedPos();

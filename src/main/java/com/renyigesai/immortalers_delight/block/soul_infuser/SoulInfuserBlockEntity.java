@@ -368,6 +368,13 @@ public class SoulInfuserBlockEntity extends BaseContainerBlockEntity {
     @Override
     public void onLoad() {
         super.onLoad();
+        initializeItemHandlers();
+    }
+
+    private void initializeItemHandlers() {
+        if (lazyItemHandler.isPresent()) {
+            return;
+        }
         lazyItemHandler = LazyOptional.of(() -> inventory);
         Direction facing = getBlockState().getValue(SoulInfuserBlock.FACING);
 
@@ -381,6 +388,14 @@ public class SoulInfuserBlockEntity extends BaseContainerBlockEntity {
     public void invalidateCaps() {
         super.invalidateCaps();
         lazyItemHandler.invalidate();
+        directionHandlers.values().forEach(LazyOptional::invalidate);
+        directionHandlers.clear();
+    }
+
+    @Override
+    public void reviveCaps() {
+        super.reviveCaps();
+        initializeItemHandlers();
     }
 
     @Override

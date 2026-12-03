@@ -324,6 +324,13 @@ public class TangyuanBlockEntity extends BaseContainerBlockEntity implements Wor
     @Override
     public void onLoad() {
         super.onLoad();
+        initializeItemHandlers();
+    }
+
+    private void initializeItemHandlers() {
+        if (lazyItemHandler.isPresent()) {
+            return;
+        }
         Direction facing = getDirection();
 
         // 初始化基础物品处理器
@@ -357,6 +364,14 @@ public class TangyuanBlockEntity extends BaseContainerBlockEntity implements Wor
     public void invalidateCaps() {
         super.invalidateCaps();
         lazyItemHandler.invalidate();
+        directionHandlers.values().forEach(LazyOptional::invalidate);
+        directionHandlers.clear();
+    }
+
+    @Override
+    public void reviveCaps() {
+        super.reviveCaps();
+        initializeItemHandlers();
     }
 
     /**

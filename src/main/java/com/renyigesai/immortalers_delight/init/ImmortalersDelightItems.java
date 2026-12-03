@@ -95,8 +95,10 @@ public class ImmortalersDelightItems {
     public static final RegistryObject<Item> SNIFFER_FUR_HALF_TATAMI_MAT;
     @ItemData(zhCn = "嗅探兽鞍")
     public static final RegistryObject<Item> SNIFFER_SADDLE;
-    @ItemData(zhCn = "嗅探兽鞍升级套件")
+    @ItemData(zhCn = "生活升级", enUs = "Utility Upgrade", model = ItemData.ModelType.CUSTOM)
     public static final RegistryObject<Item> SNIFFER_SADDLE_UPGRADE;
+    @ItemData(zhCn = "嗅探兽三座鞍升级套件", enUs = "Sniffer Three-Seat Saddle Upgrade", model = ItemData.ModelType.CUSTOM)
+    public static final RegistryObject<Item> SNIFFER_THREE_SEAT_UPGRADE;
 
     /**主物品栏物品**/
 
@@ -131,6 +133,16 @@ public class ImmortalersDelightItems {
     public static final RegistryObject<Item> RUSTY_ANCIENT_BLADE;
     @ItemData(zhCn = "新硎古刀",model = ItemData.ModelType.TOOL)
     public static final RegistryObject<Item> ANCIENT_BLADE;
+    @ItemData(zhCn = "阴燃分段斧",model = ItemData.ModelType.CUSTOM)
+    public static final RegistryObject<Item> SMOLDERING_SPLIT_AXE;
+    @ItemData(zhCn = "柱状金",model = ItemData.ModelType.GENERAL)
+    public static final RegistryObject<Item> COLUMNAR_GOLD;
+    @ItemData(zhCn = "盘错金球",model = ItemData.ModelType.GENERAL)
+    public static final RegistryObject<Item> REDGOLD_ORB;
+    @ItemData(zhCn = "柱状金刃",model = ItemData.ModelType.CUSTOM)
+    public static final RegistryObject<Item> COLUMNAR_GOLD_BLADE;
+    @ItemData(zhCn = "柱状金镐",model = ItemData.ModelType.TOOL)
+    public static final RegistryObject<Item> COLUMNAR_GOLD_PICKAXE;
     @ItemData(zhCn = "灾厄匕首",model = ItemData.ModelType.TOOL)
     public static final RegistryObject<Item> PILLAGER_KNIFE;
     @ItemData(zhCn = "骨质匕首",model = ItemData.ModelType.CUSTOM)
@@ -149,6 +161,10 @@ public class ImmortalersDelightItems {
     public static final RegistryObject<Item> GOLDEN_FABRIC_VEIL;
     @ItemData(zhCn = "若宫太刀",model = ItemData.ModelType.CUSTOM)
     public static final RegistryObject<Item> WAKIMAYA_TANTO;
+    @ItemData(zhCn = "易碎天魂桩", enUs = "Fragile Soul Stake", model = ItemData.ModelType.CUSTOM)
+    public static final RegistryObject<Item> FRAGILE_SOUL_STAKE;
+    @ItemData(zhCn = "天魂桩", enUs = "Soul Stake", model = ItemData.ModelType.CUSTOM)
+    public static final RegistryObject<Item> SOUL_STAKE;
     @ItemData(zhCn = "古物包")
     public static final RegistryObject<Item> ANTIQUE_BAG;
     @ItemData(zhCn = "苜蓿团块")
@@ -214,11 +230,15 @@ public class ImmortalersDelightItems {
     )
     public static final RegistryObject<Item> GELPITAYA;
     @ItemData(zhCn = "烬烟杆",
-            enUs = "A'bush",
-            zhInfo = "由嗅探兽在下界荒地挖掘获得。",
-            enInfo = "It is obtained by sniffing beasts digging in the wasteland of the Lower Realms."
-    )
+            enUs = "A'bush")
     public static final RegistryObject<Item> A_BUSH;
+    @ItemData(zhCn = "烬烟杆种子",
+            enUs = "A'bush Seeds",
+            model = ItemData.ModelType.CUSTOM,
+            zhInfo = "由嗅探兽在下界荒地挖掘获得。",
+            enInfo = "Dug up by sniffers in the Nether Wastes."
+    )
+    public static final RegistryObject<Item> A_BUSH_SEEDS;
     @ItemData(zhCn = "既望芜菁")
     public static final RegistryObject<Item> SEXTLOTUS_ROOT;
     @ItemData(zhCn = "氧葡萄",
@@ -1529,7 +1549,12 @@ public class ImmortalersDelightItems {
         TRAVARICE = registerWithTab("travarice",()->new ItemNameBlockItem(ImmortalersDelightBlocks.TRAVASTRUGGLER_SAPLING.get(), basicItem()));
         TRAVA_RICE_FLOUR = registerWithTab("trava_rice_flour",()-> new Item(basicItem()));
 
-        A_BUSH = registerWithTab("a_bush",()-> new TooltipItemNameBlockItem(ImmortalersDelightBlocks.A_BUSH.get(),basicItem(),Component.translatable("tooltip.immortalers_delight.a_bush").withStyle(ChatFormatting.GRAY)));
+        A_BUSH = registerWithTab("a_bush", () -> new TooltipItemNameBlockItem(
+                ImmortalersDelightBlocks.A_BUSH_CUTTING.get(), basicItem(),
+                Component.translatable("tooltip.immortalers_delight.a_bush").withStyle(ChatFormatting.GRAY)));
+        A_BUSH_SEEDS = registerWithTab("a_bush_seeds", () -> new TooltipItemNameBlockItem(
+                ImmortalersDelightBlocks.A_BUSH.get(), basicItem(),
+                Component.translatable("tooltip.immortalers_delight.a_bush_seeds").withStyle(ChatFormatting.GRAY)));
 
         AB_ASH = registerWithTab("ab_ash",()-> new Item(basicItem()));
         /*
@@ -1875,11 +1900,15 @@ public class ImmortalersDelightItems {
         SNIFFER_FUR_BRUSH = registerWithTab("sniffer_fur_brush", () ->
                 new SnifferBrushItem(fantasticItem(Rarity.UNCOMMON).durability(384)));
 
+        FRAGILE_SOUL_STAKE = registerWithTab("fragile_soul_stake", () -> new SoulStakeItem(new Item.Properties().durability(5), true));
+        SOUL_STAKE = registerWithTab("soul_stake", () -> new SoulStakeItem(new Item.Properties().stacksTo(1), false));
         SNIFFER_SADDLE = registerWithTab("sniffer_saddle", () ->
                 new SnifferSaddleItem(fantasticItem(Rarity.UNCOMMON).stacksTo(1)));
 
         SNIFFER_SADDLE_UPGRADE = registerWithTab("sniffer_saddle_upgrade", () ->
-                new com.renyigesai.immortalers_delight.item.SnifferSaddleUpgradeItem(fantasticItem(Rarity.RARE).stacksTo(16)));
+                new SnifferSaddleUpgradeItem(fantasticItem(Rarity.RARE).stacksTo(16), false));
+        SNIFFER_THREE_SEAT_UPGRADE = registerWithTab("sniffer_three_seat_upgrade", () ->
+                new SnifferSaddleUpgradeItem(fantasticItem(Rarity.RARE).stacksTo(16), true));
 
         SACHETS = registerWithTab("sachets", () ->
                 new SachetsItem(fantasticItem(Rarity.UNCOMMON).durability(64),false,true));
@@ -1898,6 +1927,15 @@ public class ImmortalersDelightItems {
 
         ANCIENT_BLADE = registerWithTab("ancient_blade", () ->
                 new ImmortalersKnifeItem(ImmortalersKnifeItem.NEW_ANCIENT_KNIFE_TYPE,ImmortalersTiers.ANCIENT_KNIFE,3.5f,-2.0f,4,0,fantasticItem(Rarity.UNCOMMON)));
+
+        SMOLDERING_SPLIT_AXE = registerWithTab("smoldering_split_axe", () ->
+                new SmolderingSplitAxeItem(new Item.Properties().durability(1000)));
+        COLUMNAR_GOLD = registerWithTab("columnar_gold", () -> new Item(basicItem()));
+        REDGOLD_ORB = registerWithTab("redgold_orb", () -> new RedgoldOrbItem(new Item.Properties().stacksTo(16)));
+        COLUMNAR_GOLD_BLADE = registerWithTab("columnar_gold_blade", () ->
+                new ColumnarGoldBladeItem(ImmortalersKnifeItem.COLUMNAR_GOLD_BLADE_TYPE, ImmortalersTiers.COLUMNAR_GOLD, 3.0F, -2.2F, new Item.Properties().durability(1561)));
+        COLUMNAR_GOLD_PICKAXE = registerWithTab("columnar_gold_pickaxe", () ->
+                new ColumnarGoldPickaxeItem(net.minecraft.world.item.Tiers.DIAMOND, 1, -2.8F, new Item.Properties().durability(1561)));
 
         PILLAGER_KNIFE = registerWithTab("pillager_knife", () ->
                 new PillagersKnifeItem(ImmortalersKnifeItem.PILLAGER_KNIFE_TYPE,ImmortalersTiers.PILLAGER_KNIFE,3,-2.0f,2,0,fantasticItem(Rarity.UNCOMMON)));

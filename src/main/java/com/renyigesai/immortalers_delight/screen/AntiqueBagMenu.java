@@ -24,6 +24,7 @@ public class AntiqueBagMenu extends AbstractContainerMenu {
     private final IItemHandler playerInventory;
     private final ItemStackHandler toolSlots;
     private final ItemStackHandler antiqueSlots;
+    private final ItemStack bag;
     public static final Map<Integer,Integer> INDEX_MAP = Map.of(
             4,0,
             5,1,
@@ -33,12 +34,13 @@ public class AntiqueBagMenu extends AbstractContainerMenu {
 
 
 
-    public AntiqueBagMenu(int windowId, Inventory playerInventory, ItemStackHandler toolSlots, ItemStackHandler antiqueSlots) {
+    public AntiqueBagMenu(int windowId, Inventory playerInventory, ItemStackHandler toolSlots, ItemStackHandler antiqueSlots, ItemStack bag) {
         super(ImmortalersDelightMenuTypes.ANTIQUE_BAG_MENU.get(),windowId);
         this.player = playerInventory.player;
         this.playerInventory = new InvWrapper(playerInventory);
         this.toolSlots = toolSlots;
         this.antiqueSlots = antiqueSlots;
+        this.bag = bag;
 
         //添加工具槽（0-2）
         addSlot(new AntiqueBagToolSlot(toolSlots,0,9,11));
@@ -89,7 +91,7 @@ public class AntiqueBagMenu extends AbstractContainerMenu {
     public static AntiqueBagMenu create(int windowId, Inventory playerInventory, FriendlyByteBuf data) {
         ItemStack stack = data.readItem();
         if (stack.getItem() instanceof AntiqueBagItem antiqueBag){
-            return new AntiqueBagMenu(windowId, playerInventory, antiqueBag.getToolSlot(stack),antiqueBag.getAntiqueSlot(stack));
+            return new AntiqueBagMenu(windowId, playerInventory, antiqueBag.getToolSlot(stack), antiqueBag.getAntiqueSlot(stack), stack);
         }
         throw new IllegalStateException("Item is not an AntiqueBagItem!");
     }
@@ -153,7 +155,19 @@ public class AntiqueBagMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return true;
+        if (player.level().isClientSide) {
+            return true;
+        }
+        if (player != this.player || bag.isEmpty()) {
+            return false;
+        }
+        Inventory inventory = player.getInventory();
+        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+            if (inventory.getItem(slot) == bag) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public ItemStackHandler getAntiqueSlots() {
