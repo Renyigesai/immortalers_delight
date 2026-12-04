@@ -133,7 +133,8 @@ public class SmolderingSplitAxeItem extends DiggerItem {
         }
         level.playSound(null, center.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 0.45F, 1.45F);
         if (level instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(ParticleTypes.EXPLOSION, center.getX(), center.getY() + center.getBbHeight() * 0.5D, center.getZ(), 1, 0.1D, 0.1D, 0.1D, 0.0D);
+            serverLevel.sendParticles(ParticleTypes.EXPLOSION, center.getX(), centerY, center.getZ(), 1, 0.1D, 0.1D, 0.1D, 0.0D);
+            serverLevel.sendParticles(ParticleTypes.FLAME, center.getX(), centerY, center.getZ(), 20, 0.45D, 0.45D, 0.45D, 0.0D);
         }
     }
 
