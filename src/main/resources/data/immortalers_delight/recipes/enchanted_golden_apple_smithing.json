@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:smithing_transform",
-  "template": { "item": "immortalers_delight:golden_fabric" },
-  "base": { "item": "minecraft:golden_apple" },
-  "addition": { "item": "minecraft:gold_block" },
-  "result": { "item": "minecraft:enchanted_golden_apple" }
-}
