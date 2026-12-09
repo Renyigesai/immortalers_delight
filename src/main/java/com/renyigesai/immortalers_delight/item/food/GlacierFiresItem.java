@@ -31,11 +31,17 @@ public class GlacierFiresItem extends PowerfulAbleFoodItem {
 
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity consumer) {
+        int originalCount = stack.getCount();
+        ItemStack refund = stack.copyWithCount(1);
         ItemStack result = super.finishUsingItem(stack, level, consumer);
 
         if (level.isClientSide()) return result;
         if (consumer.getRandom().nextBoolean()) {
-            result.grow(1);
+            if (result.isEmpty()) {
+                result = refund;
+            } else if (result.is(this) && result.getCount() < originalCount) {
+                result.grow(1);
+            }
             if (consumer instanceof ServerPlayer player) {
                 ImmortalersTrigger.GLACIER_FIRES_REFUND.trigger(player);
             }

@@ -68,7 +68,8 @@ public class SpoonBlock extends Block {
         int servings = state.getValue(SERVINGS);
         if (servings > 0) {
             ItemStack hand_stack = player.getItemInHand(hand);
-            if (hand_stack.is(getScoopItem().getItem())) {
+            ItemStack scoopItem = getScoopItem();
+            if (hand_stack.is(scoopItem.getItem())) {
                 if (!player.getAbilities().instabuild) {
                     hand_stack.shrink(1);
                 }
@@ -76,7 +77,8 @@ public class SpoonBlock extends Block {
                 ItemUtils.givePlayerItem(player,this.getSpoonItem());
                 level.playSound(null,pos, getScoopSound(), SoundSource.PLAYERS, 0.8F, 0.8F);
             }else {
-                player.displayClientMessage(Component.translatable("block.immortalers_delight.spoon_block.tips.1"), true);
+                player.displayClientMessage(Component.translatable("block.immortalers_delight.spoon_block.tips.1",
+                        scoopItem.getHoverName()), true);
                 return InteractionResult.FAIL;
             }
             return InteractionResult.SUCCESS;

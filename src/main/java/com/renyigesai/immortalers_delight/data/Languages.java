@@ -80,7 +80,7 @@ public class Languages extends LanguageProvider {
     protected void addTranslations() {
         add("subtitles.immortalers_delight.fragile_soul_stake_break", "Fragile Soul Stake: Turns to Ash",
                 "易碎的天魂桩：化为灰烬");
-        add("block.immortalers_delight.spoon_block.tips.1", "You need a bowl to eat this.", "你需要一个碗以食用它。");
+        add("block.immortalers_delight.spoon_block.tips.1", "You need %s to take a serving.", "你需要用%s盛取。");
         add("item.immortalers_delight.soul_stake.filled", "Filled Soul Stake", "充盈天魂桩");
         add("item.immortalers_delight.fragile_soul_stake.filled", "Filled Fragile Soul Stake", "充盈易碎天魂桩");
         add("tooltip.immortalers_delight.soul_stake.entity", "Stored mob: %s", "收纳生物：%s");
@@ -164,6 +164,20 @@ public class Languages extends LanguageProvider {
             }
         }
         addBlock(ImmortalersDelightBlocks.HOT_SPRING_BLOCK,"Grudge Spring","怨泉");
+        addBlock(ImmortalersDelightBlocks.A_BUSH, "Abush Plant", "烬烟杆植株");
+        addBlock(ImmortalersDelightBlocks.ALFALFA, "Alfalfa Plant", "古苜蓿植株");
+        addBlock(ImmortalersDelightBlocks.EVOLUTCORN, "Evolutcorn Plant", "白垩玉黍植株");
+        addBlock(ImmortalersDelightBlocks.GELPITAYA_CROP, "Gelpitaya Plant", "冰蛟果植株");
+        addBlock(ImmortalersDelightBlocks.HIMEKAIDO_SHRUB, "Himekaido Shrub", "姬海棠灌木");
+        addBlock(ImmortalersDelightBlocks.KWAT_WHEAT, "Kwat Wheat Plant", "瓦斯麦植株");
+        addBlock(ImmortalersDelightBlocks.LEISAMBOO_CROP, "Leisamboo Shoot", "溪竹幼苗");
+        addBlock(ImmortalersDelightBlocks.OBSIDIAN_WALNUT, "Obsidian Walnut Plant", "曜石胡桃植株");
+        addBlock(ImmortalersDelightBlocks.OXYGRAPE, "Oxygrape Plant", "氧葡萄植株");
+        addBlock(ImmortalersDelightBlocks.PEARLIPEARL_BUNDLE, "Pearlipearl Bundle", "棱蕉果串");
+        addBlock(ImmortalersDelightBlocks.PEARLIPEARL_STALK, "Pearlipearl Stalk", "棱蕉植株");
+        addBlock(ImmortalersDelightBlocks.SEXTLOTUS, "Sextlotus Plant", "既望莲植株");
+        addBlock(ImmortalersDelightBlocks.TRAVASTRUGGLER_SAPLING, "Travastruggler Sapling", "通天菅幼苗");
+        addBlock(ImmortalersDelightBlocks.WARPED_LAUREL_CROP, "Warped Laurel Plant", "诡怨桂植株");
     }
 
     private boolean hasBlockItem(Block block){
@@ -543,6 +557,7 @@ public class Languages extends LanguageProvider {
         createMessage("effect.stun","You're reeling!","你头晕目眩！");
         createMessage("effect.freeze","You're freezing up!","你要冻僵了！");
         createMessage("effect.kuuvahki","The moonlight stings you!","月光刺痛了你！");
+        createMessage("blazing_obsidian_walnut_warning", "The Blazing Obsidian Walnut's heat stings you...", "灼燃胡桃的热度刺痛了你……");
         createMessage("soul_infuser.need_filling","You need a soul sand or soul dirt to fill it.","需要填充 灵魂沙 或 灵魂土");
         createMessage("soul_infuser.warming","Warning: Soul Agitation has reached a dangerous threshold!","警告：灵魂躁动达到危险值！");
 

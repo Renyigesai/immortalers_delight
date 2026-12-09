@@ -30,7 +30,6 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
@@ -170,11 +169,7 @@ public class MochaAobaItem extends EnchantAbleFoodItem {
     public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltip, TooltipFlag pFlag) {
 
         if (DifficultyModeUtil.isPowerBattleMode()){
-            List<Component> tooltips = new ArrayList<>();
-            tooltips.add(Component.translatable("tooltip.immortalers_delight." + this + "_0").withStyle(ChatFormatting.YELLOW));
-            tooltips.add(Component.translatable("tooltip.immortalers_delight." + this + "_1").withStyle(ChatFormatting.GRAY));
-
-            pTooltip.addAll(tooltips);
+            pTooltip.add(Component.translatable("tooltip.immortalers_delight.colorful.mocha_aoba").withStyle(ChatFormatting.YELLOW));
         }else {
             super.appendHoverText(pStack,pLevel,pTooltip,pFlag);
         }
