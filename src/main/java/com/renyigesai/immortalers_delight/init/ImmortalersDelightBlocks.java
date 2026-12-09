@@ -1157,13 +1157,14 @@ public class ImmortalersDelightBlocks {
     @BlockData(dropType = BlockData.DropType.CUSTOM)
     public static final RegistryObject<ImmortalersCakeBlock> GOLDEN_CAKE = BLOCKS.register("golden_cake",
             ()-> new ImmortalersCakeBlock(BlockBehaviour.Properties.copy(Blocks.CAKE).lightLevel(blockState -> blockState.getValue(ImmortalersCakeBlock.LIT) ? 3
-                     : 0 ),ImmortalersDelightItems.JENG_NANU_SLICE));
+                     : 0 ),ImmortalersDelightItems.GOLDEN_CAKE_SLICE));
 
     @BlockData(dropType = BlockData.DropType.CUSTOM)
     public static final RegistryObject<ImmortalersCakeBlock> MOONLIGHT_CAKE = BLOCKS.register("moonlight_cake",
             ()-> new ImmortalersCakeBlock(BlockBehaviour.Properties.copy(Blocks.CAKE).lightLevel(blockState -> blockState.getValue(ImmortalersCakeBlock.LIT) ? 15
-                    : blockState.getValue(ImmortalersCakeBlock.BITES) == 0 ? 12
-                    : 3 ), ImmortalersDelightItems.ABC_OOKIE));
+                    : (blockState.getValue(ImmortalersCakeBlock.CANDLES) > 1
+                    || blockState.getValue(ImmortalersCakeBlock.BITES) == 0) ? 12
+                    : 3 ), ImmortalersDelightItems.MOONLIGHT_CAKE_SLICE));
 
     @BlockData(dropType = BlockData.DropType.CUSTOM)
     public static final RegistryObject<AncientOyakodonBlock> ANCIENT_OYAKODON = BLOCKS.register("ancient_oyakodon",

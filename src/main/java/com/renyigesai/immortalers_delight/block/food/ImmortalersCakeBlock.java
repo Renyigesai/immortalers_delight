@@ -151,11 +151,12 @@ public class ImmortalersCakeBlock extends CakeBlock {
 
         // 1. 插蜡烛
         if (!hasCandle && this.canAddCandle(pState, itemstack)) {
+            BlockState decorated = this.getStateByCandle(pState, itemstack);
             if (!pPlayer.isCreative()) {
                 itemstack.shrink(1);
             }
             pLevel.playSound(null, pPos, SoundEvents.CAKE_ADD_CANDLE, SoundSource.BLOCKS, 1.0F, 1.0F);
-            pLevel.setBlockAndUpdate(pPos, this.getStateByCandle(pState, itemstack));
+            pLevel.setBlockAndUpdate(pPos, decorated);
             pLevel.gameEvent(pPlayer, GameEvent.BLOCK_CHANGE, pPos);
             pPlayer.awardStat(Stats.ITEM_USED.get(item));
             return InteractionResult.sidedSuccess(pLevel.isClientSide);
@@ -191,13 +192,11 @@ public class ImmortalersCakeBlock extends CakeBlock {
             // 拔下蜡烛并吃第一口
             if (!itemstack.is(Items.FLINT_AND_STEEL) && !itemstack.is(Items.FIRE_CHARGE)) {
                 Item candleItem = getCandleByState(pState);
-                if (candleItem != null) {
-                    popResource(pLevel, pPos, new ItemStack(candleItem));
-                }
-
-                // 重置为咬了1口的普通蛋糕 (BITES=1, CANDLES=1, LIT=false)
-                InteractionResult eatResult = eatCake(pLevel, pPos, this.defaultBlockState().setValue(BITES, 1), pPlayer);
+                InteractionResult eatResult = eatCake(pLevel, pPos, this.defaultBlockState(), pPlayer);
                 if (eatResult.consumesAction()) {
+                    if (candleItem != null) {
+                        popResource(pLevel, pPos, new ItemStack(candleItem));
+                    }
                     pLevel.playSound(null, pPos, SoundEvents.CAKE_ADD_CANDLE, SoundSource.BLOCKS, 1.0F, 1.0F);
                 }
                 return eatResult;
