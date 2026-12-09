@@ -17,6 +17,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.items.ItemHandlerHelper;
 import net.minecraftforge.items.ItemStackHandler;
 import net.minecraftforge.network.NetworkHooks;
 
@@ -57,11 +58,26 @@ public class AntiqueBagItem extends Item {
     }
 
     public MenuProvider getMenuProvider(ItemStack bag) {
-        return new SimpleMenuProvider((id, inventory, player) ->
-                new AntiqueBagMenu(id, inventory, getToolSlot(bag), getAntiqueSlot(bag), bag),
+        return new SimpleMenuProvider((id, inventory, player) -> {
+            ItemStackHandler antiqueSlots = getAntiqueSlot(bag);
+            if (!player.level().isClientSide) {
+                returnExcessItems(player, antiqueSlots);
+            }
+            return new AntiqueBagMenu(id, inventory, getToolSlot(bag), antiqueSlots, bag);
+        },
                 Component.translatable("container.immortalers_delight.antique_bag"));
     }
 
+    private static void returnExcessItems(Player player, ItemStackHandler slots) {
+        for (int slot = 0; slot < slots.getSlots(); slot++) {
+            ItemStack stack = slots.getStackInSlot(slot);
+            int limit = slots.getSlotLimit(slot);
+            if (stack.getCount() > limit) {
+                slots.setStackInSlot(slot, stack.copyWithCount(limit));
+                ItemHandlerHelper.giveItemToPlayer(player, stack.copyWithCount(stack.getCount() - limit));
+            }
+        }
+    }
 
     public void initInventory(ItemStack stack) {
         CompoundTag tag = stack.getOrCreateTag();

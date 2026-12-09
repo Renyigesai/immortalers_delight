@@ -74,7 +74,7 @@ public class SmolderingSplitAxeItem extends DiggerItem {
     public Multimap<Attribute, AttributeModifier> getAttributeModifiers(EquipmentSlot slot, ItemStack stack) {
         if (slot != EquipmentSlot.MAINHAND) return super.getDefaultAttributeModifiers(slot);
         Multimap<Attribute, AttributeModifier> modifiers = HashMultimap.create();
-        boolean burning = stack.getOrCreateTag().getBoolean(BURNING);
+        boolean burning = isBurning(stack);
         modifiers.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Tool modifier", burning ? 11.0D : 7.0D, AttributeModifier.Operation.ADDITION));
         modifiers.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Tool modifier", -3.1D, AttributeModifier.Operation.ADDITION));
         return modifiers;
@@ -99,12 +99,19 @@ public class SmolderingSplitAxeItem extends DiggerItem {
     }
 
     private static int updateHeat(ItemStack stack, long gameTime) {
-        var tag = stack.getOrCreateTag();
+        var tag = stack.getTag();
+        if (tag == null) return 0;
         int heat = tag.getInt(HEAT);
         long lastHit = tag.getLong(LAST_HIT);
-        long intervals = lastHit <= 0L ? 0L : Math.max(0L, (gameTime - lastHit) / DECAY_TICKS);
+        long intervals = tag.contains(LAST_HIT) ? Math.max(0L, (gameTime - lastHit) / DECAY_TICKS) : 0L;
+        heat -= (int) Math.min(intervals, Math.max(0, heat));
+        if (heat <= 0) {
+            stack.removeTagKey(HEAT);
+            stack.removeTagKey(LAST_HIT);
+            stack.removeTagKey(BURNING);
+            return 0;
+        }
         if (intervals > 0L) {
-            heat = Math.max(0, heat - (int) Math.min(intervals, Integer.MAX_VALUE));
             tag.putLong(LAST_HIT, lastHit + intervals * DECAY_TICKS);
         }
         boolean burning = heat >= MAX_HEAT && gameTime - tag.getLong(LAST_HIT) < DECAY_TICKS;
@@ -133,7 +140,8 @@ public class SmolderingSplitAxeItem extends DiggerItem {
         }
         level.playSound(null, center.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 0.45F, 1.45F);
         if (level instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(ParticleTypes.EXPLOSION, center.getX(), center.getY() + center.getBbHeight() * 0.5D, center.getZ(), 1, 0.1D, 0.1D, 0.1D, 0.0D);
+            serverLevel.sendParticles(ParticleTypes.EXPLOSION, center.getX(), centerY, center.getZ(), 1, 0.1D, 0.1D, 0.1D, 0.0D);
+            serverLevel.sendParticles(ParticleTypes.FLAME, center.getX(), centerY, center.getZ(), 20, 0.45D, 0.45D, 0.45D, 0.0D);
         }
     }
 

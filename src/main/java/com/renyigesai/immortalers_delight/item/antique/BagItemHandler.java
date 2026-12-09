@@ -23,9 +23,8 @@ public class BagItemHandler extends ItemStackHandler {
     }
 
     @Override
-    protected int getStackLimit(int slot, ItemStack stack) {
-        return AntiqueBagItem.KEY_ANTIQUE.equals(key) && stack.getItem() instanceof AlfalfaMassItem
-                ? 1 : super.getStackLimit(slot, stack);
+    public int getSlotLimit(int slot) {
+        return AntiqueBagItem.KEY_ANTIQUE.equals(key) ? 1 : super.getSlotLimit(slot);
     }
 
     @Override
