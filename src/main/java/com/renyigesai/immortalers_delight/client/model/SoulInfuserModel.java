@@ -141,6 +141,7 @@ public class SoulInfuserModel<T extends Entity> extends HierarchicalModel<T> {
         this.animate(blockEntity.getActions().attackSummonAnimationState, SoulInfuserAnimation.attack_summon, ageInTicks);
         this.animate(blockEntity.getActions().attackFireRingAnimationState, SoulInfuserAnimation.attack_fire_ring, ageInTicks);
         this.animate(blockEntity.getActions().attackFireballAnimationState, SoulInfuserAnimation.attack_fireball, ageInTicks);
+        this.animate(blockEntity.getActions().changeModeAnimationState, SoulInfuserAnimation.change_mode, ageInTicks);
         this.animate(blockEntity.getActions().dieAnimationState, SoulInfuserAnimation.die, ageInTicks);
     }
 

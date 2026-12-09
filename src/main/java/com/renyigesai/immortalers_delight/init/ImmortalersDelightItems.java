@@ -13,10 +13,11 @@ import com.renyigesai.immortalers_delight.item.antique.AntiqueBagItem;
 import com.renyigesai.immortalers_delight.item.antique.NoBurningFireItem;
 import com.renyigesai.immortalers_delight.item.antique.RaggedPaperClipsItem;
 import com.renyigesai.immortalers_delight.item.food.*;
+import com.renyigesai.immortalers_delight.item.food.boost_other.BoostOtherFoodItem;
 import com.renyigesai.immortalers_delight.item.food.obsidian_walnut.BakedObsidianWalnutItem;
 import com.renyigesai.immortalers_delight.item.food.obsidian_walnut.BlazingObsidianWalnutItem;
 import com.renyigesai.immortalers_delight.item.food.obsidian_walnut.ObsidianWalnutItem;
-import com.renyigesai.immortalers_delight.item.food.obsidian_walnut.PieBoostFoodItem;
+import com.renyigesai.immortalers_delight.item.food.boost_other.PieBoostFoodItem;
 import com.renyigesai.immortalers_delight.item.weapon.*;
 import com.renyigesai.immortalers_delight.potion.PrehistoricPowersMobEffect;
 import net.minecraft.ChatFormatting;
@@ -925,6 +926,8 @@ public class ImmortalersDelightItems {
     public static final RegistryObject<Item> PEN_DI_LAO;
     @ItemData(zhCn = "炸水")
     public static final RegistryObject<Item> FIRED_WATER;
+    @ItemData(zhCn = "泥炭", group = OFF_MAIN)
+    public static final RegistryObject<Item> PEAT;
 
     /*船*/
     @ItemData(zhCn = "姬海棠木船")
@@ -2330,16 +2333,7 @@ public class ImmortalersDelightItems {
         ANCIENT_OYAKODON = block(ImmortalersDelightBlocks.ANCIENT_OYAKODON);
 
         BOWL_OF_ANCIENT_OYAKODON = registerWithTab("bowl_of_ancient_oyakodon",()->
-                new PowerfulAbleFoodItem(foodItem(ImmortalersDelightFoodProperties.BOWL_OF_ANCIENT_OYAKODON).stacksTo(16),PoweredFoodProperties.BOWL_OF_ANCIENT_OYAKODON,true,false,14){
-                    @Override
-                    public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity consumer) {
-                        if (consumer instanceof Player player && !player.level().isClientSide()) {
-                            CompoundTag nbt = player.getPersistentData();
-                            nbt.putBoolean(PrehistoricPowersMobEffect.USE_OLD_BUFFER,false); //添加临时强化标记
-                        }
-                        return super.finishUsingItem(stack,level,consumer);
-                    }
-                });
+                new BoostOtherFoodItem(foodItem(ImmortalersDelightFoodProperties.BOWL_OF_ANCIENT_OYAKODON).stacksTo(16),PoweredFoodProperties.BOWL_OF_ANCIENT_OYAKODON,true,false,14, 1));
 
         OCEAN_CURRENT_SOBA = block(ImmortalersDelightBlocks.OCEAN_CURRENT_SOBA);
 
@@ -2413,7 +2407,7 @@ public class ImmortalersDelightItems {
         PEN_DI_LAO = registerWithTab("pen_di_lao",()->
                 new DrinkItem(ImmortalersDelightBlocks.PEN_DI_LAO.get(), drinkItem(ImmortalersDelightFoodProperties.PEN_DI_LAO),true,true));
         FIRED_WATER = foodItem("fired_water",ImmortalersDelightFoodProperties.FIRED_WATER,true);
-
+        PEAT = block(ImmortalersDelightBlocks.PEAT);
 
         //隐藏
         SKELVERFISH_AMBUSHER_SPAWN_EGG = register("skelverfish_ambusher_spawn_egg",()->

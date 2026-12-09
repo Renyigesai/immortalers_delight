@@ -1,104 +1,169 @@
 package com.renyigesai.immortalers_delight.block.sextlotus_lantern;
 
+import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
+import com.renyigesai.immortalers_delight.block.sextlotus_lantern.SextlotusLightHelper;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightBlocks;
-import com.renyigesai.immortalers_delight.util.NBTListUtil;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 import org.jetbrains.annotations.NotNull;
 
+import javax.annotation.Nonnull;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
-/**
- * 月莲灯方块实体类，负责存储动态数据（光源块位置），
- * 处理光束射线检测、光源块创建/删除/移动，以及红石信号联动逻辑
- */
+@Mod.EventBusSubscriber
 public class SextlotusLanternBlockEntity extends BlockEntity {
 
-    public static final String LIGHT_SOURCE_POS_X = "light_source_pos_x";
-    public static final String LIGHT_SOURCE_POS_Y = "light_source_pos_y";
-    public static final String LIGHT_SOURCE_POS_Z = "light_source_pos_z";
-    private List<BlockPos> lightSourcePoses = new ArrayList<>();
-    public List<BlockPos> getLightSourcePos() {return lightSourcePoses;}
-    private final List<Vec3> defaultLightSourcePos = new ArrayList<>();
+    protected boolean useExtraTick = true;
+    private static List<BlockPos> allThisblock = new ArrayList<>();
+    private static Map<BlockPos, String> blocksNeedTick = new HashMap<>();
+    public Map<BlockPos, String> getBlocksNeedTick() {return blocksNeedTick;}
     public SextlotusLanternBlockEntity(BlockPos pPos, BlockState pBlockState) {
-        super(ImmortalersDelightBlocks.SEXTLOTUS_LANTERN_BLOCK_ENTITY.get(), pPos, pBlockState);
-        // 初始化光束位置
-        defaultLightSourcePos.add(new Vec3(2, 0, 0));
-        defaultLightSourcePos.add(new Vec3(-2, 0, 0));
-        defaultLightSourcePos.add(new Vec3(0, 2, 0));
-        defaultLightSourcePos.add(new Vec3(0, -2, 0));
-        defaultLightSourcePos.add(new Vec3(0, 0, 2));
-        defaultLightSourcePos.add(new Vec3(0, 0, -2));
-
-        defaultLightSourcePos.add(new Vec3(1, 1, 0));
-        defaultLightSourcePos.add(new Vec3(-1, 1, 0));
-        defaultLightSourcePos.add(new Vec3(0, 1, 1));
-        defaultLightSourcePos.add(new Vec3(0, 1, -1));
-
-        defaultLightSourcePos.add(new Vec3(1, 0, 1));
-        defaultLightSourcePos.add(new Vec3(1, 0, -1));
-        defaultLightSourcePos.add(new Vec3(-1, 0, 1));
-        defaultLightSourcePos.add(new Vec3(-1, 0, -1));
-
-        defaultLightSourcePos.add(new Vec3(1, -1, 0));
-        defaultLightSourcePos.add(new Vec3(-1, -1, 0));
-        defaultLightSourcePos.add(new Vec3(0, -1, 1));
-        defaultLightSourcePos.add(new Vec3(0, -1, -1));
+        super(ImmortalersDelightBlocks.WARPED_LANTERN_ENTITY.get(), pPos, pBlockState);
     }
     public SextlotusLanternBlockEntity(BlockEntityType<?> pType, BlockPos pPos, BlockState pBlockState) {
         super(pType, pPos, pBlockState);
     }
+
     //=======================基础功能部分，实现方块实体的通用逻辑并管理数据==========================//
-    //读取NBT，在加载时从nbt读取需要额外Tick的坐标数据
-    public void load(CompoundTag pTag) {
+
+    public void load(@NotNull CompoundTag pTag) {
+        this.addToPoses();
         super.load(pTag);
-        if (pTag.contains(LIGHT_SOURCE_POS_X) && pTag.contains(LIGHT_SOURCE_POS_Y) && pTag.contains(LIGHT_SOURCE_POS_Z)) {
-            List<Integer> listX = NBTListUtil.readIntListFromTag(pTag, LIGHT_SOURCE_POS_X);
-            List<Integer> listY = NBTListUtil.readIntListFromTag(pTag, LIGHT_SOURCE_POS_Y);
-            List<Integer> listZ = NBTListUtil.readIntListFromTag(pTag, LIGHT_SOURCE_POS_Z);
-            if (listX.size() == listY.size() && listY.size() == listZ.size()) {
-                for (int i = 0; i < listX.size(); i++) {
-                    lightSourcePoses.add(new BlockPos(listX.get(i), listY.get(i), listZ.get(i)));
-                }
-            }
-
-        }
     }
 
-    //保存NBT，在卸载时将需要额外Tick的坐标数据保存为nbt
-    protected void saveAdditional(CompoundTag pTag) {
-        super.saveAdditional(pTag);
-        if (!lightSourcePoses.isEmpty()) {
-            List<BlockPos> copy = new ArrayList<>(lightSourcePoses);
-            List<Integer> x = new ArrayList<>();
-            List<Integer> y = new ArrayList<>();
-            List<Integer> z = new ArrayList<>();
-            for (BlockPos pos : copy) {
-                x.add(pos.getX());
-                y.add(pos.getY());
-                z.add(pos.getZ());
-            }
-            NBTListUtil.writeIntListToTag(pTag, LIGHT_SOURCE_POS_X, x);
-            NBTListUtil.writeIntListToTag(pTag, LIGHT_SOURCE_POS_Y, y);
-            NBTListUtil.writeIntListToTag(pTag, LIGHT_SOURCE_POS_Z, z);
-        }
+    public void setRemoved() {
+        this.removeFromPoses();
+        super.setRemoved();
     }
-
-    /**
-     * 初始化区块数据时导出NBT（确保区块加载时实体数据完整）
-     * @return 包含实体数据的NBT复合标签
-     */
-    public @NotNull CompoundTag getUpdateTag() {
-        CompoundTag tag = super.getUpdateTag();
-        saveAdditional(tag);
-        return tag;
+    public void clearRemoved() {
+        this.addToPoses();
+        super.clearRemoved();
     }
+    @Override
+    public void onChunkUnloaded() {
+        this.removeFromPoses();
+        super.onChunkUnloaded();
+    }
+    public void addToPoses() {
+        allThisblock.add(this.getBlockPos());
+    }
+    public void removeFromPoses() {
+        allThisblock.remove(this.getBlockPos());
+    }
+}
+//import com.renyigesai.immortalers_delight.init.ImmortalersDelightBlocks;
+//import com.renyigesai.immortalers_delight.util.NBTListUtil;
+//import net.minecraft.core.BlockPos;
+//import net.minecraft.nbt.CompoundTag;
+//import net.minecraft.world.level.block.entity.BlockEntity;
+//import net.minecraft.world.level.block.entity.BlockEntityType;
+//import net.minecraft.world.level.block.state.BlockState;
+//
+//import net.minecraft.world.phys.Vec3;
+//import org.jetbrains.annotations.NotNull;
+//
+//import java.util.ArrayList;
+//import java.util.List;
+//
+///**
+// * 月莲灯方块实体类，负责存储动态数据（光源块位置），
+// * 处理光束射线检测、光源块创建/删除/移动，以及红石信号联动逻辑
+// */
+//public class SextlotusLanternBlockEntity extends BlockEntity {
+//
+//    public static final String LIGHT_SOURCE_POS_X = "light_source_pos_x";
+//    public static final String LIGHT_SOURCE_POS_Y = "light_source_pos_y";
+//    public static final String LIGHT_SOURCE_POS_Z = "light_source_pos_z";
+//    private List<BlockPos> lightSourcePoses = new ArrayList<>();
+//    public List<BlockPos> getLightSourcePos() {return lightSourcePoses;}
+//    private final List<Vec3> defaultLightSourcePos = new ArrayList<>();
+//    public SextlotusLanternBlockEntity(BlockPos pPos, BlockState pBlockState) {
+//        super(ImmortalersDelightBlocks.SEXTLOTUS_LANTERN_BLOCK_ENTITY.get(), pPos, pBlockState);
+//        // 初始化光束位置
+//        defaultLightSourcePos.add(new Vec3(2, 0, 0));
+//        defaultLightSourcePos.add(new Vec3(-2, 0, 0));
+//        defaultLightSourcePos.add(new Vec3(0, 2, 0));
+//        defaultLightSourcePos.add(new Vec3(0, -2, 0));
+//        defaultLightSourcePos.add(new Vec3(0, 0, 2));
+//        defaultLightSourcePos.add(new Vec3(0, 0, -2));
+//
+//        defaultLightSourcePos.add(new Vec3(1, 1, 0));
+//        defaultLightSourcePos.add(new Vec3(-1, 1, 0));
+//        defaultLightSourcePos.add(new Vec3(0, 1, 1));
+//        defaultLightSourcePos.add(new Vec3(0, 1, -1));
+//
+//        defaultLightSourcePos.add(new Vec3(1, 0, 1));
+//        defaultLightSourcePos.add(new Vec3(1, 0, -1));
+//        defaultLightSourcePos.add(new Vec3(-1, 0, 1));
+//        defaultLightSourcePos.add(new Vec3(-1, 0, -1));
+//
+//        defaultLightSourcePos.add(new Vec3(1, -1, 0));
+//        defaultLightSourcePos.add(new Vec3(-1, -1, 0));
+//        defaultLightSourcePos.add(new Vec3(0, -1, 1));
+//        defaultLightSourcePos.add(new Vec3(0, -1, -1));
+//    }
+//    public SextlotusLanternBlockEntity(BlockEntityType<?> pType, BlockPos pPos, BlockState pBlockState) {
+//        super(pType, pPos, pBlockState);
+//    }
+//    //=======================基础功能部分，实现方块实体的通用逻辑并管理数据==========================//
+//    //读取NBT，在加载时从nbt读取需要额外Tick的坐标数据
+//    public void load(CompoundTag pTag) {
+//        super.load(pTag);
+//        if (pTag.contains(LIGHT_SOURCE_POS_X) && pTag.contains(LIGHT_SOURCE_POS_Y) && pTag.contains(LIGHT_SOURCE_POS_Z)) {
+//            List<Integer> listX = NBTListUtil.readIntListFromTag(pTag, LIGHT_SOURCE_POS_X);
+//            List<Integer> listY = NBTListUtil.readIntListFromTag(pTag, LIGHT_SOURCE_POS_Y);
+//            List<Integer> listZ = NBTListUtil.readIntListFromTag(pTag, LIGHT_SOURCE_POS_Z);
+//            if (listX.size() == listY.size() && listY.size() == listZ.size()) {
+//                for (int i = 0; i < listX.size(); i++) {
+//                    lightSourcePoses.add(new BlockPos(listX.get(i), listY.get(i), listZ.get(i)));
+//                }
+//            }
+//
+//        }
+//    }
+//
+//    //保存NBT，在卸载时将需要额外Tick的坐标数据保存为nbt
+//    protected void saveAdditional(CompoundTag pTag) {
+//        super.saveAdditional(pTag);
+//        if (!lightSourcePoses.isEmpty()) {
+//            List<BlockPos> copy = new ArrayList<>(lightSourcePoses);
+//            List<Integer> x = new ArrayList<>();
+//            List<Integer> y = new ArrayList<>();
+//            List<Integer> z = new ArrayList<>();
+//            for (BlockPos pos : copy) {
+//                x.add(pos.getX());
+//                y.add(pos.getY());
+//                z.add(pos.getZ());
+//            }
+//            NBTListUtil.writeIntListToTag(pTag, LIGHT_SOURCE_POS_X, x);
+//            NBTListUtil.writeIntListToTag(pTag, LIGHT_SOURCE_POS_Y, y);
+//            NBTListUtil.writeIntListToTag(pTag, LIGHT_SOURCE_POS_Z, z);
+//        }
+//    }
+//
+//    /**
+//     * 初始化区块数据时导出NBT（确保区块加载时实体数据完整）
+//     * @return 包含实体数据的NBT复合标签
+//     */
+//    public @NotNull CompoundTag getUpdateTag() {
+//        CompoundTag tag = super.getUpdateTag();
+//        saveAdditional(tag);
+//        return tag;
+//    }
 
     //=======================核心功能部分，实现方块实体的功能逻辑==========================//
 //
@@ -156,7 +221,7 @@ public class SextlotusLanternBlockEntity extends BlockEntity {
 //
 //    }
 
-    public List<BlockPos> getLightSourcePoses() {
-        return lightSourcePoses;
-    }
-}
+//    public List<BlockPos> getLightSourcePoses() {
+//        return lightSourcePoses;
+//    }
+//}

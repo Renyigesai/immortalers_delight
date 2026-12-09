@@ -192,14 +192,10 @@ public class BaseHitboxEntity extends Entity implements TraceableEntity {
 
     }
 
-    protected void dealDamageTo(LivingEntity pTarget, LivingEntity owner) {
+    protected void dealDamageTo(LivingEntity pTarget, LivingEntity owner, DamageSource source) {
         float damage = getDamage();
         if (damage <= 0) damage = 6;
         if (pTarget.isAlive() && !pTarget.isInvulnerable()) {
-            DamageSource source;
-            if (pTarget.getHealth() <= damage) {
-                source = KuuvahkiEffect.getDamageSource(pTarget, owner);
-            } else source = this.damageSources().freeze();
             pTarget.hurt(source, damage);
             pTarget.invulnerableTime = 0;
         }

@@ -10,17 +10,21 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -304,19 +308,9 @@ public class HatredfireBoltEntity extends Projectile {
             float damage = (float) this.getBaseDamage();
             if (damage < 8) damage = 8.0F;
 
-            boolean hurtSuccess = hitEntity.hurt(this.damageSources().explosion(this, owner), damage);
+            hitEntity.hurt(new DamageSource(hitEntity.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("immortalers_delight:black_snake")))), damage);
 
-            if (hurtSuccess && hitEntity instanceof LivingEntity livingHit) {
-                int stunDuration = DifficultyModeUtil.isPowerBattleMode() ? 40 : 15;
-                double knockbackResist = livingHit.getAttribute(Attributes.KNOCKBACK_RESISTANCE) != null ?
-                        livingHit.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE) : 0;
-                stunDuration *= (1.0 - knockbackResist);
-                if (stunDuration > 0) {
-                    StunEffect.applyImmortalEffect(livingHit, stunDuration, 0);
-                }
-            }
-
-            this.spawnHitBox(this.isDangerous() ? damage : 1,target.blockPosition());
+            this.spawnHitBox(this.isDangerous() ? damage : 1,hitEntity.blockPosition());
         }
     }
 

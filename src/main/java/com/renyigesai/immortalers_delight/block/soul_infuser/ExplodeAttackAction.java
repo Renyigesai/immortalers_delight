@@ -4,6 +4,7 @@ import com.google.common.collect.Maps;
 import com.renyigesai.immortalers_delight.client.particle.CircleTwinkleParticleOption;
 import com.renyigesai.immortalers_delight.client.particle.SpiralSoulParticleOption;
 import com.renyigesai.immortalers_delight.client.particle.TwinkleParticleOption;
+import com.renyigesai.immortalers_delight.entities.living.SoulInfuserEntity;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightParticleTypes;
 import com.renyigesai.immortalers_delight.message.ImmortalersEffectMessage;
 import com.renyigesai.immortalers_delight.network.ImmortalersNetwork;
@@ -17,6 +18,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -104,7 +106,8 @@ public class ExplodeAttackAction extends SoulInfuserAttackAction {
     private void doSoulBurstAOE(Level level, BlockPos pos, float attack) {
         if (level.isClientSide) return;
 
-        double damage = attack * 2.0D;
+        boolean isPowerful = DifficultyModeUtil.isPowerBattleMode();
+        double damage = attack * (isPowerful ? 10 : 4);
         List<LivingEntity> targets = level.getEntitiesOfClass(
                 LivingEntity.class, new AABB(pos).inflate(11),
                 e -> e.isAlive());
@@ -122,7 +125,13 @@ public class ExplodeAttackAction extends SoulInfuserAttackAction {
 
             // 距离小于等于半径平方（在范围内）
             if (d3 <= 120) {
-                e.hurt(level.damageSources().indirectMagic(e,e), (float) damage * (DifficultyModeUtil.isPowerBattleMode() ? 10 : 4));
+
+                DamageSource source = e instanceof Player p ? level.damageSources().playerAttack(p) : level.damageSources().mobAttack(e);
+                if (isPowerful && !(e instanceof SoulInfuserEntity)){
+                    e.setHealth(e.getHealth() - e.getMaxHealth() * 0.2f);
+                    if (!e.isAlive()) e.die(source);
+                }
+                e.hurt(source, (float) damage);
                 if (level instanceof ServerLevel serverLevel) {
                     Vec3 targetPos = e.getEyePosition();
                     spawnLightningLineParticles(serverLevel, ParticleTypes.SOUL, center, targetPos, 6, 0.6);

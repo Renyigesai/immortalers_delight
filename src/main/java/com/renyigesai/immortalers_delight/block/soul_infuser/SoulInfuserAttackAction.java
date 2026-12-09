@@ -1,6 +1,13 @@
 package com.renyigesai.immortalers_delight.block.soul_infuser;
 
 import com.renyigesai.immortalers_delight.api.IActions;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.AABB;
+
+import java.util.List;
 
 //灵魂熔炉的行为，作用类似于生物的Goal系统。
 public class SoulInfuserAttackAction implements IActions {
@@ -58,6 +65,19 @@ public class SoulInfuserAttackAction implements IActions {
 
     // =================== 客户端行为 =================== //
     public void animationTick() {
+    }
+
+    // 发送广播给 Boss 附近一定半径内的所有玩家
+    public static void sendMessageToNearbyPlayers(Entity boss, Component message, double radius) {
+        if (!(boss.level() instanceof ServerLevel serverLevel)) return;
+
+        AABB area = boss.getBoundingBox().inflate(radius);
+        List<Player> nearbyPlayers = serverLevel.getEntitiesOfClass(Player.class, area);
+
+        for (Player player : nearbyPlayers) {
+            // true 表示显示在 action bar（快捷栏上方），false 表示聊天栏
+            player.displayClientMessage(message, true);
+        }
     }
 
 }

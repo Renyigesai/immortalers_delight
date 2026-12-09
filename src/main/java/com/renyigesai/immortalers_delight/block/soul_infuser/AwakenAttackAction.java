@@ -4,6 +4,7 @@ import com.google.common.collect.Maps;
 import com.renyigesai.immortalers_delight.client.particle.CircleTwinkleParticleOption;
 import com.renyigesai.immortalers_delight.client.particle.SpiralSoulParticleOption;
 import com.renyigesai.immortalers_delight.client.particle.TwinkleParticleOption;
+import com.renyigesai.immortalers_delight.entities.living.SoulInfuserEntity;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightParticleTypes;
 import com.renyigesai.immortalers_delight.message.ImmortalersEffectMessage;
 import com.renyigesai.immortalers_delight.network.ImmortalersNetwork;
@@ -17,6 +18,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -29,7 +31,7 @@ import net.minecraftforge.network.PacketDistributor;
 import java.util.List;
 import java.util.Map;
 
-//灵魂熔炉的出场爆炸，这个技能没有正常的冷却，在出场时与半血时强制触发
+//灵魂熔炉的出场爆炸，这个技能没有正常的冷却，在出场时强制触发
 public class AwakenAttackAction extends SoulInfuserAttackAction {
     public AwakenAttackAction(SoulInfuserAttackHelper attackHelper) {super(attackHelper);}
 
@@ -92,7 +94,9 @@ public class AwakenAttackAction extends SoulInfuserAttackAction {
     private void doSoulBurstAOE(Level level, BlockPos pos, float attack) {
         if (level.isClientSide) return;
 
-        double damage = attack * 2.0D;
+        boolean isPowerful = DifficultyModeUtil.isPowerBattleMode();
+        //普通模式1000%倍率，超凡模式1500%倍率
+        double damage = attack * (isPowerful ? 15 : 10);
         List<LivingEntity> targets = level.getEntitiesOfClass(
                 LivingEntity.class, new AABB(pos).inflate(16),
                 e -> e.isAlive());
@@ -101,7 +105,7 @@ public class AwakenAttackAction extends SoulInfuserAttackAction {
 
         for (LivingEntity e : targets) {
             //只对没有伤害过的实体造成伤害
-            if (victims.containsKey(e)) return;
+            if (victims.containsKey(e)) continue;
 
             // 计算生物与效果云中心的水平距离平方（优化：避免开方）
             double d8 = e.getX() - pos.getCenter().x();
@@ -110,12 +114,19 @@ public class AwakenAttackAction extends SoulInfuserAttackAction {
 
             // 距离小于等于半径平方（在范围内）
             if (d3 <= 225) {
-                e.hurt(level.damageSources().indirectMagic(e,e), (float) damage * (DifficultyModeUtil.isPowerBattleMode() ? 15 : 10));
-                if (level instanceof ServerLevel serverLevel) {
-                    Vec3 targetPos = e.getEyePosition();
-                    //缓存伤害过的实体避免重复伤害
-                    victims.put(e, e.tickCount + 20);
+
+                DamageSource source = e instanceof Player p ? level.damageSources().playerAttack(p) : level.damageSources().mobAttack(e);
+                if (isPowerful && !(e instanceof SoulInfuserEntity)){
+                    e.setHealth(e.getHealth() - e.getMaxHealth() * 0.3f);
+                    if (!e.isAlive()) e.die(source);
                 }
+                e.hurt(source, (float) damage);
+
+//                if (level instanceof ServerLevel serverLevel) {
+//                    Vec3 targetPos = e.getEyePosition();
+//                    //缓存伤害过的实体避免重复伤害
+                    victims.put(e, e.tickCount + 20);
+//                }
             }
         }
         level.playSound((Player)null, center.x(), center.y(),center.z(), SoundEvents.GENERIC_EXPLODE, SoundSource.NEUTRAL, 1.5F, 1.0F);
@@ -209,7 +220,7 @@ public class AwakenAttackAction extends SoulInfuserAttackAction {
             level.addParticle(ParticleTypes.EXPLOSION_EMITTER, targetPos.x, targetPos.y, targetPos.z, 0.5, 0.5, 0.5);
             count++;
             for (int i = 0;i <= 4;i++) {
-                ParticleOptions twinkle = new TwinkleParticleOption(-165);
+                ParticleOptions twinkle = new TwinkleParticleOption(i % 2 == 0 ? -157 : -165);
                 level.addParticle(twinkle,center.x(),center.y() - 8,center.z(),0,0,0);
             }
         } while (count <= 8);

@@ -10,6 +10,7 @@ import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -52,6 +53,26 @@ public class SummonAttackAction extends SoulInfuserAttackAction{
         super.startAction();
         this.attackStep++;
         if (attackStep < 0 || attackStep > 2) attackStep = 0;
+        if (this.attackHelper.toolEntity != null) {
+            if (attackStep == 0) {
+                Component msg0 = Component.translatable("message.boss.soul_fire_bomb_max",
+                        ImmortalersDelightEntities.SOULFUGUE.get().getDescription(),
+                        ImmortalersDelightEntities.SOUL_FIRE_BOMB.get().getDescription());
+                SoulInfuserAttackAction.sendMessageToNearbyPlayers(this.attackHelper.toolEntity, msg0, 32.0);
+            }
+            if (attackStep == 1) {
+                Component msg1 = Component.translatable("message.boss.soul_fugue_warning",
+                        ImmortalersDelightEntities.SOULFUGUE.get().getDescription(),
+                        ImmortalersDelightEntities.HIJACKED_SOUL_INFUSER.get().getDescription());
+                SoulInfuserAttackAction.sendMessageToNearbyPlayers(this.attackHelper.toolEntity, msg1, 32.0);
+            }
+            if (attackStep == 2 && isDangerous()) {
+                Component msg2 = Component.translatable("message.boss.invincible_shield",
+                        ImmortalersDelightEntities.SHADOW_OF_REVENANT.get().getDescription(),
+                        ImmortalersDelightEntities.HIJACKED_SOUL_INFUSER.get().getDescription());
+                SoulInfuserAttackAction.sendMessageToNearbyPlayers(this.attackHelper.toolEntity, msg2, 32.0);
+            }
+        }
     }
 
     @Override

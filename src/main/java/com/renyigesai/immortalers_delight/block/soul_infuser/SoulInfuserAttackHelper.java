@@ -10,10 +10,12 @@ import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -37,6 +39,7 @@ public class SoulInfuserAttackHelper {
     public final AnimationState attackSummonAnimationState = new AnimationState();
     public final AnimationState attackFireRingAnimationState = new AnimationState();
     public final AnimationState attackFireballAnimationState = new AnimationState();
+    public final AnimationState changeModeAnimationState = new AnimationState();
     public final AnimationState dieAnimationState = new AnimationState();
     public static final int ID_AWAKEN = 0;
     public static final int ID_IDLE = 1;
@@ -47,6 +50,7 @@ public class SoulInfuserAttackHelper {
     public static final int ID_ATTACK_IGNITE = 6;
     public static final int ID_ATTACK_FIREBALL = 7;
     public static final int ID_ATTACK_FIRE_RING = 8;
+    public static final int ID_CHANGE_MODE = 13;
     public static final int ID_DIE = 14;
     public static final int ID_NONE = 15;
     private int animationType = 1;//当前进行的动画的ID
@@ -108,7 +112,7 @@ public class SoulInfuserAttackHelper {
     //载入行为
     public void initAttackHelper() {
 
-        System.out.println("初始化行为列表");
+//        System.out.println("初始化行为列表");
         this.actionMap.put(ID_AWAKEN, new AwakenAttackAction(this));
         this.actionMap.put(ID_ATTACK_FIRE_RAIN, new FireRainAttackAction(this));
         this.actionMap.put(ID_ATTACK_EXPLODE, new ExplodeAttackAction(this));
@@ -117,7 +121,7 @@ public class SoulInfuserAttackHelper {
         this.actionMap.put(ID_ATTACK_SUMMON, new SummonAttackAction(this));
         this.actionMap.put(ID_ATTACK_FIREBALL, new FireballAttackAction(this));
         this.actionMap.put(ID_ATTACK_FIRE_RING, new FireRingAttackAction(this));
-        this.actionMap.put(ID_DIE, new DeathAttackAction(this));
+        this.actionMap.put(ID_CHANGE_MODE, new ChangeModeAttackAction(this));
     }
 
     // ======================= Tick主逻辑 ======================== //
@@ -200,6 +204,9 @@ public class SoulInfuserAttackHelper {
                 case ID_ATTACK_FIREBALL:
                     this.attackFireballAnimationState.startIfStopped(tickCount);
                     break;
+                case ID_CHANGE_MODE:
+                    this.changeModeAnimationState.startIfStopped(tickCount);
+                    break;
                 case ID_DIE:
                     this.dieAnimationState.startIfStopped(tickCount);
                     break;
@@ -217,15 +224,27 @@ public class SoulInfuserAttackHelper {
         this.attackSummonAnimationState.stop();
         this.attackFireRingAnimationState.stop();
         this.attackFireballAnimationState.stop();
+        this.changeModeAnimationState.stop();
         this.dieAnimationState.stop();
     }
 
     //战斗开始时的初始化方法
     public void startFighting() {
-        setFighting(true);
-        this.brokenDeathArmor = 0;
-        this.deathArmor = DifficultyModeUtil.isPowerBattleMode() ? 18 : 20;
+        this.setFighting(true);
+        this.animationType = 1;
+        this.animationTime = 0;
+        this.attackType = ID_IDLE;
+        this.attackTime = 0;
+        this.mode = 0;
+        this.outOfCombatTicks = 0;
         this.checkmateProgress = 0;
+        this.brokenDeathArmor = 0;
+        this.destroyTarget = null;
+        this.attackDamage = 0;
+        this.lostShootCount = 0;
+        this.weakTime = 0;
+        this.needCheckHud = false;
+        this.deathArmor = DifficultyModeUtil.isPowerBattleMode() ? 18 : 20;
         this.nextActions.add(ID_AWAKEN);
 //        System.out.println("初始化战斗：" + brokenDeathArmor + " " + deathArmor + " " + checkmateProgress);
     }
@@ -249,11 +268,21 @@ public class SoulInfuserAttackHelper {
 
     //战斗结束时的善后方法
     public void endFighting() {
-        setFighting(false);
-        this.attackTime=0;
+        this.setFighting(false);
+        this.animationType = 1;
+        this.animationTime = 0;
+        this.attackType = ID_NONE;
+        this.attackTime = 0;
+        this.isFighting = false;
+        this.mode = 0;
+        this.outOfCombatTicks = 0;
         this.checkmateProgress = 0;
         this.brokenDeathArmor = 0;
-        this.attackType = ID_NONE;
+        this.destroyTarget = null;
+        this.attackDamage = 0;
+        this.lostShootCount = 0;
+        this.weakTime = 0;
+        this.needCheckHud = false;
         if (this.toolEntity != null) this.toolEntity.discard();
         applyHUD(this.level,this.blockPos,999);
     }
@@ -352,16 +381,13 @@ public class SoulInfuserAttackHelper {
                         //检查阶段
                         //已损失75%血限，转入四阶段
                         if (this.mode < 3 && this.brokenDeathArmor >= this.deathArmor * 3 / 4) {
-                            this.mode++;
-                            toolEntity.setModeType(this.mode + 1);
+                            changeToNextMode();
                             //已损失50%血限，转入三阶段
                         } else if (this.mode < 2 && this.brokenDeathArmor >= this.deathArmor / 2) {
-                            this.mode++;
-                            toolEntity.setModeType(this.mode + 1);
+                            changeToNextMode();
                             //已损失25%血限，转入二阶段
                         } else if (this.mode < 1 && this.brokenDeathArmor >= this.deathArmor / 4) {
-                            this.mode++;
-                            toolEntity.setModeType(this.mode + 1);
+                            changeToNextMode();
                         } else if (this.brokenDeathArmor <= 1) {
                             boolean lostTarget = this.destroyTarget == null || !this.destroyTarget.isAlive() || this.destroyTarget.distanceToSqr(this.blockPos.getCenter()) > 4096;
                             if (lostTarget) {
@@ -372,7 +398,7 @@ public class SoulInfuserAttackHelper {
                     }
                     this.needCheckHud = true;
                 }
-                if (dhType > 0 && !toolEntity.isIgnoreDamage()) {
+                if (dhType > 0 && (attackType == ID_CHANGE_MODE || !toolEntity.isIgnoreDamage())) {
                     this.tryAddDeathArmor(f);
                     this.needCheckHud = true;
                 }
@@ -399,6 +425,23 @@ public class SoulInfuserAttackHelper {
 
 //            System.out.println("AttackTick：当前tick数" + attackTime + "attackType：" + attackType);
             attackTime++;
+        }
+    }
+
+    //转入下一阶段
+    private void changeToNextMode() {
+        this.mode++;
+        checkToolEntity();
+        if (toolEntity != null) {
+            toolEntity.setModeType(this.mode + 1);
+        }
+
+        if (this.level == null) return;
+        Level level = this.level;
+        if (level.isClientSide()) return;
+
+        if (this.getActionMap().containsKey(SoulInfuserAttackHelper.ID_CHANGE_MODE)) {
+            this.nextActions.add(SoulInfuserAttackHelper.ID_CHANGE_MODE);
         }
     }
 
@@ -454,6 +497,7 @@ public class SoulInfuserAttackHelper {
         if (!entity.isAlive()) return false;
         if (entity.level().isClientSide()) return false;
 //        System.out.println("检查死亡护甲：" + this.attackTime + " " + entity.tickCount);
+        entity.setModeType(this.mode + 1);
         int breakedDeathArmor = getBrokenDeathArmor();
         float f = (float) (deathArmor - breakedDeathArmor) / deathArmor;
 
@@ -487,11 +531,17 @@ public class SoulInfuserAttackHelper {
                 return;
             }
 
+            if (this.needEndFighting()) return;
+
             //先试图从UUID还原绑定的实体
             if (this.toolEntity == null) {
                 if (this.toolEntityUUID != null && serverLevel.getEntity(toolEntityUUID) instanceof SoulInfuserEntity entity) {
 //                    System.out.println("从UUID还原实体");
                     this.toolEntity = entity;
+                    float h = Math.max((100f-checkmateProgress) / 100, (this.deathArmor + 1f - this.brokenDeathArmor) / this.deathArmor);
+                    float hp = Math.max(h * entity.getMaxHealth(),1);
+                    entity.setOldHealth(hp);
+                    entity.setModeType(this.mode + 1);
 //                    this.toolEntityUUID = entity.getUUID();
                 } else {
 //                    System.out.println("在附近查找实体");
@@ -510,6 +560,11 @@ public class SoulInfuserAttackHelper {
                             needOne.setHomePos(this.blockPos.getCenter().add(0,-0.5,0));
                             this.toolEntity = needOne;
                             this.toolEntityUUID = needOne.getUUID();
+
+                            float h = Math.max((100f-checkmateProgress) / 100, (this.deathArmor + 1f - this.brokenDeathArmor) / this.deathArmor);
+                            float hp = Math.max(h * needOne.getMaxHealth(),1);
+                            needOne.setOldHealth(hp);
+                            needOne.setModeType(this.mode + 1);
                         }
 
                     } else {
@@ -537,6 +592,10 @@ public class SoulInfuserAttackHelper {
         this.level.addFreshEntity(entity);
         this.toolEntity = entity;
         this.toolEntityUUID = entity.getUUID();
+        float h = Math.max((100f-checkmateProgress) / 100, (this.deathArmor + 1f - this.brokenDeathArmor) / this.deathArmor);
+        float hp = Math.max(h * entity.getMaxHealth(),1);
+        entity.setOldHealth(hp);
+        entity.setModeType(this.mode + 1);
     }
 
     //向客户端发包，显示血量

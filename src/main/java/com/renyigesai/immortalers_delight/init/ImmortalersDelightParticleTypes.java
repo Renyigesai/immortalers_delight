@@ -121,6 +121,7 @@ public class ImmortalersDelightParticleTypes {
                     }
             );
     public static final RegistryObject<SimpleParticleType> SOUL_EXPLOSION = REGISTRY.register("explosion_soul", () -> new SimpleParticleType(false));
+    public static final RegistryObject<SimpleParticleType> SMALL_HATRED_FLAME = REGISTRY.register("small_hatred_flame", () -> new SimpleParticleType(false));
 
 
 }

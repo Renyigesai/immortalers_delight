@@ -1,66 +1,66 @@
 package com.renyigesai.immortalers_delight.block.sextlotus_lantern;
-
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightBlocks;
-import com.renyigesai.immortalers_delight.util.NBTListUtil;
-import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.BlockState;
-import org.jetbrains.annotations.NotNull;
-
-import javax.annotation.Nullable;
-import java.util.ArrayList;
-import java.util.List;
-
-public class LightSourceBlockEntity  extends BlockEntity {
-    /**
-     * 关联的探照灯本体所在坐标
-     * 可为 null（如光源块未正确绑定探照灯时）
-     */
-    public @Nullable BlockPos lanternBlockPos;
-
-    public static final String LANTERN_POS_X = "lantern_pos_x";
-    public static final String LANTERN_POS_Y = "lantern_pos_y";
-    public static final String LANTERN_POS_Z = "lantern_pos_z";
-    public LightSourceBlockEntity(BlockPos pPos, BlockState pBlockState) {
-        super(ImmortalersDelightBlocks.MOONLIGHT_LIGHT_SOURCE_BLOCK_ENTITY.get(), pPos, pBlockState);
-    }
-    public LightSourceBlockEntity(BlockEntityType<?> pType, BlockPos pPos, BlockState pBlockState) {
-        super(pType, pPos, pBlockState);
-    }
-    //=======================基础功能部分，实现方块实体的通用逻辑并管理数据==========================//
-    //读取NBT，在加载时从nbt读取需要额外Tick的坐标数据
-    public void load(CompoundTag pTag) {
-        super.load(pTag);
-        if (pTag.contains(LANTERN_POS_X, Tag.TAG_INT) && pTag.contains(LANTERN_POS_Y, Tag.TAG_INT) && pTag.contains(LANTERN_POS_Z, Tag.TAG_INT)) {
-            lanternBlockPos = new BlockPos(pTag.getInt(LANTERN_POS_X), pTag.getInt(LANTERN_POS_Y), pTag.getInt(LANTERN_POS_Z));
-
-        } else {
-            lanternBlockPos = null;
-        }
-    }
-
-    //保存NBT，在卸载时将需要额外Tick的坐标数据保存为nbt
-    protected void saveAdditional(CompoundTag pTag) {
-        super.saveAdditional(pTag);
-        if (!(lanternBlockPos == null)) {
-            pTag.putInt(LANTERN_POS_X, lanternBlockPos.getX());
-            pTag.putInt(LANTERN_POS_Y, lanternBlockPos.getY());
-            pTag.putInt(LANTERN_POS_Z, lanternBlockPos.getZ());
-        }
-    }
-
-    /**
-     * 初始化区块数据时导出NBT（确保区块加载时实体数据完整）
-     * @return 包含实体数据的NBT复合标签
-     */
-    public @NotNull CompoundTag getUpdateTag() {
-        CompoundTag tag = super.getUpdateTag();
-        saveAdditional(tag);
-        return tag;
-    }
+//
+//import com.renyigesai.immortalers_delight.init.ImmortalersDelightBlocks;
+//import com.renyigesai.immortalers_delight.util.NBTListUtil;
+//import net.minecraft.core.BlockPos;
+//import net.minecraft.nbt.CompoundTag;
+//import net.minecraft.nbt.Tag;
+//import net.minecraft.world.level.block.entity.BlockEntity;
+//import net.minecraft.world.level.block.entity.BlockEntityType;
+//import net.minecraft.world.level.block.state.BlockState;
+//import org.jetbrains.annotations.NotNull;
+//
+//import javax.annotation.Nullable;
+//import java.util.ArrayList;
+//import java.util.List;
+//
+//public class LightSourceBlockEntity  extends BlockEntity {
+//    /**
+//     * 关联的探照灯本体所在坐标
+//     * 可为 null（如光源块未正确绑定探照灯时）
+//     */
+//    public @Nullable BlockPos lanternBlockPos;
+//
+//    public static final String LANTERN_POS_X = "lantern_pos_x";
+//    public static final String LANTERN_POS_Y = "lantern_pos_y";
+//    public static final String LANTERN_POS_Z = "lantern_pos_z";
+//    public LightSourceBlockEntity(BlockPos pPos, BlockState pBlockState) {
+//        super(ImmortalersDelightBlocks.MOONLIGHT_LIGHT_SOURCE_BLOCK_ENTITY.get(), pPos, pBlockState);
+//    }
+//    public LightSourceBlockEntity(BlockEntityType<?> pType, BlockPos pPos, BlockState pBlockState) {
+//        super(pType, pPos, pBlockState);
+//    }
+//    //=======================基础功能部分，实现方块实体的通用逻辑并管理数据==========================//
+//    //读取NBT，在加载时从nbt读取需要额外Tick的坐标数据
+//    public void load(CompoundTag pTag) {
+//        super.load(pTag);
+//        if (pTag.contains(LANTERN_POS_X, Tag.TAG_INT) && pTag.contains(LANTERN_POS_Y, Tag.TAG_INT) && pTag.contains(LANTERN_POS_Z, Tag.TAG_INT)) {
+//            lanternBlockPos = new BlockPos(pTag.getInt(LANTERN_POS_X), pTag.getInt(LANTERN_POS_Y), pTag.getInt(LANTERN_POS_Z));
+//
+//        } else {
+//            lanternBlockPos = null;
+//        }
+//    }
+//
+//    //保存NBT，在卸载时将需要额外Tick的坐标数据保存为nbt
+//    protected void saveAdditional(CompoundTag pTag) {
+//        super.saveAdditional(pTag);
+//        if (!(lanternBlockPos == null)) {
+//            pTag.putInt(LANTERN_POS_X, lanternBlockPos.getX());
+//            pTag.putInt(LANTERN_POS_Y, lanternBlockPos.getY());
+//            pTag.putInt(LANTERN_POS_Z, lanternBlockPos.getZ());
+//        }
+//    }
+//
+//    /**
+//     * 初始化区块数据时导出NBT（确保区块加载时实体数据完整）
+//     * @return 包含实体数据的NBT复合标签
+//     */
+//    public @NotNull CompoundTag getUpdateTag() {
+//        CompoundTag tag = super.getUpdateTag();
+//        saveAdditional(tag);
+//        return tag;
+//    }
 
     //=======================核心功能部分，实现方块实体的功能逻辑==========================//
     /**
@@ -138,4 +138,4 @@ public class LightSourceBlockEntity  extends BlockEntity {
 //                return SearchlightUtil.moveAwayFromSurfaces(world, currentBlockPos);
 //        }
 //    }
-}
+//}

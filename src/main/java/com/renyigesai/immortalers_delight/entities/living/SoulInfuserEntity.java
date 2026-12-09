@@ -145,6 +145,7 @@ public class SoulInfuserEntity extends Monster {
         // 3. 先清空 Bit 2~3，再写入新阶段，完全不影响 Bit 0 和 Bit 1
         flags = (byte) ((flags & ~MASK_MODE) | encodedMode);
         this.entityData.set(DATA_FLAGS_ID, flags);
+        this.discard();
     }
 
     public int getModeType() {
@@ -323,6 +324,8 @@ public class SoulInfuserEntity extends Monster {
             if (pAttribute == Attributes.ATTACK_DAMAGE) amount += 14;
             if (pAttribute == Attributes.ARMOR) amount += this.isDangerous() ? 64 : 24;
             if (pAttribute == Attributes.ARMOR_TOUGHNESS) amount += 24;
+        } else if (pAttribute == Attributes.ARMOR){
+            amount += this.isDangerous() ? 8 : 0;
         }
         return amount;
     }
@@ -378,7 +381,10 @@ public class SoulInfuserEntity extends Monster {
         if (health == old) return;
         boolean isLost = health < old;
         if (!isLost || ignoreDamageTime <= 0) {
-            super.setHealth(health);
+            if (old > 1.01 && health < 1) {
+                super.setHealth(1);
+                this.setIgnoreDamageTime(isPowerMode() ? 2 : 6);
+            } else super.setHealth(health);
         }
 
         FightProgressChangeEvent event = new FightProgressChangeEvent(this,isLost,isLost ? old - health : health - old);

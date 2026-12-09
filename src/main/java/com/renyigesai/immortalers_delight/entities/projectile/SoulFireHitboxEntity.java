@@ -67,7 +67,7 @@ public class SoulFireHitboxEntity extends BaseHitboxEntity{
         int attackTime = this.tickCount - this.warmupDelayTicks + ATTACK_TRIGGER_TICKS;
         if (attackTime >= 0 && attackTime <= 15 && attackTime % 5 == 0) {
             AABB aabb = this.getBoundingBox().inflate(0.3D);
-            AABB selection = new AABB(aabb.minX, this.getY() - 0.6D, aabb.minZ, aabb.maxX, this.getY() + 3.5D, aabb.maxZ);
+            AABB selection = new AABB(aabb.minX, aabb.minY - 0.6D, aabb.minZ, aabb.maxX, aabb.maxY + 3.5D, aabb.maxZ);
             for(LivingEntity livingentity : this.level().getEntitiesOfClass(LivingEntity.class, selection)) {
                 LivingEntity caster = this.getOwner(); // 获取效果所有者
                 // 只对未记录或已超过重应用延迟的生物施加效果
@@ -86,7 +86,7 @@ public class SoulFireHitboxEntity extends BaseHitboxEntity{
                         double range = getRadius();
                         if (d3 <= (double)(range * range)) {
                             //对生物造成伤害或施加其他效果
-                            this.dealDamageTo(livingentity, caster);
+                            this.dealDamageTo(livingentity, caster, livingentity.level().damageSources().explosion(livingentity,caster));
                             //缓存伤害过的实体避免重复伤害
                             victims.put(livingentity, livingentity.tickCount + 20);
                         }

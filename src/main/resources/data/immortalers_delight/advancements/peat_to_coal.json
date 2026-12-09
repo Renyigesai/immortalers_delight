@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:coal_block"
+    },
+    "title": {
+      "text": "积泥炭煤"
+    },
+    "description": {
+      "text": "用重力压实泥炭，使其化作煤炭块"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "minecraft:story/mine_stone",
+  "criteria": {
+    "compact_peat": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

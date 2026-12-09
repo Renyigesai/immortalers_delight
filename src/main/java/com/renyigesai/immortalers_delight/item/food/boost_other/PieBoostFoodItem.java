@@ -1,4 +1,4 @@
-package com.renyigesai.immortalers_delight.item.food.obsidian_walnut;
+package com.renyigesai.immortalers_delight.item.food.boost_other;
 
 import com.google.common.collect.Lists;
 import com.mojang.datafixers.util.Pair;

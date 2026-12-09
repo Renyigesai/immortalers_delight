@@ -87,12 +87,11 @@ public class DebugItem extends Item {
                 double d2 = entity.getY(0.5D) - pPlayer.getY(0.5D);
                 double d3 = entity.getZ() - pPlayer.getZ();
                 double d4 = Math.sqrt(Math.sqrt(d0)) * 0.5D;
-                SoulFireBombEntity fireBomb = new SoulFireBombEntity( entity, pPlayer, pPlayer.getRandom().triangle(d1, 2.297D * d4), d2, pPlayer.getRandom().triangle(d3, 2.297D * d4),pLevel);
-                fireBomb.setPos( fireBomb.getX(), pPlayer.getY(0.5D) + 0.5D,  fireBomb.getZ());
-                pLevel.addFreshEntity(fireBomb);
-//                SoulFireBombEntity fireBomb = new SoulFireBombEntity()
-//                HatredfireBoltEntity fireball = new HatredfireBoltEntity(pLevel,pPlayer,entity, 100);
-//                pLevel.addFreshEntity(fireball);
+//                SoulFireBombEntity fireBomb = new SoulFireBombEntity( entity, pPlayer, pPlayer.getRandom().triangle(d1, 2.297D * d4), d2, pPlayer.getRandom().triangle(d3, 2.297D * d4),pLevel);
+//                fireBomb.setPos( fireBomb.getX(), pPlayer.getY(0.5D) + 0.5D,  fireBomb.getZ());
+//                pLevel.addFreshEntity(fireBomb);
+                HatredfireBoltEntity fireball = new HatredfireBoltEntity(pLevel,pPlayer,entity, 100);
+                pLevel.addFreshEntity(fireball);
                 break;
             }
 //            int j = 0;

@@ -42,7 +42,7 @@ public class ImmortalersDelightParticles {
         event.registerSpriteSet(ImmortalersDelightParticleTypes.WARMING_RING_BIG.get(), WarmingRingBigParticle::provider);
         event.registerSpriteSet(ImmortalersDelightParticleTypes.SOUL_SHOCK_WAVE.get(),SoulShockWaveParticle::provider);
         event.registerSpriteSet(ImmortalersDelightParticleTypes.SOUL_EXPLOSION.get(), SoulExplosionParticle::provider);
-
+        event.registerSpriteSet(ImmortalersDelightParticleTypes.SMALL_HATRED_FLAME.get(), SmallHatredFlameParticle::provider);
 
     }
 

@@ -580,6 +580,9 @@ public class Languages extends LanguageProvider {
         add("item.minecraft.lingering_potion.effect.gas","Lingering potion of Gas","滞留型绯烬烈灼药水");
         createTooltip("ancient_nectar_jelly", "恢复未吃完的蛋糕、宴席和派，或按方块转换配方改变方块。", "Restores unfinished cakes, feasts, and pies, or transforms blocks using change-block recipes.");
 
+        add("hud.immortalers_delight.bulk_eat", "Can eat all in it's stacks ×%s", "可整组食用 ×%s");
+        add("hud.immortalers_delight.bulk_eat.capped", "Can eat all in it's stacks ×%s (total: %s , has a limit for powerful foods)", "可整组食用 ×%s（共 %s，强力食物有上限）");
+
         add("key." + ImmortalersDelightMod.MODID + "." + ImmortalersDelightMod.MODID,"Immortalers Delight","千古乐事");
 
 //        add("jei.immortalers_delight.info.evolutcorn_grains","It was obtained by the sniffing animals by digging in the plains, snowfields, meadows and sunflower plains.","由嗅探兽在平原、雪原、草甸、向日葵平原挖掘获得。");

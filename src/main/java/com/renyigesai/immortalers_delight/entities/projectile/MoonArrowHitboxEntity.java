@@ -98,7 +98,11 @@ public class MoonArrowHitboxEntity extends BaseHitboxEntity implements Traceable
                         double range = getRadius();
                         if (d3 <= (double)(range * range)) {
                             //对生物造成伤害或施加其他效果
-                            this.dealDamageTo(livingentity, caster);
+                            DamageSource source;
+                            if (livingentity.getHealth() <= damage) {
+                                source = KuuvahkiEffect.getDamageSource(livingentity, getOwner());
+                            } else source = this.damageSources().freeze();
+                            this.dealDamageTo(livingentity, caster, source);
                         }
                     }
                 }

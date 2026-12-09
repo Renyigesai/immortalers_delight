@@ -5,6 +5,7 @@ import com.renyigesai.immortalers_delight.client.particle.IntParticleOption;
 import com.renyigesai.immortalers_delight.entities.living.FireMonolithEntity;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightEntities;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightParticleTypes;
+import com.renyigesai.immortalers_delight.potion.immortaleffects.StunEffect;
 import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -491,26 +492,54 @@ public void tick() {
     /**
      * 仅在第 16 tick 执行一次：瞄准并锁定方向冲刺
      */
+//    private void launchTowardsTarget() {
+//
+//        Vec3 launchDir;
+//        if (this.getBeamTarget() != null) {
+//            Vec3 aimPos = this.getBeamTarget().getCenter();
+//            launchDir = aimPos.subtract(new Vec3(this.getX(),this.getEyeY(),this.getZ())).normalize();
+//        } else {
+//            // 目标已死亡或无目标，顺着当前面朝方向射出
+//            launchDir = this.getLookAngle().normalize();
+//        }
+//
+//        // 赋予高初速度冲刺爆发（1.6 格/刻）
+//        double boltSpeed = 0.3D;
+//        this.setDeltaMovement(launchDir.scale(boltSpeed));
+//        this.hasImpulse = true; // 强制触发服务端向客户端下发速度同步包
+//
+//        // 播放破空音效提示玩家规避
+//        this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
+//                SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 1.0F, 1.6F);
+//    }
     private void launchTowardsTarget() {
-
-        Vec3 launchDir;
+        Vec3 aimPos;
         if (this.getBeamTarget() != null) {
-            Vec3 aimPos = this.getBeamTarget().getCenter();
-            launchDir = aimPos.subtract(new Vec3(this.getX(),this.getEyeY(),this.getZ())).normalize();
+            // 瞄准方块顶部（即预警圈贴地所在的平面）
+            BlockPos bp = this.getBeamTarget();
+            aimPos = new Vec3(bp.getX() + 0.5D, bp.getY() + 1.0D, bp.getZ() + 0.5D);
         } else {
-            // 目标已死亡或无目标，顺着当前面朝方向射出
-            launchDir = this.getLookAngle().normalize();
+            aimPos = this.position().add(this.getLookAngle().scale(10.0D));
         }
 
-        // 赋予高初速度冲刺爆发（1.6 格/刻）
+        Vec3 launchDir = aimPos.subtract(this.getX(), this.getY(), this.getZ()).normalize();
+
+        // 1. 同步覆盖推进加速度，清除掉射出前 triangle 产生的随机偏移
+        double accel = 0.1D;
+        this.xPower = launchDir.x * accel;
+        this.yPower = launchDir.y * accel;
+        this.zPower = launchDir.z * accel;
+
+        // 2. 赋予正确的初速度
         double boltSpeed = 0.3D;
         this.setDeltaMovement(launchDir.scale(boltSpeed));
-        this.hasImpulse = true; // 强制触发服务端向客户端下发速度同步包
+        this.hasImpulse = true;
 
-        // 播放破空音效提示玩家规避
+        // 3. 播放发射音效
         this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
                 SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 1.0F, 1.6F);
     }
+
 
     public void checkDamage() {
 
@@ -643,8 +672,19 @@ public void tick() {
         if (DifficultyModeUtil.isPowerBattleMode() && isHitOne) damage *= 1.25f;
         if (pTarget.isAlive() && !pTarget.isInvulnerable()) {
             DamageSource source = this.damageSources().explosion(this,this.getOwner());
-            pTarget.hurt(source, damage);
+            boolean hurtSuccess = pTarget.hurt(source, damage);
             pTarget.invulnerableTime = 0;
+
+            if (hurtSuccess) {
+                int stunDuration = DifficultyModeUtil.isPowerBattleMode() ? 200 : 40;
+                double knockbackResist = pTarget.getAttribute(Attributes.KNOCKBACK_RESISTANCE) != null ?
+                        pTarget.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE) : 0;
+                stunDuration *= (1.0 - knockbackResist * 0.8);
+                if (stunDuration > 0) {
+                    StunEffect.applyImmortalEffect(pTarget, stunDuration, 0);
+                }
+            }
+
         }
     }
 

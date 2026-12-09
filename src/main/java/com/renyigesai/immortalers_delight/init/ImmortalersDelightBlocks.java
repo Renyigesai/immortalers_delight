@@ -31,6 +31,7 @@ import com.renyigesai.immortalers_delight.block.tangyuan.UnfinishedTangyuanBlock
 import com.renyigesai.immortalers_delight.block.tree.TravastrugglerTreeGrower;
 import com.renyigesai.immortalers_delight.block.warped_lantern.WarpedLanternBlock;
 import com.renyigesai.immortalers_delight.block.warped_lantern.WarpedLanternBlockEntity;
+import com.renyigesai.immortalers_delight.client.animation.custom.AnimationTrack;
 import com.renyigesai.immortalers_delight.fluid.HotSpringFluidsBlock;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -95,8 +96,8 @@ public class ImmortalersDelightBlocks {
     public static final RegistryObject<Block> SEXTLOTUS_LANTERN;
     public static final RegistryObject<BlockEntityType<SextlotusLanternBlockEntity>> SEXTLOTUS_LANTERN_BLOCK_ENTITY;
     @BlockData(dropType = BlockData.DropType.CUSTOM)
-    public static final RegistryObject<Block> MOONLIGHT_LIGHT_SOURCE;
-    public static final RegistryObject<BlockEntityType<LightSourceBlockEntity>> MOONLIGHT_LIGHT_SOURCE_BLOCK_ENTITY;
+//    public static final RegistryObject<Block> MOONLIGHT_LIGHT_SOURCE;
+//    public static final RegistryObject<BlockEntityType<LightSourceBlockEntity>> MOONLIGHT_LIGHT_SOURCE_BLOCK_ENTITY;
 
     public static final RegistryObject<Block> SUPPORT_BLOCK;
     public static final RegistryObject<BlockEntityType<SupportBlockEntity>> SUPPORT_BLOCK_ENTITY;
@@ -1194,8 +1195,11 @@ public class ImmortalersDelightBlocks {
     public static final RegistryObject<Block> SOUL_TERRACOTTA = BLOCKS.register("soul_terracotta",()-> new Block(BlockBehaviour.Properties.copy(Blocks.DEEPSLATE_COAL_ORE)));
     @BlockData
     public static final RegistryObject<Block> SOUL_BRICKS = BLOCKS.register("soul_bricks",()-> new Block(BlockBehaviour.Properties.copy(Blocks.DEEPSLATE)));
-
-
+    public static final RegistryObject<Block> LOTUS_LIGHT_GHOST = BLOCKS.register("sextlotus_light_ghost",
+            ()-> new LotusLightGhostBlock(BlockBehaviour.Properties.copy(Blocks.AIR)));
+    @BlockData(dropType = BlockData.DropType.CUSTOM)
+    public static final RegistryObject<Block> PEAT =  BLOCKS.register("peat_layer",
+            ()-> new PeatLayerBlock(BlockBehaviour.Properties.copy(Blocks.SNOW).mapColor(MapColor.COLOR_BLACK)));
 
 
     static {
@@ -1236,15 +1240,15 @@ public class ImmortalersDelightBlocks {
         SUSPICIOUS_ASH_PILE_BLOCK_ENTITY = BLOCK_ENTITY_REGISTRY.register("suspicious_ash_pile",
                 ()-> BlockEntityType.Builder.of(SuspiciousAshPileBlockEntity::new, SUSPICIOUS_ASH_PILE.get()).build(null));
         SEXTLOTUS_LANTERN = BLOCKS.register("sextlotus_lantern",
-                ()-> new LanternBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(0.3F).lightLevel(state -> 15).sound(SoundType.WOOD)
+                ()-> new SextlotusLanternBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(0.3F).lightLevel(state -> 15).sound(SoundType.WOOD)
                 ));
         SEXTLOTUS_LANTERN_BLOCK_ENTITY = BLOCK_ENTITY_REGISTRY.register("sextlotus_lantern",
                 ()-> BlockEntityType.Builder.of(SextlotusLanternBlockEntity::new, SEXTLOTUS_LANTERN.get()).build(null));
-        MOONLIGHT_LIGHT_SOURCE = BLOCKS.register("moonlight_light_source",()->
-                new LightSourceBlock(BlockBehaviour.Properties.copy(Blocks.STRUCTURE_VOID)
-                ));
-        MOONLIGHT_LIGHT_SOURCE_BLOCK_ENTITY = BLOCK_ENTITY_REGISTRY.register("moonlight_light_source",
-                ()-> BlockEntityType.Builder.of(LightSourceBlockEntity::new, MOONLIGHT_LIGHT_SOURCE.get()).build(null));
+//        MOONLIGHT_LIGHT_SOURCE = BLOCKS.register("moonlight_light_source",()->
+//                new LightSourceBlock(BlockBehaviour.Properties.copy(Blocks.STRUCTURE_VOID)
+//                ));
+//        MOONLIGHT_LIGHT_SOURCE_BLOCK_ENTITY = BLOCK_ENTITY_REGISTRY.register("moonlight_light_source",
+//                ()-> BlockEntityType.Builder.of(LightSourceBlockEntity::new, MOONLIGHT_LIGHT_SOURCE.get()).build(null));
 
         WARPED_LANTERN = BLOCKS.register("warped_lantern",()->
                 new WarpedLanternBlock(BlockBehaviour.Properties.copy(Blocks.LANTERN)
