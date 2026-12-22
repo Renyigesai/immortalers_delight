@@ -5,25 +5,18 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.client.model.EphemoceraModel;
-import com.renyigesai.immortalers_delight.client.renderer.ModRenderTypes;
 import com.renyigesai.immortalers_delight.entities.living.EphemoceraEntity;
-import com.renyigesai.immortalers_delight.entities.living.SoulInfuserTargetEntity;
-import net.minecraft.client.model.PhantomModel;
-import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.culling.Frustum;
-import net.minecraft.client.renderer.entity.EnderDragonRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.entity.layers.PhantomEyesLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.monster.Phantom;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
@@ -38,7 +31,6 @@ public class EphemoceraEntityRenderer extends MobRenderer<EphemoceraEntity, Ephe
 
     public EphemoceraEntityRenderer(EntityRendererProvider.Context p_174338_) {
         super(p_174338_, new  EphemoceraModel<>(p_174338_.bakeLayer(EphemoceraModel.LAYER_LOCATION)), 0.75F);
-//        this.addLayer(new PhantomEyesLayer<>(this));
     }
 
     @Override
@@ -66,7 +58,6 @@ public class EphemoceraEntityRenderer extends MobRenderer<EphemoceraEntity, Ephe
         float f = Mth.sqrt(pX * pX + pZ * pZ);
         float f1 = Mth.sqrt(pX * pX + pY * pY + pZ * pZ);
         pPoseStack.pushPose();
-//        pPoseStack.translate(0.0F, 2.0F, 0.0F);
         pPoseStack.mulPose(Axis.YP.rotation((float)(-Math.atan2((double)pZ, (double)pX)) - ((float)Math.PI / 2F)));
         pPoseStack.mulPose(Axis.XP.rotation((float)(-Math.atan2((double)f, (double)pY)) - ((float)Math.PI / 2F)));
         VertexConsumer vertexconsumer = pBuffer.getBuffer(BEAM);

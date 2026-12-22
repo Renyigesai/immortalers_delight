@@ -8,7 +8,6 @@ import com.renyigesai.immortalers_delight.client.model.SoulBoomModel;
 import com.renyigesai.immortalers_delight.client.model.projectile.ModSkullModel;
 import com.renyigesai.immortalers_delight.client.renderer.ModRenderTypes;
 import com.renyigesai.immortalers_delight.entities.living.SoulInfuserTargetEntity;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
@@ -25,12 +24,10 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
-
 
 public class SoulInfuserTargetRenderer extends EntityRenderer<SoulInfuserTargetEntity> {
     public static final ResourceLocation BEAM_OUTSIDE_LOCATION = new ResourceLocation(ImmortalersDelightMod.MODID,"textures/entity/beam/focused_soul_beam.png");
@@ -99,7 +96,6 @@ public class SoulInfuserTargetRenderer extends EntityRenderer<SoulInfuserTargetE
             pPoseStack.translate(f6, f7, f8);
             if (pEntity.isCharging()) {
                 //渲染光束
-//            renderCrystalBeams(f6, f7, f8, pPartialTick, pEntity.tickCount, pPoseStack, pBuffer, pPackedLight);
                 renderFocusedSoulBeam(-f6, -f7, -f8, pPartialTick, pEntity.tickCount, pPoseStack, pBuffer);
             }
 
@@ -151,12 +147,6 @@ public class SoulInfuserTargetRenderer extends EntityRenderer<SoulInfuserTargetE
         int red = 255;
         int green = 255;
         int blue = 255;
-    /* 如果后续要做"随蓄力进度变色"，参考原版写法：
-    float f8 = chargeProgress * chargeProgress;
-    int red   = 64  + (int)(f8 * 191.0F);
-    int green = 32  + (int)(f8 * 191.0F);
-    int blue  = 128 - (int)(f8 * 64.0F);
-    */
 
         float f7 = f1 * 0.05F * -1.5F; // 自转角速度，保留原版系数
 
@@ -184,30 +174,16 @@ public class SoulInfuserTargetRenderer extends EntityRenderer<SoulInfuserTargetE
 
         // ---- 5. UV纵向滚动（纹理沿光柱长度重复拉伸）----
         float uvScale = innerRadius / 0.2f; // 半径相对基准的缩放倍数
-//        float uHalf = 0.4999F * uvScale; // 横向UV跨度跟着半径等比例缩放
 
         float vStart = (1.0F - f2) / 2;
         vStart += (pTickCount % 6 <= 2) ? 0.5F : 0.0F;
         float vEnd = beamLength * 2.0F/ uvScale + vStart; // 纵向重复密度同样乘上uvScale
-//        float vStart = -1.0F + f2;
-//        float vEnd = beamLength * 2.5F + vStart;
 
         VertexConsumer vertexconsumer = pBuffer.getBuffer(BEAM);
         PoseStack.Pose posestack$pose = pPoseStack.last();
         Matrix4f matrix4f = posestack$pose.pose();
         Matrix3f matrix3f = posestack$pose.normal();
 
-//        // 面片A（左右两侧）
-//        vertex(vertexconsumer, matrix4f, matrix3f, f19, beamLength, f20, red, green, blue, uHalf, vEnd);
-//        vertex(vertexconsumer, matrix4f, matrix3f, f19, 0.0F, f20, red, green, blue, uHalf, vStart);
-//        vertex(vertexconsumer, matrix4f, matrix3f, f21, 0.0F, f22, red, green, blue, 0.0F, vStart);
-//        vertex(vertexconsumer, matrix4f, matrix3f, f21, beamLength, f22, red, green, blue, 0.0F, vEnd);
-//
-//        // 面片B（前后两侧，与A垂直交叉）
-//        vertex(vertexconsumer, matrix4f, matrix3f, f23, beamLength, f24, red, green, blue, uHalf, vEnd);
-//        vertex(vertexconsumer, matrix4f, matrix3f, f23, 0.0F, f24, red, green, blue, uHalf, vStart);
-//        vertex(vertexconsumer, matrix4f, matrix3f, f25, 0.0F, f26, red, green, blue, 0.0F, vStart);
-//        vertex(vertexconsumer, matrix4f, matrix3f, f25, beamLength, f26, red, green, blue, 0.0F, vEnd);
         // 面片A（左右两侧）
         vertex(vertexconsumer, matrix4f, matrix3f, f19, beamLength, f20, red, green, blue, 0.4999F, vEnd);
         vertex(vertexconsumer, matrix4f, matrix3f, f19, 0.0F, f20, red, green, blue, 0.4999F, vStart);

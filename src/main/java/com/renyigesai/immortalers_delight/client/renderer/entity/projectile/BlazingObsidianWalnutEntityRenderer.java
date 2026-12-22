@@ -90,8 +90,6 @@ public class BlazingObsidianWalnutEntityRenderer extends EntityRenderer<BlazingO
         pPoseStack.popPose();
 
 
-        //pPoseStack.mulPose(Axis.YP.rotationDegrees(90.0F));
-
         super.render(pEntity, pEntityYaw, pPartialTicks, pPoseStack, pBuffer, pPackedLight);
     }
 

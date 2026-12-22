@@ -33,7 +33,6 @@ public class SurveyorFangRenderer extends EntityRenderer<SurveyorFangEntity> {
 
     public void render(SurveyorFangEntity pEntity, float pEntityYaw, float pPartialTicks, PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight) {
         float f = pEntity.getAnimationProgress(pPartialTicks);
-        //System.out.println("实体动画进度" + f);
         if (f != 0.0F) {
             float f1 = 2.0F;
             if (f > 0.9F) {
@@ -46,23 +45,11 @@ public class SurveyorFangRenderer extends EntityRenderer<SurveyorFangEntity> {
             float f2 = 0.03125F;
             pPoseStack.translate(0.0D, -0.626D, 0.0D);
             pPoseStack.scale(0.5F, 0.5F, 0.5F);
-            //this.model.setupAnim(pEntity, f, 1.0F, pEntity.tickCount + pPartialTicks, pEntity.getYRot(), pEntity.getXRot());
             this.model.setupAnim(pEntity, f, 0.0F, 0.0F, pEntity.getYRot(), pEntity.getXRot());
             VertexConsumer vertexconsumer = pBuffer.getBuffer(this.model.renderType(TEXTURE_LOCATION));
             this.model.renderToBuffer(pPoseStack, vertexconsumer, pPackedLight, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
             pPoseStack.popPose();
 
-//            pPoseStack.pushPose();
-////            pPoseStack.translate(0.0F, 0.5F, 0.0F);
-////            float xOffset = -1 / 32f;
-////            float zOffset = 0;
-////            pPoseStack.translate(-xOffset, 0, -zOffset);
-////            pPoseStack.translate(xOffset, 0, zOffset);
-//            this.model.translateToRoot(pPoseStack);
-//            //pPoseStack.scale(-1, -1, 1);
-//            //pPoseStack.mulPose(Axis.ZP.rotationDegrees(45.0F));
-//            //pPoseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
-//            pPoseStack.translate((float)-1 / 16.0F, 0.125F, -0.625F);
             // ========== 2. 渲染铁剑（关键修复：复用base骨骼的变换） ==========
             pPoseStack.pushPose();
             // 第一步：先应用与尖牙本体完全相同的基础变换（旋转+缩放+位移）
@@ -80,7 +67,6 @@ public class SurveyorFangRenderer extends EntityRenderer<SurveyorFangEntity> {
             // 可选：调整铁剑的旋转角度（比如让剑垂直/水平）
             pPoseStack.mulPose(Axis.YP.rotationDegrees(90.0F)); // 示例：绕X轴旋转90度
             pPoseStack.mulPose(Axis.ZP.rotationDegrees(-45.0F));
-            //pPoseStack.scale(1.0F, 1.0F, 1.0F); // 铁剑的缩放（可根据需求调整）
             ItemRenderer itemRenderer = Minecraft.getInstance().getItemRenderer();
             ItemStack stack = new ItemStack(Items.IRON_SWORD);
             BakedModel bakedModel = itemRenderer.getModel(stack,pEntity.level(),null,0);

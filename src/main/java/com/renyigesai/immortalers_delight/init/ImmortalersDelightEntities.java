@@ -10,8 +10,6 @@ import com.renyigesai.immortalers_delight.entities.living.illager_archaeological
 import com.renyigesai.immortalers_delight.entities.projectile.*;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.entity.monster.Vex;
-import net.minecraft.world.entity.projectile.ThrownTrident;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -165,7 +163,6 @@ public class ImmortalersDelightEntities {
             ENTITY_TYPES.register("collective_soul_bolt", () -> EntityType.Builder.<CollectiveSoulBoltEntity>of(CollectiveSoulBoltEntity::new, MobCategory.MISC)
                     .sized(0.875F, 0.875F)
                     .clientTrackingRange(8)
-//                    .updateInterval(10)
                     .build("collective_soul_bolt"));
     public static final RegistryObject<EntityType<SoulFireHitboxEntity>> SOUL_FIRE_HITBOX =
             ENTITY_TYPES.register("soul_fire_hitbox", () -> EntityType.Builder.<SoulFireHitboxEntity>of(SoulFireHitboxEntity::new, MobCategory.MISC)
@@ -179,7 +176,6 @@ public class ImmortalersDelightEntities {
             ENTITY_TYPES.register("hatredfire_bolt", () -> EntityType.Builder.<HatredfireBoltEntity>of(HatredfireBoltEntity::new, MobCategory.MISC)
                     .sized(0.875F, 0.875F)
                     .clientTrackingRange(8)
-//                    .updateInterval(10)
                     .build("hatredfire_bolt"));
 
     public static final RegistryObject<EntityType<HatredFireHitBoxEntity>> HATREDFIRE_HITBOX =

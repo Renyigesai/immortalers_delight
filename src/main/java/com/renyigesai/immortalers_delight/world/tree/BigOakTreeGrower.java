@@ -360,7 +360,6 @@ public class BigOakTreeGrower extends AbstractTreeGrower {
             /*
             在指定位置生成树叶横截面，使用自定义的树叶方块状态
              */
-            //this.crosSection(pos.up(i), this.leafSize(i), Blocks.LEAVES.getDefaultState().withProperty(BlockLeaves.CHECK_DECAY, Boolean.valueOf(false)));
             this.crosSection(pos.above(i), this.leafSize(i), leavesBlock);
         }
     }
@@ -382,7 +381,6 @@ public class BigOakTreeGrower extends AbstractTreeGrower {
             获取树枝的方块状态，根据方向设置属性
              */
             BlockPos blockpos1 = p_175937_1_.offset((int)(0.5F + (float)j * f), (int)(0.5F + (float)j * f1), (int)(0.5F + (float)j * f2));
-            //BlockLog.EnumAxis blocklog$enumaxis = this.getLogAxis(p_175937_1_, blockpos1);
             BlockState blockState = getLogAxis(p_175937_1_, blockpos1, block);
             /*
             在指定位置设置树枝方块
@@ -418,7 +416,6 @@ public class BigOakTreeGrower extends AbstractTreeGrower {
         /*
         初始化为向上的方向
          */
-        //blockState = blockIn.getDefaultState().withProperty(BlockLogBase.FACING, EnumFacing.UP);
         BlockState blockState = blockIn.defaultBlockState().setValue(AXIS, Direction.Axis.Y);
         int i = Math.abs(p_175938_2_.getX() - p_175938_1_.getX());
         int j = Math.abs(p_175938_2_.getZ() - p_175938_1_.getZ());
@@ -432,7 +429,6 @@ public class BigOakTreeGrower extends AbstractTreeGrower {
                  如果 x 轴方向距离最大，设置为向西的方向
                  */
                 blockState = blockIn.defaultBlockState().setValue(AXIS, Direction.Axis.X);
-                //blockState = blockIn.getDefaultState().withProperty(BlockLogBase.FACING, EnumFacing.WEST);
 
             }
             else if (j == k)
@@ -441,11 +437,9 @@ public class BigOakTreeGrower extends AbstractTreeGrower {
                 如果 z 轴方向距离最大，设置为向北的方向
                  */
                 blockState = blockIn.defaultBlockState().setValue(AXIS, Direction.Axis.Z);
-                //blockState = blockIn.getDefaultState().withProperty(BlockLogBase.FACING, EnumFacing.NORTH);
             }
         }
         return blockState;
-//        return blocklog$enumaxis;
     }
 
     /**
@@ -645,7 +639,6 @@ public class BigOakTreeGrower extends AbstractTreeGrower {
         /*
          检查下方方块是否能支持植物生长（这里应为对应树苗的生长条件）或者是否满足下文的自定义条件（用于互动其他方块）
          */
-        //boolean isSoil = state.getBlock().canSustainPlant(state, this.world, down, Direction.UP, PlantType.DESERT);
         boolean isSoil = true;
         /*
         如果不满足上文条件，则树的位置无效，返回 false，此处应预留有一配置文件接口
@@ -716,9 +709,5 @@ public class BigOakTreeGrower extends AbstractTreeGrower {
             worldIn.setBlock(pos, placeOnBlock, 2);
         }
     }
-//    @Override
-//    public boolean generate(World worldIn, Random rand, BlockPos position) {
-//        return false;
-//    }
 }
 

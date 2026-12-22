@@ -1,24 +1,15 @@
 package com.renyigesai.immortalers_delight.client.model;
-import com.renyigesai.immortalers_delight.client.animation.TerracottaGolemAnimation;
-import com.renyigesai.immortalers_delight.entities.living.TerracottaGolem;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.resources.model.Material;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.item.Items;
-import org.jetbrains.annotations.NotNull;
 
-import javax.annotation.Nullable;
 import java.util.EnumSet;
 
 public class TerracottaGolemSideModel <T extends Entity> extends HierarchicalModel<T> {

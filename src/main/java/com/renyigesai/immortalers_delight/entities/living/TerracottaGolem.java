@@ -239,32 +239,6 @@ public class TerracottaGolem extends TamableAnimal implements ContainerListener,
     public byte getRightDecorateID() {
         return this.entityData.get(DATA_ID_DECORATE_RIGHT);
     }
-//    public InteractionResult mobInteract(Player pPlayer, InteractionHand pHand) {
-//        if (!this.isVehicle() && !this.isBaby()) {
-//            if (this.isTame() && pPlayer.isSecondaryUseActive()) {
-//                this.openCustomInventoryScreen(pPlayer);
-//                return InteractionResult.sidedSuccess(this.level().isClientSide);
-//            } else {
-//                ItemStack itemstack = pPlayer.getItemInHand(pHand);
-//                if (!itemstack.isEmpty()) {
-//                    InteractionResult interactionresult = itemstack.interactLivingEntity(pPlayer, this, pHand);
-//                    if (interactionresult.consumesAction()) {
-//                        return interactionresult;
-//                    }
-//
-//                    if (this.canWearArmor() && this.isArmor(itemstack) && !this.isWearingArmor()) {
-//                        this.equipArmor(pPlayer, itemstack);
-//                        return InteractionResult.sidedSuccess(this.level().isClientSide);
-//                    }
-//                }
-//
-//                //this.doPlayerRide(pPlayer);
-//                return InteractionResult.sidedSuccess(this.level().isClientSide);
-//            }
-//        } else {
-//            return super.mobInteract(pPlayer, pHand);
-//        }
-//    }
 
     /**
      * 获取 inventory 槽位数量
@@ -375,7 +349,6 @@ public class TerracottaGolem extends TamableAnimal implements ContainerListener,
         this.updateContainerEquipment(); // 更新装备状态
         // 若超过20tick且之前无鞍具现在有，则播放装备鞍具音效
         if (this.tickCount > 20 && !flag && this.isSaddled()) {
-            //this.playSound(this.getSaddleSoundEvent(), 0.5F, 1.0F);
         }
     }
 
@@ -450,11 +423,6 @@ public class TerracottaGolem extends TamableAnimal implements ContainerListener,
         return true;
     }
 
-//    @Override
-//    public boolean isBaby() {
-//        return true;
-//    }
-
     /**==================实体基本方法，处理Goal注册、属性注册、音效等实体通用方法==================**/
     public TerracottaGolem(EntityType<? extends TamableAnimal> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
@@ -478,8 +446,6 @@ public class TerracottaGolem extends TamableAnimal implements ContainerListener,
         this.targetSelector.addGoal(2, new OwnerHurtTargetGoal(this));
         this.targetSelector.addGoal(3, (new HurtByTargetGoal(this)).setAlertOthers());
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, this::isAngryAt));
-        //this.targetSelector.addGoal(5, new NonTameRandomTargetGoal<>(this, Animal.class, false, PREY_SELECTOR));
-        //this.targetSelector.addGoal(6, new NonTameRandomTargetGoal<>(this, Turtle.class, false, Turtle.BABY_ON_LAND_SELECTOR));
         this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, Mob.class, 5, false, false, (p_28879_) -> {
             return p_28879_ instanceof Enemy && !(p_28879_ instanceof Creeper);
         }));
@@ -665,24 +631,6 @@ public class TerracottaGolem extends TamableAnimal implements ContainerListener,
         }
 
         //切换坐下跟随游荡
-//        InteractionResult interactionresult = stack.interactLivingEntity(player, this, hand);
-//        if (interactionresult != InteractionResult.SUCCESS && type != InteractionResult.SUCCESS && isTame() && isOwnedBy(player)) {
-//            if (player.isShiftKeyDown()) {
-//                this.setCommand(this.getCommand() + 1);
-//                if (this.getCommand() == 3) {
-//                    this.setCommand(0);
-//                }
-//                player.displayClientMessage(Component.translatable("entity.cataclysm.all.command_" + this.getCommand(), this.getName()), true);
-//                boolean sit = this.getCommand() == 2;
-//                if (sit) {
-//                    this.setOrderedToSit(true);
-//                    return InteractionResult.SUCCESS;
-//                } else {
-//                    this.setOrderedToSit(false);
-//                    return InteractionResult.SUCCESS;
-//                }
-//            }
-//        }
         return type;
     }
     /**===================================繁殖相关方法===============================**/
@@ -744,33 +692,8 @@ public class TerracottaGolem extends TamableAnimal implements ContainerListener,
         } else if (this.isTame()) {
 //            // 如果狼已经被驯服
             if (this.isFood(itemstack) && this.getHealth() < this.getMaxHealth()) {
-//                // 如果玩家手中的物品是狼的食物且狼的生命值未满，喂食狼
-//                this.heal((float)itemstack.getFoodProperties(this).getNutrition());
-//                if (!pPlayer.getAbilities().instabuild) {
-//                    // 非创造模式下减少物品数量
-//                    itemstack.shrink(1);
-//                }
-//                // 触发进食游戏事件
-//                this.gameEvent(GameEvent.EAT, this);
                 return InteractionResult.SUCCESS;
             } else {
-//                if (item instanceof DyeItem) {
-//                    // 如果玩家手中的物品是染料
-//                    DyeItem dyeitem = (DyeItem)item;
-//                    if (this.isOwnedBy(pPlayer)) {
-//                        // 如果狼是该玩家的宠物
-//                        DyeColor dyecolor = dyeitem.getDyeColor();
-//                        if (dyecolor != this.getCollarColor()) {
-//                            // 如果染料颜色与狼的项圈颜色不同，染色狼的项圈
-//                            this.setCollarColor(dyecolor);
-//                            if (!pPlayer.getAbilities().instabuild) {
-//                                // 非创造模式下减少物品数量
-//                                itemstack.shrink(1);
-//                            }
-//                            return InteractionResult.SUCCESS;
-//                        }
-//                    }
-//                }
                 // 调用父类的交互方法
                 InteractionResult interactionresult = super.mobInteract(pPlayer, pHand);
                 if ((!interactionresult.consumesAction() || this.isBaby()) && this.isOwnedBy(pPlayer)) {

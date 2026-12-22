@@ -32,7 +32,6 @@ public class DifficultyModeUtil {
         LivingEntity hurtOne = evt.getEntity();
         if (hurtOne.level().isClientSide()) return;
         Entity attacker = evt.getSource().getEntity();
-        //System.out.println("这里是难度控制");
         if (Config.powerBattleMode != null && Config.powerBattleMode.equals("false")){
             return;
         }
@@ -42,7 +41,6 @@ public class DifficultyModeUtil {
         if (attacker instanceof Player player) {
             checkPlayerAttribute(player, evt.getAmount());
         }
-         //System.out.println("玩家总得分" +  (damageProgress + healthProgress + armorProgress + armorToughnessProgress));
         if (damageProgress + healthProgress + armorProgress + armorToughnessProgress >= 4) {
             isPowerBattleMode = true;
             //给世界所有玩家触发进度
@@ -56,17 +54,13 @@ public class DifficultyModeUtil {
     public static void checkPlayerAttribute(Player player, float damageAmount) {
         if (player.getMaxHealth() >= 200) {
             healthProgress = 2;
-            //System.out.println( "玩家的血量等级" + healthProgress);
         } else if (player.getMaxHealth() >= 80) {
             healthProgress = 1;
-            //System.out.println( "玩家的血量等级" + healthProgress);
         }
         if (player.getArmorValue() >= 40) {
             armorProgress = 2;
-            //System.out.println( "玩家的护甲等级" + armorProgress);
         } else if (player.getArmorValue() >= 30) {
             armorProgress = 1;
-            //System.out.println( "玩家的护甲等级" + armorProgress);
         }
         double armorToughness = player.getAttribute(Attributes.ARMOR_TOUGHNESS) == null ? 0.0F : player.getAttributeValue(Attributes.ARMOR_TOUGHNESS);
         if (armorToughness >= 20) {
@@ -75,10 +69,8 @@ public class DifficultyModeUtil {
         double damage = player.getAttribute(Attributes.ATTACK_DAMAGE) == null ? 0.0F : player.getAttribute(Attributes.ATTACK_DAMAGE).getValue();
         if (damage >= 100 || damageAmount >= 200) {
             damageProgress = 2;
-            //System.out.println( "玩家的伤害等级" + damageProgress);
         } else if (damage >= 40 || damageAmount > 60) {
             damageProgress = 1;
-            //System.out.println( "玩家的伤害等级" + damageProgress);
         }
     }
 
@@ -115,12 +107,7 @@ public class DifficultyModeUtil {
         if (event.getLevel() instanceof ServerLevel serverLevel) {
             if (DifficultyModeSaveLoadHelper.loadDifficultyMode(serverLevel) != null) {
                 isPowerBattleMode = DifficultyModeSaveLoadHelper.loadDifficultyMode(serverLevel);
-//                if (isPowerBattleMode){
-//                    serverLevel.players().forEach(ImmortalersDelightMod.POWER_BATTLE_MODE_TRIGGER::trigger);
-//                }
-                //System.out.println("[ImmortalersDelight] 读取存档中信息成功！");
             }
         }
-        //System.out.println("现在的模式设置是：" + isPowerBattleMode);
     }
 }

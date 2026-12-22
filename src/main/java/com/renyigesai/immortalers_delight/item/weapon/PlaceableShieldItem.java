@@ -3,13 +3,9 @@ package com.renyigesai.immortalers_delight.item.weapon;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.api.PlateBaseBlock;
 import com.renyigesai.immortalers_delight.block.StackedFoodBlock;
-import com.renyigesai.immortalers_delight.entities.projectile.EffectCloudBaseEntity;
-import com.renyigesai.immortalers_delight.entities.projectile.GasCloudEntity;
 import com.renyigesai.immortalers_delight.entities.projectile.WarpedLaurelHitBoxEntity;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightBlocks;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightParticleTypes;
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightPotions;
 import com.renyigesai.immortalers_delight.item.ImmortalersShieldItem;
 import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
 import net.minecraft.ChatFormatting;
@@ -27,7 +23,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -182,9 +177,6 @@ public class PlaceableShieldItem extends ImmortalersShieldItem {
                     if (damage > 30) damage = 30;
                     if (!DifficultyModeUtil.isPowerBattleMode()) event.setBlockedDamage(30);
                     //判断是否会被破盾，ojng这个盾牌机制全是散装的写起来太赤石了
-//                    boolean isBroken = false;
-//                    Entity source = event.getDamageSource().getDirectEntity();
-//                    if (source instanceof LivingEntity attacker) isBroken = willBeDisableShield(attacker,hurtOne, shield);
                     //检查是否有mod特殊机制设置了当前伤害忽视盾牌
                     if (event.shieldTakesDamage()) {
                         //列巴没耐久，每个列巴固定能抗2下(记录在使用者)，战争面包则是抗4下

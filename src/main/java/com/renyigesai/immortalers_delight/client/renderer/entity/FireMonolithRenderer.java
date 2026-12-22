@@ -7,7 +7,6 @@ import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.client.model.FireMonolithEntityModel;
 import com.renyigesai.immortalers_delight.client.renderer.ModRenderTypes;
 import com.renyigesai.immortalers_delight.entities.living.FireMonolithEntity;
-import com.renyigesai.immortalers_delight.entities.living.SoulInfuserTargetEntity;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -23,7 +22,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix3f;
@@ -81,7 +79,6 @@ public class FireMonolithRenderer extends EntityRenderer<FireMonolithEntity> {
         // 可选：调整铁剑的旋转角度（比如让剑垂直/水平）
         pPoseStack.mulPose(Axis.YP.rotationDegrees(90.0F)); // 示例：绕X轴旋转90度
         pPoseStack.mulPose(Axis.ZP.rotationDegrees(45.0F));
-        //pPoseStack.scale(1.0F, 1.0F, 1.0F); // 铁剑的缩放（可根据需求调整）
         ItemRenderer itemRenderer = Minecraft.getInstance().getItemRenderer();
         ItemStack stack = this.getSword(pEntity);
         BakedModel bakedModel = itemRenderer.getModel(stack,pEntity.level(),null,0);
@@ -103,7 +100,6 @@ public class FireMonolithRenderer extends EntityRenderer<FireMonolithEntity> {
             if (pEntity.isAlive()) {
                 //渲染光束
                 renderFocusedSoulBeam(f6, f7, f8, pPartialTick, pEntity.tickCount, pPoseStack, pBuffer);
-//                renderFocusedSoulBeam(-f6, -f7, -f8, pPartialTick, pEntity.tickCount, pPoseStack, pBuffer);
             }
             pPoseStack.popPose();
         }
@@ -179,13 +175,10 @@ public class FireMonolithRenderer extends EntityRenderer<FireMonolithEntity> {
 
         // ---- 5. UV纵向滚动（纹理沿光柱长度重复拉伸）----
         float uvScale = innerRadius / 0.2f; // 半径相对基准的缩放倍数
-//        float uHalf = 0.4999F * uvScale; // 横向UV跨度跟着半径等比例缩放
 
         float vStart = (1.0f-f2) / 4;
         vStart += ((pTickCount / 3) % 4) * 0.25F;
         float vEnd = beamLength * 0.125F/ uvScale + vStart; // 纵向重复密度同样乘上uvScale
-//        float vStart = -1.0F + f2;
-//        float vEnd = beamLength * 2.5F + vStart;
 
         VertexConsumer vertexconsumer = pBuffer.getBuffer(BEAM);
         PoseStack.Pose posestack$pose = pPoseStack.last();
@@ -213,21 +206,6 @@ public class FireMonolithRenderer extends EntityRenderer<FireMonolithEntity> {
         vertex(vertexconsumer, matrix4f, matrix3f, f13, beamLength, f14, red, green, blue, 1.0F, f31 + frameHeight);
         vertex(vertexconsumer, matrix4f, matrix3f, f17, beamLength, f18, red, green, blue, 1.0F, f31);
         vertex(vertexconsumer, matrix4f, matrix3f, f15, beamLength, f16, red, green, blue, 0.5F, f31);
-//        int i31 = (pTickCount / 3) % 16;
-//        float frameHeight = 0.5F / 16; // 每帧高度 = 封口区占比(0.5) / 帧数(16)
-//        float f31 = 0.5F + i31 * frameHeight; // 起点从0.5开始偏移
-//
-//        vertex(vertexconsumer, matrix4f, matrix3f, f11, beamLength, f12, red, green, blue, 0.5F, f31 + frameHeight);
-//        vertex(vertexconsumer, matrix4f, matrix3f, f13, beamLength, f14, red, green, blue, 1.0F, f31 + frameHeight);
-//        vertex(vertexconsumer, matrix4f, matrix3f, f17, beamLength, f18, red, green, blue, 1.0F, f31);
-//        vertex(vertexconsumer, matrix4f, matrix3f, f15, beamLength, f16, red, green, blue, 0.5F, f31);
-//        float du = 1.0f / 16;
-//        int i31 = (pTickCount / 3) % 16;
-//        float f31 = (float) i31 / 16;
-//        vertex(vertexconsumer, matrix4f, matrix3f, f11, beamLength, f12, red, green, blue, 0.5F, f31 + 0.5F);
-//        vertex(vertexconsumer, matrix4f, matrix3f, f13, beamLength, f14, red, green, blue, 1.0F, f31 + 0.5F);
-//        vertex(vertexconsumer, matrix4f, matrix3f, f17, beamLength, f18, red, green, blue, 1.0F, f31);
-//        vertex(vertexconsumer, matrix4f, matrix3f, f15, beamLength, f16, red, green, blue, 0.5F, f31);
 
         pPoseStack.popPose();
     }

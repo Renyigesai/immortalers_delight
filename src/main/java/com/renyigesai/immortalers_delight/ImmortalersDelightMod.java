@@ -190,20 +190,6 @@ public class ImmortalersDelightMod {
                         registerItemSetAdditions();
                         registerFluidInteractions();
 
-                        // 依次注册自定义包：示例 - 玩家打开生物背包界面的包（客户端→服务端）
-//                        ImmortalersNetwork.initChannel();
-//                        ImmortalersNetwork.registerPackets();
-//                        // 在这里获取版本号
-//                        String modVersion = ModList.get()
-//                                .getModContainerById(ImmortalersDelightMod.MODID)
-//                                .map(c -> c.getModInfo().getVersion().toString())
-//                                .orElse("default_version");
-//                        System.out.println("modVersion: " + modVersion);
-//                        // 生成固定种子
-//                        RANDOM_SEED = modVersion.hashCode() & 0xFFFFFFFFL;
-//
-//                        // 创建全局静态随机数
-//                        RANDOM = new Random(RANDOM_SEED);
                     }
             );
         }
@@ -228,7 +214,6 @@ public class ImmortalersDelightMod {
             modelLayers.put(TerracottaGolemSideModel.TERRACOTTA_GOLEM_SIDE_LAYER, TerracottaGolemSideModel::createBodyLayer);
             modelLayers.put(AncientWoodBoatModel.ANCIENT_BOAT, AncientWoodBoatModel::createBodyLayer);
             modelLayers.put(AncientWoodChestBoatModel.ANCIENT_CHEST_BOAT, AncientWoodChestBoatModel::createBodyLayer);
-            //modelLayers.put(ScavengerModel.SCARVENGER_MODEL, ScavengerModel::createBodyLayer);
             modelLayers.put(ScavengerModel.SCARVENGER_MODEL, IllagerModel::createBodyLayer);
             modelLayers.put(AncientMechanismCommanderModel.ANCIENT_MECHANISM_COMMANDER, AncientMechanismCommanderModel::createBodyLayer);
             modelLayers.put(AncientMechanismDynamiteModel.LAYER, AncientMechanismDynamiteModel::createBodyLayer);
@@ -304,7 +289,6 @@ public class ImmortalersDelightMod {
             event.registerEntityRenderer(ImmortalersDelightEntities.SOUL_FIREBALL.get(),SoulFireballEntityRenderer::new);
             event.registerEntityRenderer(ImmortalersDelightEntities.HATREDFIRE_BOLT.get(), HatredfireBoltRenderer::new);
             event.registerEntityRenderer(ImmortalersDelightEntities.BLADE_ENERGY.get(), BladeEnergyRender::new);
-//            event.registerEntityRenderer(ImmortalersDelightEntities.HIJACKED_SOUL_INFUSER.get(), HijackedSoulInfuserRenderer::new);
 
             event.registerEntityRenderer(ImmortalersDelightEntities.HIJACKED_SOUL_INFUSER.get(), HijackedSoulInfuserRenderer::new);
             event.registerEntityRenderer(ImmortalersDelightEntities.SOUL_FIRE_HITBOX.get(), SoulFireHitboxEntityRenderer::new);
@@ -337,15 +321,6 @@ public class ImmortalersDelightMod {
 
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
-//            EntityRenderers.register(ImmortalersDelightEntities.IMMORTAL_BOAT.get(), pContext -> new ImmortalersBoatRenderer(pContext, false));
-//            EntityRenderers.register(ImmortalersDelightEntities.ANCIENT_WOOD_BOAT.get(), pContext -> new AncientWoodBoatRenderer(pContext, false));
-//            EntityRenderers.register(ImmortalersDelightEntities.IMMORTAL_CHEST_BOAT.get(), pContext -> new ImmortalersBoatRenderer(pContext, true));
-//            EntityRenderers.register(ImmortalersDelightEntities.ANCIENT_WOOD_CHEST_BOAT.get(), pContext -> new AncientWoodBoatRenderer(pContext, true));
-//            ItemBlockRenderTypes.setRenderLayer(ImmortalersDelightBlocks.LEISAMBOO_DOOR.get(), RenderType.cutout());
-//            MenuScreens.register(ImmortalersDelightMenuTypes.ENCHANTAL_COOLER_MENU.get(), EnchantalCoolerScreen::new);
-            // 注册UI界面
-//            MenuScreens.register(ImmortalersDelightMenuTypes.TERRACOTTA_GOLEM_MENU.get(), TerracottaGolemScreen::new);
-
             event.enqueueWork(()->
                     {
                         EntityRenderers.register(ImmortalersDelightEntities.IMMORTAL_BOAT.get(), pContext -> new ImmortalersBoatRenderer(pContext, false));
@@ -371,11 +346,6 @@ public class ImmortalersDelightMod {
             // Some client setup code
             LOGGER.info("HELLO FROM CLIENT SETUP");
             LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
-//            WeakWitherHealthOverlay.init();
-//            WeakPoisonHealthOverlay.init();
-//            AftertasteHungerOverlay.init();
-//            KeepFastHungerOverlay.init();
-//            BurnTheBoatsHealthOverlay.init();
         }
 
         @SubscribeEvent

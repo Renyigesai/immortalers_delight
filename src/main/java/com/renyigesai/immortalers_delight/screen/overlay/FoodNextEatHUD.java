@@ -66,13 +66,8 @@ public class FoodNextEatHUD implements IGuiOverlay {
         //设置透明度
         guiGraphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
 
-        //绘制底层背景 (完整 32x32)
-//        guiGraphics.blit(HUD_BACKGROUND, x, y, 0, 0, totalWidth, totalHeight, totalWidth, totalHeight);
-
         //绘制顶层进度 (从左到右裁剪)
         if (progressWidth > 0) {
-            // 参数依次为: 纹理, 屏幕X, 屏幕Y, U起点, V起点, 绘制宽度, 绘制高度, 纹理总宽, 纹理总高
-//            guiGraphics.blit(HUD_LAYER, x, y, 0, 0, progressWidth, totalHeight, totalWidth, totalHeight);
         }
 
         //重置状态

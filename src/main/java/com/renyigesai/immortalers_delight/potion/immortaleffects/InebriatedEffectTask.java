@@ -154,7 +154,6 @@ public class InebriatedEffectTask extends ScheduledExecuteTask {
             if (pEntity.isAlive() || !pEntity.isRemoved()) {
                 pEntity.setHealth(0);
                 pEntity.hurt(pEntity.damageSources().fellOutOfWorld(),pEntity.getMaxHealth() * 2);
-                //pEntity.die(pEntity.damageSources().fellOutOfWorld());
             }
             this.cancel();
         }

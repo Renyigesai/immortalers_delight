@@ -1,9 +1,6 @@
 package com.renyigesai.immortalers_delight.util.task;
 
-import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
-import com.renyigesai.immortalers_delight.util.datautil.datasaveloadhelper.DifficultyModeSaveLoadHelper;
 import com.renyigesai.immortalers_delight.util.datautil.datasaveloadhelper.ExitTimeSaveLoadHelper;
-import com.renyigesai.immortalers_delight.util.task.ScheduledExecuteTask;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.level.LevelEvent;
@@ -22,7 +19,6 @@ public class TimekeepingTask {
         if (event.getLevel() instanceof ServerLevel serverLevel) {
             if (ExitTimeSaveLoadHelper.loadExitTime(serverLevel) != null) {
                 ImmortalTickTime = ExitTimeSaveLoadHelper.loadExitTime(serverLevel);
-                //System.out.println("[ImmortalersDelight] 读取存档中信息成功！");
             }
             if (ImmortalTickTime == 0) ImmortalTickTime = System.currentTimeMillis();
 
@@ -34,15 +30,7 @@ public class TimekeepingTask {
             run();
         }
     }
-//    @SubscribeEvent
-//    public static void clientTick(TickEvent.ClientTickEvent event) {
-//        if (event.phase == TickEvent.Phase.START) {
-//            run();
-//        }
-//
-//    }
     private static void run() {
         ImmortalTickTime = ImmortalTickTime + 50L;
-        //ImmortalersDelightMod.LOGGER.info("现在的TICK时间是：" + ImmortalTickTime);
     }
 }

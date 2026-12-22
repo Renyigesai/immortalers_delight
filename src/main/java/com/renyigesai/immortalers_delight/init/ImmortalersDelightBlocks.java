@@ -31,14 +31,12 @@ import com.renyigesai.immortalers_delight.block.tangyuan.UnfinishedTangyuanBlock
 import com.renyigesai.immortalers_delight.block.tree.TravastrugglerTreeGrower;
 import com.renyigesai.immortalers_delight.block.warped_lantern.WarpedLanternBlock;
 import com.renyigesai.immortalers_delight.block.warped_lantern.WarpedLanternBlockEntity;
-import com.renyigesai.immortalers_delight.client.animation.custom.AnimationTrack;
 import com.renyigesai.immortalers_delight.fluid.HotSpringFluidsBlock;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.FallingBlockEntity;
@@ -80,8 +78,6 @@ public class ImmortalersDelightBlocks {
     @BlockData
     public static final RegistryObject<Block> ENCHANTAL_COOLER;
     public static final RegistryObject<BlockEntityType<EnchantalCoolerBlockEntity>> ENCHANTAL_COOLER_ENTITY;
-//    @BlockData
-//    public static final RegistryObject<Block> ANCIENT_STOVE;
     public static final RegistryObject<BlockEntityType<AncientStoveBlockEntity>> ANCIENT_STOVE_ENTITY;
     @BlockData
     public static final RegistryObject<Block> UNFINISHED_TANGYUAN;
@@ -96,8 +92,6 @@ public class ImmortalersDelightBlocks {
     public static final RegistryObject<Block> SEXTLOTUS_LANTERN;
     public static final RegistryObject<BlockEntityType<SextlotusLanternBlockEntity>> SEXTLOTUS_LANTERN_BLOCK_ENTITY;
     @BlockData(dropType = BlockData.DropType.CUSTOM)
-//    public static final RegistryObject<Block> MOONLIGHT_LIGHT_SOURCE;
-//    public static final RegistryObject<BlockEntityType<LightSourceBlockEntity>> MOONLIGHT_LIGHT_SOURCE_BLOCK_ENTITY;
 
     public static final RegistryObject<Block> SUPPORT_BLOCK;
     public static final RegistryObject<BlockEntityType<SupportBlockEntity>> SUPPORT_BLOCK_ENTITY;
@@ -570,10 +564,6 @@ public class ImmortalersDelightBlocks {
     @BlockData(dropType = BlockData.DropType.CUSTOM)
     public static final RegistryObject<Block> ROTATING_ROAST_MEAT = BLOCKS.register("rotating_roast_meat",()->
             new RotatingRoastMeatBlock(BlockBehaviour.Properties.copy(Blocks.CAKE)));
-
-//    @BlockData(dropType = BlockData.DropType.CUSTOM)
-//    public static final RegistryObject<Block> SNIFFER_ROTATING_ROAST_MEAT = BLOCKS.register("sniffer_rotating_roast_meat",()->
-//            new RotatingRoastMeatBlock(BlockBehaviour.Properties.copy(Blocks.CAKE)));
 
     @BlockData(dropType = BlockData.DropType.CUSTOM)
     public static final RegistryObject<Block> TARTARE_CHICKEN_BIG_MEAL = BLOCKS.register("tartare_chicken_big_meal",()->
@@ -1244,11 +1234,6 @@ public class ImmortalersDelightBlocks {
                 ));
         SEXTLOTUS_LANTERN_BLOCK_ENTITY = BLOCK_ENTITY_REGISTRY.register("sextlotus_lantern",
                 ()-> BlockEntityType.Builder.of(SextlotusLanternBlockEntity::new, SEXTLOTUS_LANTERN.get()).build(null));
-//        MOONLIGHT_LIGHT_SOURCE = BLOCKS.register("moonlight_light_source",()->
-//                new LightSourceBlock(BlockBehaviour.Properties.copy(Blocks.STRUCTURE_VOID)
-//                ));
-//        MOONLIGHT_LIGHT_SOURCE_BLOCK_ENTITY = BLOCK_ENTITY_REGISTRY.register("moonlight_light_source",
-//                ()-> BlockEntityType.Builder.of(LightSourceBlockEntity::new, MOONLIGHT_LIGHT_SOURCE.get()).build(null));
 
         WARPED_LANTERN = BLOCKS.register("warped_lantern",()->
                 new WarpedLanternBlock(BlockBehaviour.Properties.copy(Blocks.LANTERN)

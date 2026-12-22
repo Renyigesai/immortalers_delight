@@ -49,11 +49,6 @@ public class FireballAttackAction extends SoulInfuserAttackAction{
         if (this.attackHelper.toolEntity == null) return;
         SoulFireballEntity fireball = new SoulFireballEntity(level,this.attackHelper.toolEntity,target);
         fireball.setBaseDamage(this.attackHelper.attackDamage);
-//                new HatredfireBoltEntity(pos.getX(), pos.getY() + 2, pos.getZ(),
-//                lookDirection.x * 0.5D, lookDirection.y * 0.5D,lookDirection.z * 0.5D,
-//                level
-//        );
-//        fireball.setPos(pos.getX(), pos.getY() + 2, pos.getZ());
         level.addFreshEntity(fireball);
     }
 
@@ -77,7 +72,6 @@ public class FireballAttackAction extends SoulInfuserAttackAction{
      */
     private void spawnBurstParticles(Level level, ParticleOptions particle,
                                      Vec3 origin, int count, double spread, double speed) {
-//        System.out.println("火球攻击生成粒子");
         RandomSource random = level.random;
         for (int i = 0; i < count; i++) {
             double offsetX = random.nextGaussian() * spread;

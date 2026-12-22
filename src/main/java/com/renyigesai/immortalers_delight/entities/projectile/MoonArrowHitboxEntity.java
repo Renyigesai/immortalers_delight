@@ -4,21 +4,10 @@ import com.renyigesai.immortalers_delight.init.ImmortalersDelightEntities;
 import com.renyigesai.immortalers_delight.potion.immortaleffects.KuuvahkiEffect;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.AABB;
-
-import javax.annotation.Nullable;
-import java.util.UUID;
 
 public class MoonArrowHitboxEntity extends BaseHitboxEntity implements TraceableEntity {
 
@@ -107,8 +96,6 @@ public class MoonArrowHitboxEntity extends BaseHitboxEntity implements Traceable
                     }
                 }
             }
-            //System.out.println("看看伤害:" + getDamage());
-            //System.out.println("现在在造成伤害，当前lifeTicks：" + animationTicks + ",这里是客户端吗？" + this.level().isClientSide);
         }
     }
 

@@ -8,7 +8,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.util.ByIdMap;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.EntityType;
@@ -22,8 +21,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.SlotAccess;
@@ -118,19 +115,6 @@ public class ImmortalersChestBoat extends ChestBoat {
         }
         super.remove(removalReason);
     }
-
-//    @Override
-//    public InteractionResult interact(Player player, InteractionHand interactionHand) {
-//        if (!this.canAddPassenger(player) || player.isSecondaryUseActive()) {
-//            InteractionResult interactionResult = this.interactWithContainerVehicle(player);
-//            if (interactionResult.consumesAction()) {
-//                this.gameEvent(GameEvent.CONTAINER_OPEN, player);
-//                PiglinAi.angerNearbyPiglins(player, true);
-//            }
-//            return interactionResult;
-//        }
-//        return super.interact(player, interactionHand);
-//    }
 
     @Override
     public void openCustomInventoryScreen(Player player) {

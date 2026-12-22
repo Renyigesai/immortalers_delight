@@ -101,11 +101,6 @@ public class KiBlastRenderer extends EntityRenderer<KiBlastEntity> {
 
         // 第三步：调整铁剑相对于base骨骼的偏移（根据需求微调）
         // 注意：此处的偏移是基于base骨骼的本地坐标系，无需再处理翻转
-//        pPoseStack.translate(-1/16F, 0.625F, 0.0f); // 可根据需要调整X/Y/Z偏移
-//        // 可选：调整铁剑的旋转角度（比如让剑垂直/水平）
-//        pPoseStack.mulPose(Axis.YP.rotationDegrees(90.0F)); // 示例：绕X轴旋转90度
-//        pPoseStack.mulPose(Axis.ZP.rotationDegrees(-45.0F));
-        //pPoseStack.scale(1.0F, 1.0F, 1.0F); // 铁剑的缩放（可根据需求调整）
         ItemRenderer itemRenderer = Minecraft.getInstance().getItemRenderer();
         ItemStack stack = //new ItemStack(ImmortalersDelightItems.WARPED_LAUREL.get());
                 new ItemStack(ImmortalersDelightItems.DEBUG_ITEM.get());

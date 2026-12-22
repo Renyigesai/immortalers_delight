@@ -8,9 +8,6 @@ import com.renyigesai.immortalers_delight.client.model.AncientWoodBoatModel;
 import com.renyigesai.immortalers_delight.client.model.AncientWoodChestBoatModel;
 import com.renyigesai.immortalers_delight.entities.boat.AncientWoodChestBoat;
 import net.minecraft.client.model.*;
-import net.minecraft.client.model.geom.ModelLayerLocation;
-import net.minecraft.client.model.geom.ModelLayers;
-import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -33,15 +30,10 @@ public class AncientWoodBoatRenderer extends EntityRenderer<Boat> {
         super(context);
         this.shadowRadius = 2.8f;
         this.hasChest = hasChest;
-        //this.boatModel = new AncientWoodBoatModel(context.bakeLayer(AncientWoodBoatModel.ANCIENT_BOAT));
         this.boatModel = this.createBoatModel(context, Boat.Type.OAK, hasChest);
     }
 
     private ListModel<Boat> createBoatModel(EntityRendererProvider.Context context, Boat.Type type, boolean bl) {
-        //ModelLayerLocation modelLayerLocation = bl ? ModelLayers.createChestBoatModelName(type) : ModelLayers.createBoatModelName(type);
-        //ModelLayerLocation modelLayerLocation = ModelLayers.createBoatModelName(type);
-        //ModelPart modelPart = context.bakeLayer(modelLayerLocation);
-        //return bl ? new ChestBoatModel(modelPart) : new BoatModel(modelPart);
         return bl ? new AncientWoodChestBoatModel(context.bakeLayer(AncientWoodChestBoatModel.ANCIENT_CHEST_BOAT)) : new AncientWoodBoatModel(context.bakeLayer(AncientWoodBoatModel.ANCIENT_BOAT));
     }
 

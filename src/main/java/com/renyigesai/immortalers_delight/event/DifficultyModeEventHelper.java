@@ -1,21 +1,13 @@
 package com.renyigesai.immortalers_delight.event;
 
 import com.renyigesai.immortalers_delight.Config;
-import com.renyigesai.immortalers_delight.api.mobbase.ImmortalersMob;
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightEntities;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightMobEffect;
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightTags;
 import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
-import com.renyigesai.immortalers_delight.util.EffectUtils;
-import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
-import net.minecraft.util.GsonHelper;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.Item;
 import net.minecraftforge.event.entity.living.*;
 import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
@@ -152,153 +144,6 @@ public class DifficultyModeEventHelper {
             }
         }
     }
-
-    //这里用来实现实体的最小击杀次数，这个Map用于记录特殊无敌帧的实体
-//    private static final Map<UUID, Float> entityWithHealth = new ConcurrentHashMap<>();
-//
-//    public static Map<UUID, Float> getEntityHealth() {return entityWithHealth;}
-//
-//    public static final String LAST_HEALTH = ImmortalersDelightMod.MODID + "_Kast_Meif";
-//
-//    public static void addToMap(LivingEntity entity) {
-//        /* 判断合理的实体目标 */
-//        if (entity == null || entity.isRemoved() || entity.level().isClientSide()) {return;}
-//        /* 获取实体UUID以唯一标记对应实体 */
-//        UUID uuid = entity.getUUID();
-//        entityWithHealth.put(uuid,entity.getHealth());
-//        HashMap<UUID, Float> mapClone = new HashMap<>(entityWithHealth);
-//        DeathlessEffectPacket packet = new DeathlessEffectPacket(mapClone);
-//        ImmortalersNetwork.sendMSGToAll(packet);
-//    }
-//
-//    private static void removeFromMap (LivingEntity entity) {
-//        if (entity == null || entity.isRemoved() || entity.level().isClientSide()) {return;}
-//        UUID uuid = entity.getUUID();
-//        if (entityWithHealth.get(uuid) != null) {entityWithHealth.remove(uuid);}
-//        HashMap<UUID, Float> mapClone = new HashMap<>(entityWithHealth);
-//        DeathlessEffectPacket packet = new DeathlessEffectPacket(mapClone);
-//        ImmortalersNetwork.sendMSGToAll(packet);
-//    }
-//
-//
-//    public static void CheckAndClearMap(Level level) {
-//        Map<UUID, EffectData> needClearMap = new HashMap<>();
-//        for (UUID uuid : needClearMap.keySet()) {
-//            if (level instanceof ServerLevel serverLevel && serverLevel.getEntity(uuid) instanceof LivingEntity living) {
-//                HashMap<UUID, Float> mapClone = new HashMap<>(entityWithHealth);
-//                DeathlessEffectPacket packet = new DeathlessEffectPacket(mapClone);
-//                ImmortalersNetwork.sendMSGToAll(packet);
-//            }
-//            if (level.isClientSide()) {
-//                entityWithHealth.remove(uuid);
-//            }
-//        }
-//    }
-//
-//    public static boolean reSpawnEntity(LivingEntity entity) {
-//        if (entity == null) return false;
-//        UUID uuid = entity.getUUID();
-//        CompoundTag tag = entity.getPersistentData();
-//        boolean flag = false;
-//        if (!tag.contains(LAST_HEALTH, Tag.TAG_FLOAT)) {
-//            tag.putFloat(LAST_HEALTH, entity.getHealth());
-//            HashMap<UUID, Float> map1 = new HashMap<>(entityWithHealth);
-//            if (map1.get(uuid) != null && entity.getHealth() < map1.get(uuid)) {
-//                entity.setHealth(map1.get(uuid));
-//                flag = true;
-//            } else if (entity.getHealth() < 1) {
-//                entity.setHealth(1);
-//                flag = true;
-//            }
-//        } else if (tag.getFloat(LAST_HEALTH) > entity.getHealth()) {
-//            entity.setHealth(tag.getFloat(LAST_HEALTH));
-//            flag = true;
-//        } else if (entity.getHealth() < 1) {
-//            entity.setHealth(1);
-//            flag = true;
-//        }
-//        if (flag) {
-//            spawnParticle(entity, 1);
-//            entity.hurt(new DamageSource(entity.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("immortalers_delight:debug")))), 0);
-//        }
-//        entity.deathTime = -2;
-//        return flag;
-//    }
-//
-//    /**
-//     * 在生物的tick事件处理防改血逻辑
-//     * @param event
-//     */
-//    @SubscribeEvent
-//    public static void onTick(LivingEvent.LivingTickEvent event) {
-//        /* 判断当前实体是否合法 */
-//        LivingEntity entity = event.getEntity();
-//        if (entity == null || entity.isRemoved() || !entity.isAlive()) {return;}
-//
-//        /*防改血代码*/
-//        if (entity.level().isClientSide()) {
-//            UUID uuid = entity.getUUID();
-//            HashMap<UUID, Float> map1 = new HashMap<>(bufferMap);
-//            if (map1.get(uuid) == null) return;
-//            entity.deathTime = -2;
-//            if (reSpawnEntity(entity)) {
-//                entity.invulnerableTime = 20;
-//                entity.hurtDuration = 10;
-//                entity.hurtTime = 10;
-//            }
-//        } else {
-//            /* 获取当前实体的效果结束时刻 */
-//            UUID uuid = entity.getUUID();
-//            HashMap<UUID, EffectData> map = new HashMap<>(entityHasEffect);
-//            if (map.get(uuid) == null) {return;}
-//            Long expireTime = map.get(uuid).getType();
-//            /* 具体效果的实现逻辑 */
-//            if (TimekeepingTask.getImmortalTickTime() <= expireTime) {
-//                reSpawnEntity(entity);
-//                if (entity.invulnerableTime < 20) entity.invulnerableTime = 20;
-//            } else removeImmortalEffect(entity);
-//        }
-//    }
-//
-//
-//    @SubscribeEvent
-//    public static void unDying(LivingDeathEvent event) {
-//        if (!DifficultyModeUtil.isPowerBattleMode()) return;
-//        LivingEntity deadEntity = event.getEntity();
-//        if (deadEntity == null) {return;}
-//        if (deadEntity.level().isClientSide()) {return;}
-//        UUID uuid = deadEntity.getUUID();
-//        if (entityHasEffect.get(uuid) != null) {
-//            Long expireTime = entityHasEffect.get(uuid).getType();
-//            /* 具体效果的实现逻辑 */
-//            if (TimekeepingTask.getImmortalTickTime() <= expireTime) {
-//                reSpawnEntity(deadEntity);
-//                event.setCanceled(true);
-//            }
-//        }
-//    }
-//
-//    /**
-//     * 订阅生物掉落事件，再次实现复活逻辑
-//     * @param event 生物掉落事件（包含掉落列表、死亡生物、伤害来源等信息）
-//     */
-//    @SubscribeEvent(priority = EventPriority.HIGHEST)
-//    public static void onLivingDrops(LivingDropsEvent event) {
-//        if (!DifficultyModeUtil.isPowerBattleMode()) return;
-//        LivingEntity deadEntity = event.getEntity();
-//        if (deadEntity == null) {return;}
-//        if (deadEntity.level().isClientSide()) {return;}
-//        UUID uuid = deadEntity.getUUID();
-//        if (entityHasEffect.get(uuid) != null) {
-//            Long expireTime = entityHasEffect.get(uuid).getType();
-//            /* 具体效果的实现逻辑 */
-//            if (TimekeepingTask.getImmortalTickTime() <= expireTime) {
-//                reSpawnEntity(deadEntity);
-//                event.getDrops().clear();
-//                event.setCanceled(true);
-//            }
-//        }
-//    }
 
 
 

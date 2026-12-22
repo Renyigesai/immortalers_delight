@@ -36,9 +36,6 @@ public class JavelinMissileEntity extends Projectile {
         this.target = target;
         this.targetUUID = target.getUUID();
 
-        // 赋予初始速度（朝向发射者当前视线方向）
-//        Vec3 initialDir = shooter.getLookAngle().normalize().scale(BASE_SPEED);
-//        this.setDeltaMovement(initialDir);
     }
     @Override
     protected void defineSynchedData() {

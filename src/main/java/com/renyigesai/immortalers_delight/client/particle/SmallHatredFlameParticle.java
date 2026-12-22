@@ -27,14 +27,6 @@ public class SmallHatredFlameParticle extends TextureSheetParticle {
     protected SmallHatredFlameParticle(ClientLevel world, double x, double y, double z, double vx, double vy, double vz, SpriteSet spriteSet) {
         super(world, x, y, z);
         this.spriteSet = spriteSet;
-//        this.setSize(0.3f, 0.3f);
-//        this.quadSize *= 5f;
-//        this.lifetime = 23;
-//        this.gravity = -0.1f;
-//        this.hasPhysics = false;
-//        this.xd = vx * 1;
-//        this.yd = vy * 1;
-//        this.zd = vz * 1;
         this.friction = 0.96F;
         this.xd = this.xd * (double)0.01F + vx;
         this.yd = this.yd * (double)0.01F + vy;

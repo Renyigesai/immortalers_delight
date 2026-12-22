@@ -1,6 +1,5 @@
 package com.renyigesai.immortalers_delight.client.renderer.special_item;
 
-
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.renyigesai.immortalers_delight.item.weapon.BoneKnifeItem;
@@ -21,14 +20,6 @@ public class BoneKnifeItemRenderer extends BlockEntityWithoutLevelRenderer {
 
     @Override
     public void renderByItem(ItemStack pStack, ItemDisplayContext pDisplayContext, PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight, int pPackedOverlay) {
-//        if(degree==360){
-//            degree=0;
-//        }
-//        if (TimekeepingTask.getImmortalTickTime()>LAST_TIME) {
-//            degree++;
-//            LAST_TIME = TimekeepingTask.getImmortalTickTime();
-//        }
-
         ItemRenderer itemRenderer = Minecraft.getInstance().getItemRenderer();
         float partialTick = Minecraft.getInstance().getPartialTick();
         BakedModel bakedModel = itemRenderer.getModel(pStack,null,null,1);
@@ -75,7 +66,6 @@ public class BoneKnifeItemRenderer extends BlockEntityWithoutLevelRenderer {
         pPoseStack.mulPose(Axis.XP.rotationDegrees(xRotation));
         pPoseStack.mulPose(Axis.YP.rotationDegrees(yRotation));
         pPoseStack.mulPose(Axis.ZP.rotationDegrees(zRotation));
-        //pPoseStack.translate(xOffset, 0, zOffset);
         itemRenderer.render(pStack, ItemDisplayContext.NONE, false, pPoseStack, pBuffer, pPackedLight, pPackedOverlay, bakedModel);
         pPoseStack.popPose();
     }

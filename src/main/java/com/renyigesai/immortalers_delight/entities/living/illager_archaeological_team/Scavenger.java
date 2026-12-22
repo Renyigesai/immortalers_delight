@@ -5,9 +5,7 @@ import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -16,7 +14,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
-import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
@@ -67,7 +64,6 @@ public class Scavenger extends SpellcasterIllager implements RangedAttackMob {
         super.registerGoals();
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(1, new Scavenger.ScavengerCastingSpellGoal());
-        //this.goalSelector.addGoal(2, new AvoidEntityGoal<>(this, Player.class, 8.0F, 0.6D, 1.0D));
         this.goalSelector.addGoal(4, new Scavenger.ScavengerRandemTeleportSpellGoal());
         this.goalSelector.addGoal(5, new Scavenger.ScavengerAttackSpellGoal());
         this.goalSelector.addGoal(6, new Scavenger.ScavengerWololoSpellGoal());
@@ -164,18 +160,9 @@ public class Scavenger extends SpellcasterIllager implements RangedAttackMob {
         if (this.getSpellCastingType() == 3) return false;
         return super.hurt(pSource, pAmount);
     }
-//    @Override
-//    public void setHealth(float pHealth) {
-//        if (this.getSpellCastingType() == 3) return;
-//        if (pHealth <= this.getMaxHealth() * 0.5F && this.getHealth() >= this.getMaxHealth() * 0.5F) pHealth = this.getMaxHealth() / 2;
-//        super.setHealth(pHealth);
-//    }
     public void tick() {
 
-        //System.out.println("Scavenger最近收到伤害的时间：" + this.getLastHurtByMobTimestamp());
-        //System.out.println("Scavenger最近收到伤害的来源：" + this.getLastHurtByMob());
         super.tick();
-        //System.out.println("Scavenger 正在 tick,当前的spellCastingTickCount：" + this.getSpellCastingTime());
     }
 
     /**
@@ -262,97 +249,6 @@ public class Scavenger extends SpellcasterIllager implements RangedAttackMob {
         this.level().addFreshEntity(abstractarrow);
     }
 
-//    protected boolean teleport() {
-//        if (!this.level().isClientSide() && this.isAlive()) {
-//            double d0 = this.getX() + (this.random.nextDouble() - 0.5D) * 64.0D;
-//            double d1 = this.getY() + (double)(this.random.nextInt(64) - 32);
-//            double d2 = this.getZ() + (this.random.nextDouble() - 0.5D) * 64.0D;
-//            return this.teleport(d0, d1, d2);
-//        } else {
-//            return false;
-//        }
-//    }
-//
-//    /**
-//     * Teleport the entity
-//     */
-//    private boolean teleport(double pX, double pY, double pZ) {
-//        BlockPos.MutableBlockPos blockpos$mutableblockpos = new BlockPos.MutableBlockPos(pX, pY, pZ);
-//
-//        while(blockpos$mutableblockpos.getY() > this.level().getMinBuildHeight() && !this.level().getBlockState(blockpos$mutableblockpos).blocksMotion()) {
-//            blockpos$mutableblockpos.move(Direction.DOWN);
-//        }
-//
-//        BlockState blockstate = this.level().getBlockState(blockpos$mutableblockpos);
-//        boolean flag = blockstate.blocksMotion();
-//        boolean flag1 = blockstate.getFluidState().is(FluidTags.WATER);
-//        if (flag && !flag1) {
-//            net.minecraftforge.event.entity.EntityTeleportEvent.EnderEntity event = net.minecraftforge.event.ForgeEventFactory.onEnderTeleport(this, pX, pY, pZ);
-//            if (event.isCanceled()) return false;
-//            Vec3 vec3 = this.position();
-//            boolean flag2 = this.randomTeleport(event.getTargetX(), event.getTargetY(), event.getTargetZ(), true);
-//            if (flag2) {
-//                this.level().gameEvent(GameEvent.TELEPORT, vec3, GameEvent.Context.of(this));
-//                if (!this.isSilent()) {
-//                    this.level().playSound((Player)null, this.xo, this.yo, this.zo, SoundEvents.ENDERMAN_TELEPORT, this.getSoundSource(), 1.0F, 1.0F);
-//                    this.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
-//                }
-//            }
-//
-//            return flag2;
-//        } else {
-//            return false;
-//        }
-//    }
-
-//    private boolean teleportRandomly() {
-//        if (!this.level().isClientSide() && this.isAlive()) {
-//            RandomSource random = this.random;
-//            double d0 = this.getX() + (random.nextDouble() - 0.5D) * 64.0D;
-//            double d1 = this.getY() + (double) (random.nextInt(64) - 32);
-//            double d2 = this.getZ() + (random.nextDouble() - 0.5D) * 64.0D;
-//            return this.teleport(d0, d1, d2);
-//        }
-//        System.out.println("teleportRandomly失败");
-//        return false;
-//    }
-//
-//    private boolean teleport(double pX, double pY, double pZ) {
-//        BlockPos.MutableBlockPos blockpos$mutableblockpos = new BlockPos.MutableBlockPos(pX, pY, pZ);
-//
-//        while (blockpos$mutableblockpos.getY() > this.level().getMinBuildHeight() && !this.level().getBlockState(blockpos$mutableblockpos).blocksMotion()) {
-//            blockpos$mutableblockpos.move(Direction.DOWN);
-//        }
-//
-//        BlockState blockstate = this.level().getBlockState(blockpos$mutableblockpos);
-//        boolean flag = blockstate.blocksMotion();
-//        if (flag) {
-//            EntityTeleportEvent.EnderEntity event = ForgeEventFactory.onEnderTeleport(this, pX, pY, pZ);
-//
-//            if (event.isCanceled()) {
-//                System.out.println("传送事件被取消");
-//                return false;
-//            }
-//            Vec3 vec3 = this.position();
-//            boolean flag2 = this.randomTeleport(event.getTargetX(), event.getTargetY(), event.getTargetZ(), true);
-//            if (flag2) {
-//                this.level().gameEvent(GameEvent.TELEPORT, vec3, GameEvent.Context.of(this));
-//                if (!this.isSilent()) {
-//                    this.level().playSound(null, this.xo, this.yo, this.zo, SoundEvents.ENDERMAN_TELEPORT, this.getSoundSource(), 1.0F, 1.0F);
-//                    this.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
-//                }
-//                for (int i = 0; i < 32; ++i) {
-//                    this.level().addParticle(ParticleTypes.PORTAL, this.xo, this.getRandomY() + this.random.nextDouble() * 2.0D, this.zo, this.random.nextGaussian(), 0.0D, this.random.nextGaussian());
-//                }
-//            } else {
-//                System.out.println("randomTeleport传送失败");
-//            }
-//            return flag2;
-//        }
-//        System.out.println("没有找到安全表面");
-//        return false;
-//    }
-
     protected boolean teleportSomewhere() {
         if (!this.isNoAi() && this.isAlive()) {
             BlockPos blockpos = this.blockPosition();
@@ -435,22 +331,6 @@ public class Scavenger extends SpellcasterIllager implements RangedAttackMob {
 
     static class AttackGoal extends MeleeAttackGoal {
 
-//        @Override
-//        public boolean canUse() {
-//            if (this.mob instanceof Scavenger scavenger) {
-//                if (scavenger.isCastingSpell()) return false;
-//            }
-//            return super.canUse();
-//        }
-//
-//        @Override
-//        public boolean canContinueToUse() {
-//            if (this.mob instanceof Scavenger scavenger) {
-//                if (scavenger.isCastingSpell()) return false;
-//            }
-//            return super.canContinueToUse();
-//        }
-
         public AttackGoal(Scavenger vindicator) {
             super(vindicator, 1.25, false);
 
@@ -467,10 +347,6 @@ public class Scavenger extends SpellcasterIllager implements RangedAttackMob {
     }
 
     class ScavengerAttackSpellGoal extends SpellcasterIllager.SpellcasterUseSpellGoal {
-//        public ScavengerAttackSpellGoal() {
-//            super();
-//        }
-
         private int attackStep;
         private int attackTime;
         private int defAttackTime;
@@ -493,27 +369,6 @@ public class Scavenger extends SpellcasterIllager implements RangedAttackMob {
             } else {
                 this.attackStep -= 1;
 
-//                double d0 = Math.min(livingentity.getY(), Scavenger.this.getY());
-//                double d1 = Math.max(livingentity.getY(), Scavenger.this.getY()) + 1.0D;
-//                float f = (float) Mth.atan2(livingentity.getZ() - Scavenger.this.getZ(), livingentity.getX() - Scavenger.this.getX());
-//                if (Scavenger.this.distanceToSqr(livingentity) < 9.0D) {
-////                    for(int i = 0; i < 5; ++i) {
-////                        float f1 = f + (float)i * (float)Math.PI * 0.4F;
-////                        this.createSpellEntity(Scavenger.this.getX() + (double)Mth.cos(f1) * 1.5D, Scavenger.this.getZ() + (double)Mth.sin(f1) * 1.5D, d0, d1, f1, 0);
-////                    }
-//
-//                    for(int k = 0; k < 8; ++k) {
-//                        float f2 = f + (float)k * (float)Math.PI * 2.0F / 8.0F + 1.2566371F;
-//                        this.createSpellEntity(Scavenger.this.getX() + (double)Mth.cos(f2) * 2.5D, Scavenger.this.getZ() + (double)Mth.sin(f2) * 2.5D, d0, d1, f2, 3);
-//                    }
-//                } else {
-//                    for(int l = 0; l < 8; ++l) {
-//                        double d2 = 1.25D * (double)(l + 1);
-//                        int j = 2 * l;
-//                        this.createSpellEntity(Scavenger.this.getX() + (double)Mth.cos(f) * d2, Scavenger.this.getZ() + (double)Mth.sin(f) * d2, d0, d1, f, j);
-//                    }
-//                }
-
                 this.attackTime = this.defAttackTime;
             }
 
@@ -522,36 +377,6 @@ public class Scavenger extends SpellcasterIllager implements RangedAttackMob {
         protected boolean isHoldingBow() {
             return  Scavenger.this.isHolding(is -> is.getItem() instanceof CrossbowItem);
         }
-
-//        private void createSpellEntity(double pX, double pZ, double pMinY, double pMaxY, float pYRot, int pWarmupDelay) {
-//            BlockPos blockpos = BlockPos.containing(pX, pMaxY, pZ);
-//            boolean flag = false;
-//            double d0 = 0.0D;
-//
-//            do {
-//                BlockPos blockpos1 = blockpos.below();
-//                BlockState blockstate = Scavenger.this.level().getBlockState(blockpos1);
-//                if (blockstate.isFaceSturdy(Scavenger.this.level(), blockpos1, Direction.UP)) {
-//                    if (!Scavenger.this.level().isEmptyBlock(blockpos)) {
-//                        BlockState blockstate1 = Scavenger.this.level().getBlockState(blockpos);
-//                        VoxelShape voxelshape = blockstate1.getCollisionShape(Scavenger.this.level(), blockpos);
-//                        if (!voxelshape.isEmpty()) {
-//                            d0 = voxelshape.max(Direction.Axis.Y);
-//                        }
-//                    }
-//
-//                    flag = true;
-//                    break;
-//                }
-//
-//                blockpos = blockpos.below();
-//            } while(blockpos.getY() >= Mth.floor(pMinY) - 1);
-//
-//            if (flag) {
-//                Scavenger.this.level().addFreshEntity(new EvokerFangs(Scavenger.this.level(), pX, (double)blockpos.getY() + d0, pZ, pYRot, pWarmupDelay, Scavenger.this));
-//            }
-//
-//        }
 
         @Override
         public void start() {
@@ -599,7 +424,6 @@ public class Scavenger extends SpellcasterIllager implements RangedAttackMob {
                 this.performSpellCasting();
             }
             super.tick();
-            //System.out.println("ScavengerAttackSpellGoal的tick，当前attackWarmupDelay：" + this.attackWarmupDelay);
         }
 
         public void stop() {
@@ -671,20 +495,6 @@ public class Scavenger extends SpellcasterIllager implements RangedAttackMob {
         }
 
         protected void performSpellCasting() {
-            //ServerLevel serverlevel = (ServerLevel)Scavenger.this.level();
-//            for(int i = 0; i < 3; ++i) {
-//                BlockPos blockpos = Scavenger.this.blockPosition().offset(-2 + Scavenger.this.random.nextInt(5), 1, -2 + Scavenger.this.random.nextInt(5));
-//                Vex vex = EntityType.VEX.create(Scavenger.this.level());
-//                if (vex != null) {
-//                    vex.moveTo(blockpos, 0.0F, 0.0F);
-//                    vex.finalizeSpawn(serverlevel, Scavenger.this.level().getCurrentDifficultyAt(blockpos), MobSpawnType.MOB_SUMMONED, (SpawnGroupData)null, (CompoundTag)null);
-//                    vex.setOwner(Scavenger.this);
-//                    vex.setBoundOrigin(blockpos);
-//                    vex.setLimitedLife(20 * (30 + Scavenger.this.random.nextInt(90)));
-//                    serverlevel.addFreshEntityWithPassengers(vex);
-//                }
-//            }
-
         }
 
         @Override

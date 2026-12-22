@@ -7,7 +7,6 @@ import com.renyigesai.immortalers_delight.entities.boat.ImmortalersBoat;
 import com.renyigesai.immortalers_delight.entities.boat.ImmortalersChestBoat;
 import com.renyigesai.immortalers_delight.fluid.ImmortalersDelightFluids;
 import com.renyigesai.immortalers_delight.item.*;
-//import com.renyigesai.immortalers_delight.util.datautil.worlddata.BaseImmortalWorldData;
 import com.renyigesai.immortalers_delight.item.antique.AlfalfaMassItem;
 import com.renyigesai.immortalers_delight.item.antique.AntiqueBagItem;
 import com.renyigesai.immortalers_delight.item.antique.NoBurningFireItem;
@@ -19,9 +18,7 @@ import com.renyigesai.immortalers_delight.item.food.obsidian_walnut.BlazingObsid
 import com.renyigesai.immortalers_delight.item.food.obsidian_walnut.ObsidianWalnutItem;
 import com.renyigesai.immortalers_delight.item.food.boost_other.PieBoostFoodItem;
 import com.renyigesai.immortalers_delight.item.weapon.*;
-import com.renyigesai.immortalers_delight.potion.PrehistoricPowersMobEffect;
 import net.minecraft.ChatFormatting;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.tags.BlockTags;
@@ -45,7 +42,6 @@ import vectorwing.farmersdelight.common.item.DrinkableItem;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.function.Supplier;
-
 
 public class ImmortalersDelightItems {
     public static final DeferredRegister<Item> REGISTER = DeferredRegister.create(ForgeRegistries.ITEMS, ImmortalersDelightMod.MODID);
@@ -575,8 +571,6 @@ public class ImmortalersDelightItems {
     public static final RegistryObject<Item> INFESTED_EMERALD_BLOCK;
     @ItemData(zhCn = "钻石块？",model = ItemData.ModelType.BLOCK,group = OFF_MAIN)
     public static final RegistryObject<Item> INFESTED_DIAMOND_BLOCK;
-//    @ItemData(zhCn = "Sniffer Rotating Roast Meat",model = ItemData.ModelType.CUSTOM,group = NOT)
-//    public static final RegistryObject<Item> SNIFFER_ROTATING_ROAST_MEAT;
     @ItemData(zhCn = "生成 匿伏骷蛊<一点都没完成,备战2027年上半年>",model = ItemData.ModelType.CUSTOM)
     public static final RegistryObject<Item> SKELVERFISH_AMBUSHER_SPAWN_EGG;
     @ItemData(zhCn = "生成 高能骷蛊<一点都没完成,备战2027年上半年>",model = ItemData.ModelType.CUSTOM)
@@ -1473,14 +1467,7 @@ public class ImmortalersDelightItems {
         /*
         地牢工具箱
          */
-//        POISONOUS_LONG_SPIKE_TRAP = block(ImmortalersDelightBlocks.POISONOUS_LONG_SPIKE_TRAP);
-//        LONG_SPIKE_TRAP = block(ImmortalersDelightBlocks.LONG_SPIKE_TRAP);
-//        POISONOUS_SPIKE_TRAP = block(ImmortalersDelightBlocks.POISONOUS_SPIKE_TRAP);
-//        SPIKE_TRAP = block(ImmortalersDelightBlocks.SPIKE_TRAP);
-//        POISONOUS_METAL_CALTROP = block(ImmortalersDelightBlocks.POISONOUS_METAL_CALTROP);
-//        METAL_CALTROP = block(ImmortalersDelightBlocks.METAL_CALTROP);
         SPIKE_BAR_BASE = block(ImmortalersDelightBlocks.SPIKE_BAR_BASE);
-        //SPIKE_BAR = block(ImmortalersDelightBlocks.SPIKE_BAR);
         INFESTED_GRAVEL = block(ImmortalersDelightBlocks.INFESTED_GRAVEL);
         INFESTED_SAND = block(ImmortalersDelightBlocks.INFESTED_SAND);
         INFESTED_COAL_BLOCK = block(ImmortalersDelightBlocks.INFESTED_COAL_BLOCK);
@@ -1890,9 +1877,6 @@ public class ImmortalersDelightItems {
         COOKED_SNIFFER_SLICE = REGISTER.register("cooked_sniffer_slice", () ->
                 new ConsumableItem(fantasticFoodItem(ImmortalersDelightFoodProperties.COOKED_SNIFFER_SLICE, Rarity.COMMON, false), true));
 
-//        SNIFFER_ROTATING_ROAST_MEAT = REGISTER.register("sniffer_rotating_roast_meat",()->
-//                new ItemNameBlockItem(ImmortalersDelightBlocks.SNIFFER_ROTATING_ROAST_MEAT.get(), new Item.Properties()));
-
         SNIFFER_FUR = registerWithTab("sniffer_fur", () ->
                 new ConsumableItem(fantasticItem(Rarity.COMMON)));
 
@@ -1917,9 +1901,6 @@ public class ImmortalersDelightItems {
                 new SachetsItem(fantasticItem(Rarity.UNCOMMON).durability(64),false,true));
         CLIMBING_ROPE = registerWithTab("climbing_rope", () ->
                 new ClimbingRopeItem(fantasticItem(Rarity.UNCOMMON).durability(64)));
-
-        //CLIMBING_ROPE = registerWithTab("climbing_rope", () ->
-        //        new ClimbingRopeItem(fantasticItem(Rarity.UNCOMMON).durability(64)));
 
         //隐藏
         DRILL_ROD_WAND = register("drill_rod_wand", () ->
@@ -2056,15 +2037,6 @@ public class ImmortalersDelightItems {
                 new ConsumableItem(drinkItem(ImmortalersDelightFoodProperties.HONE_MEI_LING),true,true){
                     @Override
                     public UseAnim getUseAnimation(ItemStack stack) {return stack.getOrCreateTag().contains("is_using") ? UseAnim.BOW : UseAnim.DRINK;}
-//                    @Override
-//                    public void onUseTick(Level pLevel, LivingEntity pLivingEntity, ItemStack pStack, int pRemainingUseDuration) {
-//                        CompoundTag nbt = pStack.getOrCreateTag();
-//                        if (pLevel.isClientSide() && !nbt.contains("is_using") && pRemainingUseDuration + 1 <= this.getUseDuration(pStack) / 2) nbt.putBoolean("is_using",true);
-//                    }
-//                    @Override
-//                    public void inventoryTick(ItemStack pStack, Level pLevel, Entity pEntity, int pSlotId, boolean pIsSelected) {
-//                        if (pEntity instanceof LivingEntity living && !living.isUsingItem() && pStack.getOrCreateTag().contains("is_using")) pStack.getOrCreateTag().remove("is_using");
-//                    }
                 });
 
         CARROT_TEA = registerWithTab("carrot_tea",()->
@@ -2277,8 +2249,6 @@ public class ImmortalersDelightItems {
         DRAGON_SLAYING_ART = registerWithTab("dragon_slaying_art",()->
                 new InebriatedToxicFoodItem(drinkItem(ImmortalersDelightFoodProperties.DRAGON_SLAYING_ART),true));
 
-        //return (new Item.Properties()).craftRemainder(Items.GLASS_BOTTLE).stacksTo(16).food(foodProperties);
-
 
         /*石锅*/
         STONE_POT = block(ImmortalersDelightBlocks.STONE_POT);
@@ -2291,21 +2261,6 @@ public class ImmortalersDelightItems {
         THIS_SIDE_DOWN = blockFood(ImmortalersDelightBlocks.THIS_SIDE_DOWN);
         BOWL_OF_THIS_SIDE_DOWN = registerWithTab("bowl_of_this_side_down",()->
                 new PowerfulAbleFoodItem(bowlFoodItem(ImmortalersDelightFoodProperties.BOWL_OF_THIS_SIDE_DOWN),PoweredFoodProperties.BOWL_OF_THIS_SIDE_DOWN,true,false,12));
-
-        //1.0.9fork2
-//        EIGHT_BERRY_TRAVARICE_CAKE = registerWithTab("eight_berry_travarice_cake",()->new ConsumableItem(bowlFoodItem(ImmortalersDelightFoodProperties.EIGHT_BERRY_TRAVARICE_CAKE),true));
-//        TRAVA_CALIFORNIA_ROLL = foodItem("trava_california_roll",ImmortalersDelightFoodProperties.TRAVA_CALIFORNIA_ROLL,true);
-//        TRAVA_CALIFORNIA_ROLL_SLICE = foodItem("trava_california_roll_slice",ImmortalersDelightFoodProperties.TRAVA_CALIFORNIA_ROLL_SLICE,true);
-//        TRAVA_CONGEE = registerWithTab("trava_congee",()-> new ConsumableItem(bowlFoodItem(ImmortalersDelightFoodProperties.TRAVA_CONGEE),true));
-//        TRAVA_BAO = foodItem("trava_bao",ImmortalersDelightFoodProperties.TRAVA_BAO,true);
-//        TRAVARICE_TEA = registerWithTab("travarice_tea",TravariceTeaItem::new);
-//
-//        ICE_PIZZA = block(ImmortalersDelightBlocks.ICE_PIZZA);
-//        ICE_PIZZA_SLICE = foodItem("ice_pizza_slice",ImmortalersDelightFoodProperties.ICE_PIZZA);
-//
-//        SNIFFER_TRAVA_ZONGZI = foodItem("sniffer_trava_zongzi",ImmortalersDelightFoodProperties.SNIFFER_TRAVA_ZONGZI,true);
-//
-//        TRAVA_RICE_FLOUR = registerWithTab("trava_rice_flour",()-> new Item(basicItem()));
 
 
         /*耀石胡桃系列物品*/
@@ -2434,7 +2389,6 @@ public class ImmortalersDelightItems {
 
     public static RegistryObject<Item> registerWithTab(String name, Supplier<Item> supplier) {
         RegistryObject<Item> item = REGISTER.register(name, supplier);
-//        CREATIVE_TAB_ITEMS.add(item);
         return item;
     }
 

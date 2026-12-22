@@ -1,10 +1,6 @@
 package com.renyigesai.immortalers_delight.init;
 
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
-import net.minecraft.world.level.block.state.properties.BlockSetType;
 import static net.minecraft.world.level.block.state.properties.WoodType.register;
 
 public class ImmortalersDelightWoodType {

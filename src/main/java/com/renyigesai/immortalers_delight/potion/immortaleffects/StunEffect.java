@@ -2,7 +2,6 @@ package com.renyigesai.immortalers_delight.potion.immortaleffects;
 
 import com.renyigesai.immortalers_delight.Config;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightParticleTypes;
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightParticles;
 import com.renyigesai.immortalers_delight.item.food.InebriatedToxicFoodItem;
 import com.renyigesai.immortalers_delight.message.ImmortalersEffectMessage;
 import com.renyigesai.immortalers_delight.network.ImmortalersNetwork;
@@ -12,8 +11,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
-import net.minecraft.world.entity.monster.warden.AngerLevel;
-import net.minecraft.world.entity.monster.warden.Warden;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemCooldowns;
 import net.minecraft.world.item.ItemStack;
@@ -21,21 +18,14 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.fml.common.Mod;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightMobEffect;
 import com.renyigesai.immortalers_delight.util.datautil.EffectData;
-import com.renyigesai.immortalers_delight.util.datautil.datasaveloadhelper.ExitTimeSaveLoadHelper;
-import com.renyigesai.immortalers_delight.util.task.ScheduledExecuteTask;
 import com.renyigesai.immortalers_delight.util.task.TimekeepingTask;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.event.entity.living.LivingEvent;
-import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.network.PacketDistributor;
-import vectorwing.farmersdelight.common.utility.TextUtils;
 
 import javax.annotation.Nonnull;
 import java.util.*;
@@ -102,7 +92,6 @@ public class StunEffect {
      * @param entity
      */
     private static void onImmortalEffectRemove (LivingEntity entity) {
-        //UUID uuid = entity.getUUID();
         if (entity instanceof ServerPlayer serverPlayer) {
             // 通知客户端眩晕已结束，清零HUD
             ImmortalersNetwork.getChannel().send(

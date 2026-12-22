@@ -23,7 +23,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
@@ -32,7 +31,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.common.IPlantable;
-import vectorwing.farmersdelight.common.registry.ModSounds;
 
 import java.util.List;
 
@@ -104,14 +102,6 @@ public class LeisambooStalkBlock extends Block implements IPlantable,SimpleWater
             }
             if (ForgeHooks.onCropsGrowPre(level, pos, state, randomSource.nextInt(3) == 0)) {
                 /*最大高度小于3时尝试向上生长一次*/
-//                if (i < 2){
-//                    level.setBlockAndUpdate(pos.above(), this.defaultBlockState().setValue(IS_LEAVES,true));
-//                    level.setBlock(pos,state.setValue(IS_LEAVES,false),3);
-//                    ForgeHooks.onCropsGrowPost(level, pos.above(), this.defaultBlockState());
-//                }
-//                if (i == 2){
-//                    level.setBlock(pos,state.setValue(IS_TEA,true),3);
-//                }
                 growBamboo(state,level,pos,i);
             }
         }

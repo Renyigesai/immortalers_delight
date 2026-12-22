@@ -3,18 +3,13 @@ package com.renyigesai.immortalers_delight.item.food.obsidian_walnut;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.client.particle.IntParticleOption;
 import com.renyigesai.immortalers_delight.client.particle.ScreenLayerParticleOption;
-import com.renyigesai.immortalers_delight.client.particle.ShockWaveParticleOption;
 import com.renyigesai.immortalers_delight.entities.projectile.BlazingObsidianWalnutThrowingEntity;
-import com.renyigesai.immortalers_delight.entities.projectile.ToxicGasGrenadeEntity;
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightMobEffect;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightParticleTypes;
 import com.renyigesai.immortalers_delight.init.ImmortalersTrigger;
-import com.renyigesai.immortalers_delight.potion.BaseMobEffect;
 import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -25,17 +20,13 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageSources;
-import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -160,7 +151,6 @@ public class BlazingObsidianWalnutItem extends Item {
     public static void spawnLayerParticle(Level level, double x, double y, double z, int custom, int type) {
         if (level == null) return;
         if (type == 0) {
-//                ParticleOptions particleOption = ImmortalersDelightParticleTypes.INFERNAL_FORGING_SCREEN_LAYER.get();
             ScreenLayerParticleOption particleOption = new ScreenLayerParticleOption(custom);
             if (level instanceof ServerLevel serverLevel && !serverLevel.isClientSide()) {
                 int j = serverLevel.sendParticles(
@@ -384,23 +374,6 @@ public class BlazingObsidianWalnutItem extends Item {
         tooltip.add(textEmpty0.withStyle(ChatFormatting.GRAY));
         tooltip.add(textEmpty1.withStyle(ChatFormatting.YELLOW));
         tooltip.add(textEmpty2.withStyle(ChatFormatting.YELLOW));
-
-//        ChatFormatting.BLACK;
-//        ChatFormatting.DARK_BLUE;
-//        ChatFormatting.DARK_GREEN;
-//        ChatFormatting.DARK_AQUA;
-//        ChatFormatting.DARK_RED;
-//        ChatFormatting.DARK_PURPLE;
-//        ChatFormatting.GOLD;
-//        ChatFormatting.GRAY;
-//        ChatFormatting.DARK_GRAY;
-//        ChatFormatting.BLUE;
-//        ChatFormatting.GREEN;
-//        ChatFormatting.AQUA;
-//        ChatFormatting.RED;
-//        ChatFormatting.LIGHT_PURPLE;
-//        ChatFormatting.YELLOW;
-//        ChatFormatting.WHITE;
 
         CompoundTag tag = stack.getOrCreateTag();
         if (tag.contains(TAG_PERSISTENT)) {

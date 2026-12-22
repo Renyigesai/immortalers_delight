@@ -50,9 +50,6 @@ public class FireColumnAttackAction extends SoulInfuserAttackAction{
 
         if (level.isClientSide()) return;
         //第一段攻击：球状散射火球
-//        if (isDangerous() && actionTime == 2) {
-//            shootOmniSoulFireballBurst(level,pos.above(2).getCenter(), attackHelper.toolEntity, attackHelper.getDestroyTarget());
-//        }
         if (actionTime >= 32) {
 
             LivingEntity target = this.attackHelper.getDestroyTarget();

@@ -36,13 +36,6 @@ public class KiBlastEntity extends ThrowableItemProjectile {
     // 使用SynchedEntityData实现服务端与客户端的数据同步，序列化类型为布尔值
     private static final EntityDataAccessor<Boolean> DATA_DANGEROUS = SynchedEntityData.defineId(KiBlastEntity.class, EntityDataSerializers.BOOLEAN);
 
-//    public KiBlastEntity(EntityType<? extends KiBlastEntity> pEntityType, Level pLevel) {
-//        super(pEntityType, pLevel);
-//    }
-//    public KiBlastEntity(Level pLevel, LivingEntity pShooter, double pOffsetX, double pOffsetY, double pOffsetZ) {
-//        super(ImmortalersDelightEntities.KI_BLAST.get(), pShooter, pOffsetX, pOffsetY, pOffsetZ, pLevel);
-//    }
-
     public KiBlastEntity(EntityType<? extends ThrowableItemProjectile> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
     }

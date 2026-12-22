@@ -109,7 +109,6 @@ public class LivingDamageUtil {
     }
     public static boolean hurtEntity(LivingEntity hurtOne, DamageSource source, float pDamage) {
         float damage = pDamage;
-        //if (!net.minecraftforge.common.ForgeHooks.onLivingAttack(hurtOne, source, damage)) return false;
         if (hurtOne.level().isClientSide) {
             return false;
         } else if (hurtOne.isDeadOrDying()) {
@@ -238,8 +237,6 @@ public class LivingDamageUtil {
         if (!hurtOne.isInvulnerableTo(pDamageSource)) {
             pDamageAmount = net.minecraftforge.common.ForgeHooks.onLivingHurt(hurtOne, pDamageSource, pDamageAmount);
             if (pDamageAmount <= 0) return;
-            //pDamageAmount = hurtOne.getDamageAfterArmorAbsorb(pDamageSource, pDamageAmount);
-            //pDamageAmount = hurtOne.getDamageAfterMagicAbsorb(pDamageSource, pDamageAmount);
             float f1 = Math.max(pDamageAmount - hurtOne.getAbsorptionAmount(), 0.0F);
             hurtOne.setAbsorptionAmount(hurtOne.getAbsorptionAmount() - (pDamageAmount - f1));
             float f = pDamageAmount - f1;
@@ -258,9 +255,6 @@ public class LivingDamageUtil {
                 hurtOne.setAbsorptionAmount(hurtOne.getAbsorptionAmount() - f1);
                 hurtOne.gameEvent(GameEvent.ENTITY_DAMAGE);
             }
-//            Map map = new HashMap<>();
-//            if (map.containsKey())
-//            hurtOne.getPersistentData().contains("isFearFire");
         }
     }
 
@@ -357,47 +351,5 @@ public class LivingDamageUtil {
         BASE_ATTACK_DAMAGE_UUID = damageUuid;
         BASE_ATTACK_SPEED_UUID  = speedUuid;
     }
-//    // 缓存Method对象，避免每次反射获取，提升性能
-//    private static Method ACTUALLY_HURT_METHOD;
-//
-//    // 静态代码块初始化Method（仅执行一次）
-//    static {
-//        try {
-//            // 获取actuallyHurt方法（参数：DamageSource + float）
-//            ACTUALLY_HURT_METHOD = LivingEntity.class.getDeclaredMethod(
-//                    "actuallyHurt",
-//                    DamageSource.class,
-//                    float.class
-//            );
-//            // 突破protected访问限制
-//            ACTUALLY_HURT_METHOD.setAccessible(true);
-//        } catch (NoSuchMethodException e) {
-//            // 打印异常并抛出运行时异常，方便调试
-//            e.printStackTrace();
-//            throw new RuntimeException("无法找到LivingEntity的actuallyHurt方法", e);
-//        }
-//    }
-//
-//    /**
-//     * 安全调用actuallyHurt方法
-//     * @param entity 目标实体（如玩家、僵尸等LivingEntity子类）
-//     * @param damageSource 伤害源（如GENERIC、FALL、ATTACK等）
-//     * @param damageAmount 伤害值（浮点型，如5.0F表示5点伤害）
-//     */
-//    public static void callActuallyHurt(LivingEntity entity, DamageSource damageSource, float damageAmount) {
-//        if (entity == null || damageSource == null) {
-//            throw new IllegalArgumentException("实体或伤害源不能为null");
-//        }
-//
-//        try {
-//            // 调用方法：第一个参数是实体实例，后续是方法参数
-//            ACTUALLY_HURT_METHOD.invoke(entity, damageSource, damageAmount);
-//        } catch (IllegalAccessException e) {
-//            throw new RuntimeException("无法访问actuallyHurt方法", e);
-//        } catch (InvocationTargetException e) {
-//            // 捕获方法内部抛出的异常（如实体已死亡等）
-//            throw new RuntimeException("调用actuallyHurt时方法内部出错", e.getTargetException());
-//        }
-//    }
 
 }

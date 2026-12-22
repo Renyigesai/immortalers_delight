@@ -53,17 +53,6 @@ public class ReflectionUtil {
      * @param coralBlock CoralBlock实例
      * @param newDeadBlock 新的死亡态方块
      */
-//    public static void setCoralDeadBlock(CoralBlock coralBlock, Block newDeadBlock) {
-//        if (CORAL_DEAD_BLOCK_FIELD == null) {
-//            return;
-//        }
-//        try {
-//            // 3. 修改私有字段的值
-//            CORAL_DEAD_BLOCK_FIELD.set(coralBlock, newDeadBlock);
-//        } catch (IllegalAccessException e) {
-//            e.printStackTrace();
-//        }
-//    }
     //===========================用于访问珊瑚扇方块的私有字段deadBlock============================//
     // 缓存反射获取的Field对象（避免重复反射，提升性能）
     private static Field CORAL_PLANT_DEAD_BLOCK_FIELD;
@@ -99,23 +88,6 @@ public class ReflectionUtil {
             return null;
         }
     }
-
-    /**
-     * （未启用）修改CoralPlantBlock的deadBlock字段值
-     * @param coralBlock CoralBlock实例
-     * @param newDeadBlock 新的死亡态方块
-     */
-//    public static void setCoralDeadBlock(CoralBlock coralBlock, Block newDeadBlock) {
-//        if (CORAL_DEAD_BLOCK_FIELD == null) {
-//            return;
-//        }
-//        try {
-//            // 3. 修改私有字段的值
-//            CORAL_DEAD_BLOCK_FIELD.set(coralBlock, newDeadBlock);
-//        } catch (IllegalAccessException e) {
-//            e.printStackTrace();
-//        }
-//    }
 
     //===========================用于访问第二种珊瑚扇方块的私有字段deadBlock============================//
     // 缓存反射获取的Field对象（避免重复反射，提升性能）

@@ -2,7 +2,6 @@ package com.renyigesai.immortalers_delight.util.datautil.worlddata;
 
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.util.datautil.datastorage.DifficultyDataStorage;
-import com.renyigesai.immortalers_delight.util.datautil.datastorage.ExitTimeDataStorage;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;

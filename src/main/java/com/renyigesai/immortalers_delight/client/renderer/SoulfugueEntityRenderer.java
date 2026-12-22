@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
-import com.renyigesai.immortalers_delight.client.model.EphemoceraModel;
 import com.renyigesai.immortalers_delight.client.model.SoulfugueModel;
 import com.renyigesai.immortalers_delight.client.model_layers.SoulfugueEntityLayer;
 import com.renyigesai.immortalers_delight.entities.living.SoulfugueEntity;
@@ -15,11 +14,9 @@ import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.monster.Phantom;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
@@ -48,7 +45,6 @@ public class SoulfugueEntityRenderer extends MobRenderer<SoulfugueEntity, Soulfu
         float f = Mth.sqrt(pX * pX + pZ * pZ);
         float f1 = Mth.sqrt(pX * pX + pY * pY + pZ * pZ);
         pPoseStack.pushPose();
-//        pPoseStack.translate(0.0F, 2.0F, 0.0F);
         pPoseStack.mulPose(Axis.YP.rotation((float)(-Math.atan2((double)pZ, (double)pX)) - ((float)Math.PI / 2F)));
         pPoseStack.mulPose(Axis.XP.rotation((float)(-Math.atan2((double)f, (double)pY)) - ((float)Math.PI / 2F)));
         VertexConsumer vertexconsumer = pBuffer.getBuffer(BEAM);
@@ -93,7 +89,6 @@ public class SoulfugueEntityRenderer extends MobRenderer<SoulfugueEntity, Soulfu
         int i = -1;
         float f = 1.0F + 0.15F * (float)i;
         pPoseStack.scale(f, f, f);
-//        pPoseStack.translate(0.0F, 1.3125F, 0.1875F);
     }
 
     protected void setupRotations(SoulfugueEntity pEntityLiving, PoseStack pPoseStack, float pAgeInTicks, float pRotationYaw, float pPartialTicks) {

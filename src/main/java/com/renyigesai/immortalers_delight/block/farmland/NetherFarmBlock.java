@@ -16,8 +16,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraft.world.level.material.LavaFluid;
-import net.minecraftforge.common.Tags;
 
 import javax.annotation.Nullable;
 
@@ -88,7 +86,6 @@ public class NetherFarmBlock extends FarmBlock {
 
     //湿润耕地（使用岩浆让耕地润湿）
     private static boolean isNearLava(LevelReader pLevel, BlockPos pPos) {
-        //BlockState state = pLevel.getBlockState(pPos);
         for(BlockPos blockpos : BlockPos.betweenClosed(pPos.offset(-4, 0, -4), pPos.offset(4, 1, 4))) {
             if (pLevel.getFluidState(blockpos).is(Fluids.LAVA)) {
                 return true;

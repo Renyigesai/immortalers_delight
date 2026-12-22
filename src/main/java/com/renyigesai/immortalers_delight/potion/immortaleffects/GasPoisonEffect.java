@@ -149,9 +149,6 @@ public class GasPoisonEffect {
         这是能解不能续的实现，其原理为如果断Effect则解除Buff状态
         由于Task本身就是为了独立的持续时间而生，所以默认就是不能续的，只需要写一个解buff就好
          */
-//        if (!entity.hasEffect(ImmortalersDelightMobEffect.GAS_POISON.get())) {
-//            removeImmortalEffect(entity);
-//        }
         /*
         这是能续不能解的实现，其原理为如果Map内的实体没有对应Effect则一直给他补充Effect，使不能解除
         而如果有，则会在Effect和Buff状态的持续时间取其大来更新Map的记录，使续药水效果可以作用于Buff状态
@@ -232,7 +229,6 @@ public class GasPoisonEffect {
             pausing = false;
             return;
         }
-        //entityHasEffect = new ConcurrentHashMap<>();
             /*
             遍历存盘的Map，将存盘的Map数据同步到新Map
              */

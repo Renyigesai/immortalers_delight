@@ -1,7 +1,6 @@
 package com.renyigesai.immortalers_delight.entities.living;
 
 import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
-import com.sun.jna.platform.win32.OaIdl;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -22,7 +21,6 @@ import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -172,25 +170,6 @@ public class SoulfugueEntity extends FlyingMob implements Enemy {
         }
 
     }
-
-//    @Override
-//    public void aiStep() {
-//        super.aiStep();
-//
-//        // 根据速度矢量同步俯仰角与偏航角
-//        Vec3 motion = this.getDeltaMovement();
-//        if (motion.lengthSqr() > 0.01D) {
-//            double hLength = motion.horizontalDistance();
-//            this.setYRot((float) (Math.atan2(motion.z, motion.x) * (180.0D / Math.PI)) - 90.0F);
-//            this.setXRot((float) (-(Math.atan2(motion.y, hLength) * (180.0D / Math.PI))));
-//            this.yBodyRot = this.getYRot();
-//        }
-//
-//        // 客户端灵魂粒子拖尾
-//        if (this.level().isClientSide && this.tickCount % 2 == 0) {
-//            this.level().addParticle(ParticleTypes.SOUL_FIRE_FLAME, this.getRandomX(0.4D), this.getRandomY(), this.getRandomZ(0.4D), 0, 0, 0);
-//        }
-//    }
 
     public boolean hasLineOfSight(@NotNull Entity pEntity) {
         return this.canInWall && super.hasLineOfSight(pEntity);
@@ -383,7 +362,6 @@ public class SoulfugueEntity extends FlyingMob implements Enemy {
 
             double distToAnchor = this.mob.position().distanceToSqr(returnAnchor);
             if (distToAnchor < 12.0D || this.phaseTicks > 375) {
-//                this.phase = AttackPhase.ASCENDING;
                 this.mob.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY));
                 if (this.mob.getOwner() != null && this.mob.getOwner().isAlive()) {
                     if (DifficultyModeUtil.isPowerBattleMode()) this.mob.getOwner().setHealth(this.mob.getOwner().getHealth() + this.mob.getOwner().getMaxHealth() * 0.03f);

@@ -1,15 +1,12 @@
 package com.renyigesai.immortalers_delight.entities.projectile;
 
-
 import com.renyigesai.immortalers_delight.client.particle.IntParticleOption;
-import com.renyigesai.immortalers_delight.entities.living.FireMonolithEntity;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightEntities;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightParticleTypes;
 import com.renyigesai.immortalers_delight.potion.immortaleffects.StunEffect;
 import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -115,91 +112,6 @@ public class SoulFireBombEntity extends AbstractHurtingProjectile {
     }
 
 
-//
-//    @Override
-//    public void tick() {
-//        // 交由原版处理基础位移和网络姿态推算
-//        super.tick();
-//
-//        //阶段零：已经爆炸
-//        boolean flag = this.isBoom(); // 当前是否处于引爆状态
-//        if (flag) {
-//            //爆炸后，不再移动，静待删除
-//            this.setDeltaMovement(0,0,0);
-//            this.setPos(new Vec3(this.xOld,this.yOld,this.zOld));
-//            if (this.level().isClientSide) {
-//                //客户端行为，生成特效
-//                if (!this.hasBoomed) {
-//                    System.out.println("预备渲染爆炸中粒子");
-//                    spawnShriekParticle();
-//                    //记录已经生成特效，避免重复生成
-//                    this.hasBoomed = true;
-//                }
-//                System.out.println("预备渲染爆炸后粒子");
-//                spawnBoomParticle();
-//            } else {
-//                if (this.tickCount > this.explosionTime + 20) { // 发射后飞行超时销毁
-//                    this.discard();
-//                }
-//            }
-//
-//
-//        }
-//
-//        // 阶段一：散射与悬停阶段 (0 ~ 15 tick)
-//        if (this.tickCount < getLaunchTick()) {
-//            // 施加强空气阻力，让散射迅速停滞在半空（浮游状态）
-//            this.setDeltaMovement(Vec3.ZERO);
-//            this.setPos(new Vec3(this.xOld,this.yOld,this.zOld));
-//            if (this.tickCount + 20 > getLaunchTick() && this.getBeamTarget() == null) {
-//                prepareLaunch();
-//            }
-//
-//            // 悬停聚能粒子效果（客户端渲染）
-//            if (this.level().isClientSide) {
-//                double dx = this.random.nextDouble() - 0.5D;
-//                double dy = this.random.nextDouble() - 0.5D;
-//                double dz = this.random.nextDouble() - 0.5D;
-//                this.level().addParticle(ParticleTypes.SOUL_FIRE_FLAME,
-//                        this.getX() + dx, this.getY() + dy, this.getZ() + dz,
-//                        dx * 0.05D,
-//                        dy * 0.05D,
-//                        dz * 0.05D);
-//                //渲染预警圈粒子
-//                if (this.tickCount + 20 > getLaunchTick()) {
-//                    if (this.getBeamTarget() != null) {
-//                        System.out.println("预备渲染预警圈粒子");
-//                        BlockPos pos = checkTargetBlock(this.getBeamTarget());
-//                        if (pos != null) spawnWarmingParticle(pos);
-//                    }
-//                }
-//            }
-//            return;
-//        }
-//
-//        // 阶段二：冲刺爆发点（第 16 tick 执行唯一一次定点发射）
-//        if (!this.level().isClientSide && this.launching()) {
-//            this.launchTowardsTarget();
-//        }
-//
-//        // 阶段三：飞行阶段超时与粒子
-//        if (!this.level().isClientSide) {
-//            if (this.tickCount > 120) { // 发射后飞行超时销毁
-//                this.discard();
-//            }
-//        } else {
-//            if (this.level().isClientSide) {
-//                double dx = this.random.nextDouble() - 0.5D;
-//                double dy = this.random.nextDouble() - 0.5D;
-//                double dz = this.random.nextDouble() - 0.5D;
-//                this.level().addParticle(ParticleTypes.SOUL_FIRE_FLAME,
-//                        this.getX() + dx, this.getY() + dy, this.getZ() + dz,
-//                        dx * 0.05D,
-//                        dy * 0.05D,
-//                        dz * 0.05D);
-//            }
-//        }
-//    }
 @Override
 public void tick() {
     // 如果已经处于爆炸后停留阶段，直接接管逻辑，不再执行飞行碰撞与位移
@@ -242,7 +154,6 @@ public void tick() {
 
             // 最后 1 秒渲染预警圈
             if (this.tickCount + 20 >= getLaunchTick() && this.getBeamTarget() != null) {
-//                BlockPos pos = checkTargetBlock(this.getBeamTarget());
                 BlockPos pos = this.getBeamTarget();
                 if (pos != null) {
                     spawnWarmingParticle(pos);
@@ -323,9 +234,6 @@ public void tick() {
         // 判断是否击中方块
         if (hitResult.getType() == HitResult.Type.BLOCK) {
             BlockPos hitPos = hitResult.getBlockPos();       // 被击中方块的坐标
-//            Direction hitFace = hitResult.getDirection();    // 被击中的方块表面朝向
-//            Vec3 exactHitLocation = hitResult.getLocation(); // 射线与碰撞箱交点的精确三维坐标
-//            BlockState state = mob.level().getBlockState(hitPos);
             return hitPos;
         }
         return null;
@@ -334,7 +242,6 @@ public void tick() {
     private void spawnShriekParticle() {
         IntParticleOption particleOption = new IntParticleOption(ImmortalersDelightParticleTypes.SOUL_SHOCK_WAVE.get(),2);
         if (this.level().isClientSide()) {
-            //System.out.println("生成冲击波粒子");
             this.level().addAlwaysVisibleParticle(particleOption, this.getX(),this.getY() + 0.35, this.getZ(), 0.0D, 0.0D, 0.0D);
 
             ParticleOptions particleoptions = ImmortalersDelightParticleTypes.SOUL_EXPLOSION.get();
@@ -444,38 +351,6 @@ public void tick() {
         }
     }
 
-//    private void spawnWarmingParticle(BlockPos center) {
-//        float range = 3.0f;
-//        int a = (int) (range * 2);
-//        ParticleOptions particleoptions = ParticleTypes.SOUL_FIRE_FLAME;
-//        int i; // 粒子数量
-//        float f1; // 粒子生成范围半径
-//
-//        i = 360 / 18;//粒子数量与等待时间成反比
-//        f1 = range; // 生成范围等于效果云半径
-//
-//        // 生成粒子
-//        for(int j = 0; j < i; ++j) {
-//            // 随机计算粒子在圆上的位置（极坐标转直角坐标）
-//            float lastAngle = (float) (this.tickCount % 18) / 18;
-//            float f2 = (((float)j / (18 * i)) + lastAngle) * ((float)Math.PI * 2F); // 旋转角度
-//            float f3 = f1 * 2; // 固定距离
-//            double d0 = center.getX() + 0.5 + (double)(Mth.cos(f2) * f3); // X坐标
-//            double d2 = center.getY() + 0.1 ; // Y坐标
-//            double d4 = center.getZ() + 0.5 + (double)(Mth.sin(f2) * f3); // Z坐标
-//
-//            // 粒子运动速度（根据粒子类型和状态调整）
-//            double d5, d6, d7;
-//            // 无速度
-//            d5 = 0.0D;
-//            d6 = 0.0D;
-//            d7 = 0.0D;
-//
-//            // 向世界添加粒子（始终可见）
-//            this.level().addAlwaysVisibleParticle(particleoptions, d0, d2, d4, d5, d6, d7);
-//        }
-//    }
-
     private boolean prepareLaunch() {
         // 目标恢复
         if (this.target == null && this.targetUUID != null && this.level() instanceof ServerLevel serverLevel) {
@@ -492,26 +367,6 @@ public void tick() {
     /**
      * 仅在第 16 tick 执行一次：瞄准并锁定方向冲刺
      */
-//    private void launchTowardsTarget() {
-//
-//        Vec3 launchDir;
-//        if (this.getBeamTarget() != null) {
-//            Vec3 aimPos = this.getBeamTarget().getCenter();
-//            launchDir = aimPos.subtract(new Vec3(this.getX(),this.getEyeY(),this.getZ())).normalize();
-//        } else {
-//            // 目标已死亡或无目标，顺着当前面朝方向射出
-//            launchDir = this.getLookAngle().normalize();
-//        }
-//
-//        // 赋予高初速度冲刺爆发（1.6 格/刻）
-//        double boltSpeed = 0.3D;
-//        this.setDeltaMovement(launchDir.scale(boltSpeed));
-//        this.hasImpulse = true; // 强制触发服务端向客户端下发速度同步包
-//
-//        // 播放破空音效提示玩家规避
-//        this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
-//                SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 1.0F, 1.6F);
-//    }
     private void launchTowardsTarget() {
         Vec3 aimPos;
         if (this.getBeamTarget() != null) {
@@ -590,48 +445,6 @@ public void tick() {
     }
 
 
-//    /**
-//     * 当投射物命中实体时的处理逻辑（原版重写方法）
-//     * 负责处理对命中实体的伤害、凋零效果附加，以及对发射者的回血反馈
-//     * @param pResult 实体命中结果（包含被命中的实体等信息）
-//     */
-//    protected void onHitEntity(EntityHitResult pResult) {
-//        // 调用父类的实体命中处理逻辑（基础的投射物命中逻辑）
-//        super.onHitEntity(pResult);
-//
-//        // 仅在服务端执行逻辑（避免客户端与服务端数据不一致）
-//        if (!this.level().isClientSide) {
-//            checkDamage();
-//            Entity hitEntity = pResult.getEntity(); // 获取被命中的实体
-//            this.Boom(hitEntity);
-//            this.explosionTime = this.tickCount;
-//        }
-//    }
-//
-//    /**
-//     * 当投射物命中方块时的处理逻辑（原版重写方法）
-//     * 凋灵头颅命中后会触发爆炸，随后销毁自身
-//     * @param pResult 命中结果（包含命中类型、坐标等信息）
-//     */
-//    protected void onHitBlock(BlockHitResult pResult) {
-//        // 调用父类的通用命中处理逻辑
-//        super.onHitBlock(pResult);
-//
-//        if (!this.level().isClientSide) {
-//            checkDamage();
-//            this.Boom(null);
-//            this.explosionTime = this.tickCount;
-//        }
-//
-//        // 仅在服务端执行爆炸逻辑（客户端仅做渲染反馈）
-////        if (!this.level().isClientSide) {
-////            // 在头颅当前位置触发爆炸，爆炸威力1.0F，不破坏方块（根据isDangerous修正），爆炸交互类型为生物
-////            this.level().explode(this, this.getX(), this.getY(), this.getZ(), 1.0F, false, Level.ExplosionInteraction.MOB);
-////            // 销毁该凋灵头颅实体，从世界中移除
-////            this.discard();
-////        }
-//    }
-
 
     protected void Boom(@Nullable Entity hitEntity) {
         if (!this.level().isClientSide()) {
@@ -660,8 +473,6 @@ public void tick() {
                     }
                 }
             }
-            //System.out.println("看看伤害:" + getDamage());
-            //System.out.println("现在在造成伤害，当前lifeTicks：" + animationTicks + ",这里是客户端吗？" + this.level().isClientSide);
         }
     }
 
@@ -799,175 +610,3 @@ public void tick() {
 
 }
 
-
-//    public SoulFireballEntity(double pX, double pY, double pZ, double pOffsetX, double pOffsetY, double pOffsetZ, Level pLevel) {
-//        super(ImmortalersDelightEntities.SOUL_FIREBALL.get(), pX,pY,pZ,pOffsetX,pOffsetY,pOffsetZ,pLevel);
-//    }
-
-//    @Override
-//    protected void onHitEntity(EntityHitResult result) {
-//        super.onHitEntity(result);
-//
-//        if (!this.level().isClientSide) {
-//            Entity hitEntity = result.getEntity();
-//            Entity owner = this.getOwner();
-//
-//            float damage = 8.0F;
-//            if (owner instanceof LivingEntity livingOwner) {
-//                if (livingOwner.getAttribute(Attributes.ATTACK_DAMAGE) != null) {
-//                    damage = (float) livingOwner.getAttributeValue(Attributes.ATTACK_DAMAGE) * 1.3F;
-//                }
-//            }
-//
-//            boolean hurtSuccess = hitEntity.hurt(this.damageSources().explosion(this, owner), damage);
-//
-//            if (hurtSuccess && hitEntity instanceof LivingEntity livingHit) {
-//                int stunDuration = DifficultyModeUtil.isPowerBattleMode() ? 40 : 15;
-//                double knockbackResist = livingHit.getAttribute(Attributes.KNOCKBACK_RESISTANCE) != null ?
-//                        livingHit.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE) : 0;
-//                stunDuration *= (1.0 - knockbackResist);
-//                if (stunDuration > 0) {
-//                    StunEffect.applyImmortalEffect(livingHit, stunDuration, 0);
-//                }
-//            }
-//
-//            this.triggerExplosion();
-//        }
-//    }
-//
-//    @Override
-//    protected void onHitBlock(BlockHitResult result) {
-//        super.onHitBlock(result);
-//        if (!this.level().isClientSide) {
-//            this.triggerExplosion();
-//        }
-//    }
-//
-//    private void triggerExplosion() {
-//        this.level().explode(this, this.getX(), this.getY(), this.getZ(), 1.0F, false, Level.ExplosionInteraction.NONE);
-//        this.discard();
-//    }
-//
-//    @Override
-//    public void addAdditionalSaveData(CompoundTag tag) {
-//        super.addAdditionalSaveData(tag);
-//        tag.putBoolean("Launched", this.launched);
-//        if (this.target != null) {
-//            tag.putUUID("Target", this.target.getUUID());
-//        }
-//    }
-//
-//    @Override
-//    public void readAdditionalSaveData(CompoundTag tag) {
-//        super.readAdditionalSaveData(tag);
-//        this.launched = tag.getBoolean("Launched");
-//        if (tag.hasUUID("Target")) {
-//            this.targetUUID = tag.getUUID("Target");
-//        }
-//    }
-//
-//    @Override
-//    public Packet<ClientGamePacketListener> getAddEntityPacket() {
-//        return NetworkHooks.getEntitySpawningPacket(this);
-//    }
-//
-//    @Override
-//    protected ItemStack getPickupItem() {
-//        return new ItemStack(Items.AIR);
-//    }
-//    @Override
-//    protected @NotNull ParticleOptions getTrailParticle() {return ParticleTypes.GLOW_SQUID_INK;}
-//
-//    protected float getInertia() {
-//        return 0.96F;
-//    }
-//
-//    public boolean isOnFire() {
-//        return false;
-//    }
-//
-//    public float getBlockExplosionResistance(Explosion pExplosion, BlockGetter pLevel, BlockPos pPos, BlockState pBlockState, FluidState pFluidState, float pExplosionPower) {
-//        return this.isDangerous() && pBlockState.canEntityDestroy(pLevel, pPos, this) ? pExplosionPower : 50.0f;
-//    }
-//
-//    protected void onHitEntity(EntityHitResult pResult) {
-//        // 调用父类的实体命中处理逻辑（基础的投射物命中逻辑）
-//        super.onHitEntity(pResult);
-//
-//        // 仅在服务端执行逻辑（避免客户端与服务端数据不一致）
-//        if (!this.level().isClientSide) {
-//            Entity hitEntity = pResult.getEntity(); // 获取被命中的实体
-//            Entity ownerEntity = this.getOwner(); // 获取投射物的发射者（凋灵BOSS）
-//            boolean isHurtSuccess; // 标记是否成功对命中实体造成伤害
-//
-//            // 分支1：发射者是活体实体
-//            if (ownerEntity instanceof LivingEntity livingOwner) {
-//                // 对被命中实体造成攻击力130%的伤害，伤害值至少为8.0F
-//                float damage = livingOwner.getAttribute(Attributes.ATTACK_DAMAGE) != null ? (float) livingOwner.getAttributeValue(Attributes.ATTACK_DAMAGE) : 5.0f;
-//                damage = Math.max(damage, 5.0f) * 1.3f;
-//                if (isDangerous()) damage *= 1.7F;
-//                isHurtSuccess = hitEntity.hurt(this.damageSources().explosion(this, livingOwner), damage);
-//
-//                // 若伤害成功触发
-//                if (isHurtSuccess) {
-//                    // 若被命中实体仍存活，执行附魔相关的附加伤害效果（如火焰、锋利等）
-//                    if (hitEntity.isAlive()) {
-//                        this.doEnchantDamageEffects(livingOwner, hitEntity);
-//                    }
-//                }
-//            }
-//            // 分支2：发射者不是活体实体（特殊场景），造成5.0F的魔法伤害
-//            else {
-//                isHurtSuccess = hitEntity.hurt(this.damageSources().magic(), 8.0F);
-//            }
-//
-//            // 若伤害成功，且被命中实体是活体实体，附加眩晕效果
-//            if (isHurtSuccess && hitEntity instanceof LivingEntity livingHitEntity) {
-//                int duration = DifficultyModeUtil.isPowerBattleMode() ? 40 : 10;
-//                double knockbackResistance = livingHitEntity.getAttribute(Attributes.KNOCKBACK_RESISTANCE) != null ? livingHitEntity.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE) : 0;
-//                duration *= 1 - knockbackResistance;
-//                if (duration > 0) {
-//                    StunEffect.applyImmortalEffect(livingHitEntity, duration, 0);
-//                }
-//            }
-//        }
-//    }
-//
-//    protected void onHit(HitResult pResult) {
-//        // 调用父类的通用命中处理逻辑
-//        super.onHit(pResult);
-//
-//        // 仅在服务端执行爆炸逻辑（客户端仅做渲染反馈）
-//        if (!this.level().isClientSide) {
-//            // 在头颅当前位置触发爆炸，爆炸威力1.0F，不破坏方块（根据isDangerous修正），爆炸交互类型为生物
-//            this.level().explode(this, this.getX(), this.getY(), this.getZ(), 1.0F, false, Level.ExplosionInteraction.MOB);
-//            // 销毁该凋灵头颅实体，从世界中移除
-//            this.discard();
-//        }
-//    }
-//
-//    public boolean isPickable() {
-//        return false;
-//    }
-//
-//    public boolean hurt(DamageSource pSource, float pAmount) {
-//        return false;
-//    }
-//
-//    protected void defineSynchedData() {
-//        // 初始化同步数据，默认该凋灵头颅为非危险级（false）
-//        this.entityData.define(DATA_DANGEROUS, false);
-//    }
-//
-//    public boolean isDangerous() {
-//        // 从同步实体数据中获取危险级标记
-//        return this.entityData.get(DATA_DANGEROUS);
-//    }
-//
-//    public void setDangerous(boolean pInvulnerable) {
-//        // 向同步实体数据中写入危险级标记，自动同步到客户端
-//        this.entityData.set(DATA_DANGEROUS, pInvulnerable);
-//    }
-//    protected boolean shouldBurn() {
-//        return false;
-//    }

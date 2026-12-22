@@ -1,24 +1,15 @@
 package com.renyigesai.immortalers_delight.fluid;
 
 import com.google.common.collect.ImmutableMap;
-import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightBlocks;
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightMobEffect;
-import com.renyigesai.immortalers_delight.potion.BaseMobEffect;
-import com.renyigesai.immortalers_delight.potion.immortaleffects.DeathlessEffect;
 import com.renyigesai.immortalers_delight.recipe.HotSpringRecipe;
-import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
 import com.renyigesai.immortalers_delight.util.ItemUtils;
-import com.renyigesai.immortalers_delight.util.datautil.datasaveloadhelper.ExitTimeSaveLoadHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.NonNullList;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.SimpleContainer;
@@ -37,17 +28,10 @@ import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.entity.living.LivingDamageEvent;
-import net.minecraftforge.event.level.LevelEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import org.apache.commons.lang3.ObjectUtils;
 import vectorwing.farmersdelight.common.registry.ModParticleTypes;
 import vectorwing.farmersdelight.common.tag.ModTags;
 
@@ -71,7 +55,6 @@ public class HotSpringFluidsBlock extends LiquidBlock {
     }
     @Override
     public void neighborChanged(BlockState pState, Level pLevel, BlockPos pPos, Block pBlock, BlockPos pFromPos, boolean pIsMoving) {
-        //System.out.println("neighborChanged at {" + pPos + "}, fluid state: {" + pLevel.getFluidState(pPos) + "}" );
         if (!this.shouldSpreadLiquid(pLevel,pPos,pState)) {
             pLevel.scheduleTick(pPos, pState.getFluidState().getType(), this.getFluid().getTickDelay(pLevel));
         } else super.neighborChanged(pState, pLevel, pPos, pBlock, pFromPos, pIsMoving);
@@ -270,8 +253,6 @@ public class HotSpringFluidsBlock extends LiquidBlock {
         if (pEntity instanceof LivingEntity living) {
             //沸腾状态下的温泉如灵魂火造成伤害，但对亡灵生物造成治疗效果
             if (!living.getMobType().equals(MobType.UNDEAD) && !living.fireImmune()) {
-//                living.setRemainingFireTicks(pEntity.getRemainingFireTicks() + 1);
-//                if (living.getRemainingFireTicks() == 0) {pEntity.setSecondsOnFire(8);}
                 living.hurt(pLevel.damageSources().inFire(), 2.0f);
             }
             if (living.getMobType().equals(MobType.UNDEAD) && living.tickCount % 25 == 0) living.heal(1.0f);

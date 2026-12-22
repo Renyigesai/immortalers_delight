@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
-import com.renyigesai.immortalers_delight.client.model.projectile.HugeSmokeParticleModel;
 import com.renyigesai.immortalers_delight.client.model.projectile.MoonlightBeamModel;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
@@ -16,8 +15,6 @@ import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -110,9 +107,6 @@ public class MoonlightBeamParticle extends Particle {
     }
 
     protected void doOnTick() {
-//        if (!this.removed) {
-//
-//        }
     }
     private boolean isFirstRender = true;
     /**
@@ -180,18 +174,6 @@ public class MoonlightBeamParticle extends Particle {
      * @return
      */
     public float getQuadSize(float pScaleFactor) {
-//        float f = ((float)this.age + pScaleFactor) / (float)this.lifetime;
-//        if (this.age <= 5) {
-//            float f1 = this.age / 5;
-//            float f2 = this.quadSize * (f1 * f * 10 * this.lifetime / 64);
-//            return f2 > 1f ? 1 : f2;
-//        } else {
-////            if (f > 0.5f) {
-////                f -= 0.5f;
-////                return this.quadSize * (1.3F + f * 0.6f);
-////            } else return this.quadSize * (0.8F + f);
-//            return this.quadSize + 0.5f * Mth.sin((f - 0.05f) * 0.5f * (float)Math.PI);
-//        }
         return this.quadSize;
     }
 
@@ -202,18 +184,6 @@ public class MoonlightBeamParticle extends Particle {
      * @param pPartialTicks
      */
     protected void doOnRender(VertexConsumer pBuffer, Camera pRenderInfo, float pPartialTicks) {
-//        // 计算粒子生命周期进度（0.0到1.0）
-//        float f = ((float)this.age + pPartialTicks) / (float)this.lifetime;
-//
-//        // 根据正弦函数计算透明度（实现淡入淡出效果：0→1→0）
-//        float f1 = 0.05f;
-//        //float f1_layer = f1;
-//
-//        if (f < 0.5f) {
-//            f1 = 1.0f;
-//        } else f1 += (f <= 0.5f ? 0 : 0.3f) + 0.5f * Mth.sin(f * (float)Math.PI);
-//        setAlpha(f1);
-
     }
 
     protected void coreAnim(VertexConsumer pBuffer, Camera pRenderInfo, float pPartialTicks) {

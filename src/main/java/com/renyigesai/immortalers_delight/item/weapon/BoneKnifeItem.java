@@ -3,20 +3,13 @@ package com.renyigesai.immortalers_delight.item.weapon;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
-import com.renyigesai.immortalers_delight.client.model.BoneKnifeBakedModel;
-import com.renyigesai.immortalers_delight.client.model.ItemTESRBakedModel;
-import com.renyigesai.immortalers_delight.client.renderer.special_item.BoneKnifeItemRenderer;
 import com.renyigesai.immortalers_delight.client.renderer.special_item.ItemTESRenderer;
 import com.renyigesai.immortalers_delight.item.ImmortalersKnifeItem;
 import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
 import com.renyigesai.immortalers_delight.util.task.TimekeepingTask;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -28,10 +21,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.jetbrains.annotations.NotNull;
@@ -206,38 +197,4 @@ public class BoneKnifeItem extends ImmortalersKnifeItem {
         }
 
     }
-//
-//    @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD,value = Dist.CLIENT)
-//    public static class ClientEventBus{
-//        @SubscribeEvent
-//        public static void onModelBaked(ModelEvent.ModifyBakingResult event){
-//            // 在这里替换烘焙模型
-//            // 注意，一旦替换BakedModel，ItemRenderer所做的变换将全部失效，所以你需要自己在自定义渲染器中从头处理整套流程
-//            Map<ResourceLocation, BakedModel> modelRegistry = event.getModels();
-//            if (true) {
-//                ModelResourceLocation location = new ModelResourceLocation(BuiltInRegistries.ITEM.getKey(ImmortalersDelightItems.BONE_KNIFE.get()), "inventory");
-//                BakedModel existingModel = modelRegistry.get(location);
-//                if (existingModel == null) {
-//                    throw new RuntimeException("Did not find Obsidian Hidden in registry");
-//                } else if (existingModel instanceof BoneKnifeBakedModel) {
-//                    throw new RuntimeException("Tried to replaceObsidian Hidden twice");
-//                } else {
-//                    BoneKnifeBakedModel obsidianWrenchBakedModel = new BoneKnifeBakedModel(existingModel);
-//                    event.getModels().put(location, obsidianWrenchBakedModel);
-//                }
-//            }
-////            if (true) {
-////                ModelResourceLocation location = new ModelResourceLocation(BuiltInRegistries.ITEM.getKey(ImmortalersDelightItems.JENG_NANU.get()), "inventory");
-////                BakedModel existingModel = modelRegistry.get(location);
-////                if (existingModel == null) {
-////                    throw new RuntimeException("Did not find Obsidian Hidden in registry");
-////                } else if (existingModel instanceof ItemTESRBakedModel) {
-////                    throw new RuntimeException("Tried to replaceObsidian Hidden twice");
-////                } else {
-////                    ItemTESRBakedModel obsidianWrenchBakedModel = new ItemTESRBakedModel(existingModel);
-////                    event.getModels().put(location, obsidianWrenchBakedModel);
-////                }
-////            }
-//        }
-//    }
 }

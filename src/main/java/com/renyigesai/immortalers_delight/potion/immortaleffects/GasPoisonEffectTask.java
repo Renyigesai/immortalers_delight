@@ -1,6 +1,5 @@
 package com.renyigesai.immortalers_delight.potion.immortaleffects;
 
-import com.google.common.collect.ImmutableMap;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightMobEffect;
 import com.renyigesai.immortalers_delight.util.task.ScheduledExecuteTask;
@@ -83,14 +82,6 @@ public class GasPoisonEffectTask extends ScheduledExecuteTask {
         /*
         这里是实现能解的行为，如果对象没有需要的Buff，计划任务将终止
          */
-//        if (!pLivingEntity.hasEffect(THIS_EFFECT) && tick > 1) {
-//            ImmortalersDelightMod.LOGGER.info("这里是计划任务，检测到Buff被解，取消计划任务");
-//            if (pLivingEntity.hasEffect(THIS_EFFECT)) {
-//                pLivingEntity.removeEffect(THIS_EFFECT);
-//            }
-//            this.cancel();
-//            return;
-//        }
         /*
         这里是实现能续的行为，如果Effect的持续时间更长，更新计划任务的持续时间
          */
@@ -173,7 +164,6 @@ public class GasPoisonEffectTask extends ScheduledExecuteTask {
                 pEntity.setHealth(0);
                 pEntity.hurt(pEntity.damageSources().fellOutOfWorld(),pEntity.getMaxHealth() * 2);
                 if (!pEntity.isAlive() || pEntity.isDeadOrDying()) pEntity.die(pEntity.damageSources().fellOutOfWorld());
-                //pEntity.die(pEntity.damageSources().fellOutOfWorld());
             }
             this.cancel();
         }

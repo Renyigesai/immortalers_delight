@@ -9,7 +9,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodData;
-import net.minecraft.world.level.GameRules;
 import net.minecraftforge.client.event.RenderGuiOverlayEvent;
 import net.minecraftforge.client.gui.overlay.ForgeGui;
 import net.minecraftforge.client.gui.overlay.GuiOverlayManager;
@@ -63,10 +62,6 @@ public class KeepFastHungerOverlay {
 	 * @param graphics GuiGraphics 实例，用于进行图形绘制
 	 */
 	public static void renderKeepFastOverlay(ForgeGui gui, GuiGraphics graphics) {
-//		if (!Configuration.NOURISHED_HUNGER_OVERLAY.get()) {
-//			return;
-//		}
-
 		// 设置食物图标偏移量为 GUI 的右侧高度
 		foodIconsOffset = gui.rightHeight;
 		Minecraft minecraft = Minecraft.getInstance();
@@ -110,7 +105,6 @@ public class KeepFastHungerOverlay {
 		// 设置随机数生成器的种子
 		rand.setSeed(ticks * 312871);
 
-//		RenderSystem.setShaderTexture(0, KEEP_FAST_ICONS_TEXTURE);
 		// 启用混合模式，用于处理透明纹理的绘制
 		RenderSystem.enableBlend();
 
@@ -134,9 +128,6 @@ public class KeepFastHungerOverlay {
 			float effectiveSaturationOfBar = saturation/ 2.0F - j;
 			// 根据玩家是否正在自然恢复来确定纹理偏移量
 			int fullSaturationOffset = effectiveSaturationOfBar >= .5 ? 20 : 0;
-//			if (ticks % 20 == 0) {
-//				ImmortalersDelightMod.LOGGER.info("这是第" + j+ "个图标，当前的饱食度水平是" + saturation + "是否需要偏移纹理？" + effectiveSaturationOfBar);
-//			}
 
 			// 绘制金色饥饿图标，18,0,9,9意为icons左上角第三个9*9区域
 			if (effectiveHungerOfBar >= 1) {
@@ -148,115 +139,5 @@ public class KeepFastHungerOverlay {
 
 		// 禁用混合模式
 		RenderSystem.disableBlend();
-//		RenderSystem.setShaderTexture(0, Gui.GUI_ICONS_LOCATION);
 	}
 }
-//
-//import com.mojang.blaze3d.systems.RenderSystem;
-//import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
-//import com.renyigesai.immortalers_delight.init.ImmortalersDelightMobEffect;
-//import net.minecraft.client.Minecraft;
-//import net.minecraft.client.gui.GuiGraphics;
-//import net.minecraft.resources.ResourceLocation;
-//import net.minecraft.world.entity.LivingEntity;
-//import net.minecraft.world.entity.player.Player;
-//import net.minecraft.world.food.FoodData;
-//import net.minecraft.world.level.GameRules;
-//import net.minecraftforge.client.event.RenderGuiOverlayEvent;
-//import net.minecraftforge.client.gui.overlay.ForgeGui;
-//import net.minecraftforge.client.gui.overlay.GuiOverlayManager;
-//import net.minecraftforge.common.MinecraftForge;
-//import net.minecraftforge.eventbus.api.SubscribeEvent;
-//
-//import java.util.Random;
-//
-///**
-// * Credits to squeek502 (AppleSkin) for the implementation reference!
-// * https://www.curseforge.com/minecraft/mc-mods/appleskin
-// */
-//
-//public class KeepFastHungerOverlay
-//{
-//	public static int foodIconsOffset;
-//	private static final ResourceLocation KEEP_FAST_ICONS_TEXTURE = new ResourceLocation(ImmortalersDelightMod.MODID, "textures/gui/icons/keep_fast_icons.png");
-//
-//	public static void init() {
-//		MinecraftForge.EVENT_BUS.register(new KeepFastHungerOverlay());
-//	}
-//
-//	static ResourceLocation FOOD_LEVEL_ELEMENT = new ResourceLocation("minecraft", "food_level");
-//
-//	@SubscribeEvent
-//	public void onRenderGuiOverlayPost(RenderGuiOverlayEvent.Post event) {
-//		if (event.getOverlay() == GuiOverlayManager.findOverlay(FOOD_LEVEL_ELEMENT)) {
-//			Minecraft mc = Minecraft.getInstance();
-//			ForgeGui gui = (ForgeGui) mc.gui;
-//			boolean isMounted = mc.player != null && mc.player.getVehicle() instanceof LivingEntity;
-//			if (!isMounted && !mc.options.hideGui && gui.shouldDrawSurvivalElements()) {
-//				renderKeepFastOverlay(gui, event.getGuiGraphics());
-//			}
-//		}
-//	}
-//
-//	public static void renderKeepFastOverlay(ForgeGui gui, GuiGraphics graphics) {
-////		if (!Configuration.NOURISHED_HUNGER_OVERLAY.get()) {
-////			return;
-////		}
-//
-//		foodIconsOffset = gui.rightHeight;
-//		Minecraft minecraft = Minecraft.getInstance();
-//		Player player = minecraft.player;
-//
-//		if (player == null) {
-//			return;
-//		}
-//
-//		FoodData stats = player.getFoodData();
-//		int top = minecraft.getWindow().getGuiScaledHeight() - foodIconsOffset + 10;
-//		int left = minecraft.getWindow().getGuiScaledWidth() / 2 + 91;
-//
-//		boolean isPlayerHealingWithSaturation =
-//				player.level().getGameRules().getBoolean(GameRules.RULE_NATURAL_REGENERATION)
-//						&& player.isHurt()
-//						&& stats.getFoodLevel() >= 18;
-//
-//		if (player.getEffect(ImmortalersDelightMobEffect.KEEP_FAST.get()) != null) {
-//			drawKeepFastOverlay(stats, minecraft, graphics, left, top, isPlayerHealingWithSaturation);
-//		}
-//	}
-//
-//	public static void drawKeepFastOverlay(FoodData stats, Minecraft mc, GuiGraphics graphics, int left, int top, boolean naturalHealing) {
-//		float saturation = stats.getSaturationLevel();
-//		int foodLevel = stats.getFoodLevel();
-//		int ticks = mc.gui.getGuiTicks();
-//		Random rand = new Random();
-//		rand.setSeed(ticks * 312871);
-//
-////		RenderSystem.setShaderTexture(0, KEEP_FAST_ICONS_TEXTURE);
-//		RenderSystem.enableBlend();
-//
-//		for (int j = 0; j < 10; ++j) {
-//			int x = left - j * 8 - 9;
-//			int y = top;
-//
-//			if (saturation <= 0.0F && ticks % (foodLevel * 3 + 1) == 0) {
-//				y = top + (rand.nextInt(3) - 1);
-//			}
-//
-//			// Background texture
-//			graphics.blit(KEEP_FAST_ICONS_TEXTURE, x, y, 0, 0, 9, 9);
-//
-//			float effectiveHungerOfBar = (stats.getFoodLevel()) / 2.0F - j;
-//			int naturalHealingOffset = naturalHealing ? 18 : 0;
-//
-//			// Gilded hunger icons
-//			if (effectiveHungerOfBar >= 1)
-//				graphics.blit(KEEP_FAST_ICONS_TEXTURE, x, y, 18 + naturalHealingOffset, 0, 9, 9);
-//			else if (effectiveHungerOfBar >= .5)
-//				graphics.blit(KEEP_FAST_ICONS_TEXTURE, x, y, 9 + naturalHealingOffset, 0, 9, 9);
-//		}
-//
-//		RenderSystem.disableBlend();
-////		RenderSystem.setShaderTexture(0, Gui.GUI_ICONS_LOCATION);
-//	}
-//}

@@ -1,6 +1,5 @@
 package com.renyigesai.immortalers_delight.util.datautil.datasaveloadhelper;
 
-import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.potion.immortaleffects.InebriatedEffect;
 import com.renyigesai.immortalers_delight.util.datautil.EffectData;
 import com.renyigesai.immortalers_delight.util.datautil.datastorage.InebriatedDataStorage;
@@ -51,13 +50,10 @@ public class InebriatedMapSaveLoadHelper {
     public static void onWorldSave(LevelEvent.Save event) {
         if (event.getLevel() instanceof ServerLevel serverLevel) {
             saveEntityHasEffect(serverLevel, InebriatedEffect.getEntityMap());
-//            ImmortalersDelightMod.LOGGER.info("这里是世界保存，正在保存实体Map");
             // 输出读取到的 Map
             for (Map.Entry<UUID, EffectData> entry : InebriatedEffect.getEntityMap().entrySet()) {
                 UUID uuid = entry.getKey();
                 EffectData effectData = entry.getValue();
-//                ImmortalersDelightMod.LOGGER.info("UUID: " + uuid + ", Effect Level: " + effectData.getAmplifier() +
-//                        ", Duration: " + effectData.getType() + ", Task ID " + effectData.getTaskId());
             }
             InebriatedEffect.setPausing(true);
         }

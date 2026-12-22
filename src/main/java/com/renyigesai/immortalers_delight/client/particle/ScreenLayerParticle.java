@@ -1,9 +1,7 @@
 package com.renyigesai.immortalers_delight.client.particle;
 
-
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.client.model.projectile.ScreenLayerParticleModel;
 import net.minecraft.client.Camera;
@@ -16,13 +14,10 @@ import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
-import java.util.Random;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenLayerParticle extends Particle {
@@ -48,16 +43,6 @@ public class ScreenLayerParticle extends Particle {
         this.lifetime = 30;
         this.transparency = pTransparency;
     }
-//    ScreenLayerParticle(ClientLevel pLevel, double pX, double pY, double pZ) {
-//        super(pLevel, pX, pY, pZ);
-//        // 初始化模型（基于模型图层）
-//        this.model = new ScreenLayerParticleModel<>(Minecraft.getInstance().getEntityModels().bakeLayer(ScreenLayerParticleModel.SCREEN_LAYER_PARTICLE));
-//        // 设置重力为0，粒子不会受重力影响下落
-//        this.gravity = 0.0F;
-//        // 设置粒子生命周期为30tick
-//        this.lifetime = 30;
-//        this.transparency = new Random().nextInt(100);
-//    }
 
     /**
      * 获取粒子的渲染类型
@@ -87,7 +72,6 @@ public class ScreenLayerParticle extends Particle {
         // 应用相机的旋转，使粒子始终面向玩家视角
         posestack.mulPose(pRenderInfo.rotation());
         // 沿X轴旋转，实现粒子的摆动动画
-        //posestack.mulPose(Axis.XP.rotationDegrees(150.0F * f - 60.0F));
         // 缩放模型（X和Y轴翻转，因为模型默认坐标系与渲染坐标系有差异）
         posestack.scale(-1.0F, -1.0F, 1.0F);
         // 平移模型位置，调整显示在粒子坐标处的偏移
@@ -109,31 +93,6 @@ public class ScreenLayerParticle extends Particle {
         return INFERNAL_FORGING_TEXTURE_LOCATION;
     }
 
-//    public static ScreenLayerParticle.ScreenLayerProvider screenLayerParticleProvider(SpriteSet spriteSet) {
-//        return new ScreenLayerParticle.ScreenLayerProvider();
-//    }
-//    /**
-//     * 粒子提供器类，用于创建MobAppearanceParticle实例
-//     * 实现ParticleProvider接口，作为粒子系统的工厂
-//     */
-//    @OnlyIn(Dist.CLIENT)
-//    public static class ScreenLayerProvider implements ParticleProvider<SimpleParticleType> {
-//        /**
-//         * 创建粒子实例
-//         * @param pType 粒子类型
-//         * @param pLevel 客户端世界
-//         * @param pX X坐标
-//         * @param pY Y坐标
-//         * @param pZ Z坐标
-//         * @param pXSpeed X方向速度（此处未使用）
-//         * @param pYSpeed Y方向速度（此处未使用）
-//         * @param pZSpeed Z方向速度（此处未使用）
-//         * @return 创建的MobAppearanceParticle实例
-//         */
-//        public Particle createParticle(SimpleParticleType pType, ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed) {
-//            return new ScreenLayerParticle(pLevel, pX, pY, pZ);
-//        }
-//    }
     public static ScreenLayerParticle.ScreenLayerParticleProvider screenLayerParticleProvider(SpriteSet sprite) {
         return new ScreenLayerParticle.ScreenLayerParticleProvider(sprite);
     }

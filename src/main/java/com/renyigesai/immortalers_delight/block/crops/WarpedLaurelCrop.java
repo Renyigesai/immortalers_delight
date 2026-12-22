@@ -1,15 +1,9 @@
 package com.renyigesai.immortalers_delight.block.crops;
 
 import com.renyigesai.immortalers_delight.block.ReapCropBlock;
-import com.renyigesai.immortalers_delight.client.particle.SpiralSoulParticleOption;
 import com.renyigesai.immortalers_delight.entities.projectile.EffectCloudBaseEntity;
-import com.renyigesai.immortalers_delight.entities.projectile.GasCloudEntity;
 import com.renyigesai.immortalers_delight.entities.projectile.WarpedLaurelHitBoxEntity;
-import com.renyigesai.immortalers_delight.fluid.ImmortalersDelightFluids;
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightBlocks;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightMobEffect;
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightParticleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -23,7 +17,6 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class WarpedLaurelCrop extends ReapCropBlock {

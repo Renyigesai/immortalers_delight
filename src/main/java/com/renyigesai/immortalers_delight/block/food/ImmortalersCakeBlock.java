@@ -1,8 +1,5 @@
 package com.renyigesai.immortalers_delight.block.food;
 
-import com.google.common.collect.BiMap;
-import com.google.common.collect.HashBiMap;
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightBlocks;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
@@ -10,7 +7,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -24,8 +20,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CakeBlock;
-import net.minecraft.world.level.block.CandleBlock;
-import net.minecraft.world.level.block.CandleCakeBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -215,7 +209,6 @@ public class ImmortalersCakeBlock extends CakeBlock {
             return InteractionResult.PASS;
         } else {
             pPlayer.awardStat(Stats.EAT_CAKE_SLICE);
-            //pPlayer.getFoodData().eat(2, 0.1F);
             ItemStack serving = getServingItem(pState);
             serving.finishUsingItem(pLevel, pPlayer);
             int i = pState.getValue(BITES);

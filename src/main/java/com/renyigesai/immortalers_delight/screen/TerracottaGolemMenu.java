@@ -1,6 +1,5 @@
 package com.renyigesai.immortalers_delight.screen;
 
-
 import com.renyigesai.immortalers_delight.entities.living.TerracottaGolem;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightMenuTypes;
 import net.minecraft.network.FriendlyByteBuf;
@@ -34,30 +33,6 @@ public class TerracottaGolemMenu extends AbstractContainerMenu {
             this.addSlot(new PreviewSlot(horseContainer, i, 8, 18* (i + 1)));
         }
 
-//        this.addSlot(new Slot(pContainer, 1, 8, 36) {
-//            /**
-//             * Check if the stack is allowed to be placed in this slot, used for armor slots as well as furnace fuel.
-//             */
-//            public boolean mayPlace(ItemStack p_39690_) {
-//                return pHorse.isArmor(p_39690_);
-//            }
-//
-//            /**
-//             * Actually only call when we want to render the white square effect over the slots. Return always True, except
-//             * for the armor slot of the Donkey/Mule (we can't interact with the Undead and Skeleton horses)
-//             */
-//            public boolean isActive() {
-//                return pHorse.canWearArmor();
-//            }
-//
-//            /**
-//             * Returns the maximum stack size for a given slot (usually the same as getInventoryStackLimit(), but 1 in the
-//             * case of armor slots)
-//             */
-//            public int getMaxStackSize() {
-//                return 1;
-//            }
-//        });
         if (this.hasChest(pHorse)) {
             for(int k = 0; k < 4; ++k) {
                 for(int l = 0; l < pHorse.getInventoryColumns(); ++l) {
@@ -165,13 +140,6 @@ public class TerracottaGolemMenu extends AbstractContainerMenu {
             return p_39677_.is(ItemTags.DECORATED_POT_SHERDS) && !this.hasItem();
         }
 
-        /**
-         * Actually only call when we want to render the white square effect over the slots. Return always True, except
-         * for the armor slot of the Donkey/Mule (we can't interact with the Undead and Skeleton horses)
-         */
-//        public boolean isActive() {
-//            return pHorse.isSaddleable();
-//        }
     }
 
 }

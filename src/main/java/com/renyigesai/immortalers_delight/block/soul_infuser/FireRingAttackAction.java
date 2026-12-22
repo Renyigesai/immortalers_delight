@@ -31,8 +31,6 @@ import java.util.Map;
 
 //造成半径10的AOE法术伤害，冷却40s，持续5s，前摇3s
 public class FireRingAttackAction extends SoulInfuserAttackAction {
-//    protected boolean canUse = false;
-//    public void setCanUse(boolean can) {this.canUse = can;}
     public FireRingAttackAction(SoulInfuserAttackHelper attackHelper) {
         super(attackHelper);
         this.duration = 30;
@@ -79,7 +77,6 @@ public class FireRingAttackAction extends SoulInfuserAttackAction {
     @Override
     public void endAction() {
         super.endAction();
-//        canUse = false;
         victims.clear();
     }
 
@@ -125,7 +122,6 @@ public class FireRingAttackAction extends SoulInfuserAttackAction {
 
     @Override
     public void animationTick() {
-//        System.out.println("火环行为的客户端tick");
         int animationTime = this.attackHelper.getAnimationTime();
         BlockPos pos = this.attackHelper.getBlockPos();
         if (this.attackHelper.level() == null) return;
@@ -210,7 +206,6 @@ public class FireRingAttackAction extends SoulInfuserAttackAction {
      */
     private void spawnRing(Level level,BlockPos pos,int radius) {
 
-//        System.out.println("spawnRing尝试生成地面环");
         if (radius <= 0) return;
 
         // 根据半径动态计算角度步进，保证圆周上格子间距大致为 1 格，避免半径越大点越稀疏或半径小时点重叠过密
@@ -252,13 +247,11 @@ public class FireRingAttackAction extends SoulInfuserAttackAction {
         // 先检查基准高度本身是否已经是合适的地面
         BlockPos groundPos = findGround(level,mutablePos, baseY, 4);
         if (groundPos == null) {
-//            System.out.println("trySpawnAt高度差超过限制");
             return; // 高度差超过限制，跳过该坐标
         }
 
         BlockState state = level.getBlockState(groundPos);
         if (state.isAir()) {
-//            System.out.println("trySpawnAt发现地面是空气");
             return; // 理论上 findGround 已经保证非空气，这里是双重保险
         }
 
@@ -290,7 +283,6 @@ public class FireRingAttackAction extends SoulInfuserAttackAction {
             }
         }
 
-//        System.out.println("findGround没有找到地面：" + mutablePos);
         return null; // 超出范围仍未找到地面
     }
 
@@ -300,7 +292,6 @@ public class FireRingAttackAction extends SoulInfuserAttackAction {
     private void spawnParticleAt(Level level ,BlockPos pos, boolean isRise) {
         // 注意：这里的方块状态应该是"地面方块"本身的状态，而不是above()那一格的状态
         BlockState groundState = level.getBlockState(pos);
-//        System.out.println("spawnParticleAt检查地面" + groundState);
 
         level.addParticle(
                 new net.minecraft.core.particles.BlockParticleOption(isRise ? ImmortalersDelightParticleTypes.RISE_BLOCK.get() : ImmortalersDelightParticleTypes.SHOCKED_BLOCK.get(), groundState),

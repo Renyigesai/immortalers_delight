@@ -61,7 +61,6 @@ public class InfestedOreBlock extends InfestedBlock {
     public void spawnAfterBreak(BlockState pState, ServerLevel pLevel, BlockPos pPos, ItemStack pStack, boolean pDropExperience) {
         if (pDropExperience) net.minecraftforge.common.ForgeHooks.dropXpForBlock(pState, pLevel, pPos, pStack);
         if (pLevel.getGameRules().getBoolean(GameRules.RULE_DOBLOCKDROPS) && EnchantmentHelper.getItemEnchantmentLevel(Enchantments.SILK_TOUCH, pStack) == 0) {
-            //this.spawnInfestation(pLevel, pPos);
             this.spawnIronBlockInfestation(pLevel, pPos);
         }
     }

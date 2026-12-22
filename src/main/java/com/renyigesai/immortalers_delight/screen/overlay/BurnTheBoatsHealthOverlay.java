@@ -23,7 +23,6 @@ import net.minecraftforge.client.gui.overlay.GuiOverlayManager;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
-import java.util.Objects;
 import java.util.Random;
 
 /**
@@ -191,14 +190,6 @@ public class BurnTheBoatsHealthOverlay {
 			/*
 			这两个是舒适效果用来弄闪烁动画的，目前为弃用
 			 */
-//			// 如果当前列索引与闪烁效果的帧数匹配，绘制闪烁的心形图标
-//			if (column == comfortSheen / 2) {
-//				graphics.blit(HEALTH_ICONS_TEXTURE, x, y, 0, 9, textureWidth[comfortHeartFrame], 9);
-//			}
-//			// 如果当前列索引与闪烁效果的帧数匹配，并且是特定的心形图框，绘制额外的图标
-//			if (column == (comfortSheen / 2) - 1 && comfortHeartFrame == 0) {
-//				graphics.blit(HEALTH_ICONS_TEXTURE, x + 5, y, 5, 9, 4, 9);
-//			}
 		}
 
 		// 禁用混合模式

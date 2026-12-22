@@ -4,9 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
-import com.renyigesai.immortalers_delight.client.model.projectile.EffectCloudModel;
 import com.renyigesai.immortalers_delight.client.model.projectile.WarpedLaurelHitBoxModel;
-import com.renyigesai.immortalers_delight.entities.projectile.EffectCloudBaseEntity;
 import com.renyigesai.immortalers_delight.entities.projectile.WarpedLaurelHitBoxEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -27,7 +25,6 @@ public class WarpedLaurelHitBoxRenderer extends EntityRenderer<WarpedLaurelHitBo
 
     public void render(WarpedLaurelHitBoxEntity pEntity, float pEntityYaw, float pPartialTicks, PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight) {
         float f = pEntity.getAnimationProgress(pPartialTicks);
-        //System.out.println("实体动画进度" + f);
         if (f > 0.0F) {
             //随着实体的半径缩放模型
             float f1 = (float)pEntity.getRadius();

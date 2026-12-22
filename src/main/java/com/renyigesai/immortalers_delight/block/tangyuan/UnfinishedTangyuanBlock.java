@@ -1,7 +1,6 @@
 package com.renyigesai.immortalers_delight.block.tangyuan;
 
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightBlocks;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightTags;
 import com.renyigesai.immortalers_delight.recipe.TangyuanRecipe;
 import net.minecraft.core.BlockPos;
@@ -23,8 +22,6 @@ import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityTicker;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -37,7 +34,6 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import vectorwing.farmersdelight.common.tag.ModTags;
 
 /**
  * 附魔冷却器方块类，继承自带实体的方块基类BaseEntityBlock
@@ -75,24 +71,6 @@ public class UnfinishedTangyuanBlock extends BaseEntityBlock {
     public VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
         return BOX;
     }
-
-    /**
-     * 获取方块实体的更新逻辑处理器
-     * 服务器端执行方块实体的tick逻辑，客户端不执行
-     * @param pLevel 世界对象
-     * @param pState 方块状态
-     * @param pBlockEntityType 方块实体类型
-     * @return 方块实体的更新处理器
-     * @param <T> 方块实体泛型类型
-     */
-//    @Nullable
-//    @Override
-//    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level pLevel, BlockState pState, BlockEntityType<T> pBlockEntityType) {
-//        // 客户端返回null（不执行tick），服务器端绑定TangyuanBlockEntity的craftTick方法
-//        return pLevel.isClientSide ? null : createTickerHelper(pBlockEntityType,
-//                ImmortalersDelightBlocks.UNFINISHED_TANGYUAN_ENTITY.get(),
-//                TangyuanBlockEntity::craftTick);
-//    }
 
     /**
      * 获取方块的渲染方式
@@ -144,9 +122,7 @@ public class UnfinishedTangyuanBlock extends BaseEntityBlock {
             // 若有匹配的配方且物品使用工具
             if (tangyuanRecipe != null && tangyuanRecipe.getTool().test(heldStack)) {
                 // 使用工具处理切菜板上的物品
-                //ItemStack boardStack = tangyuanBlockEntity.getStoredItem().copy();
                 if (tangyuanBlockEntity.tryCraftItem(1,pos,state)
-                    //        tangyuanBlockEntity.processStoredItemUsingTool(heldStack, player)
                 ) {
                     return InteractionResult.SUCCESS;
                 }
@@ -201,31 +177,6 @@ public class UnfinishedTangyuanBlock extends BaseEntityBlock {
         return InteractionResult.PASS;
     }
 
-//    public InteractionResult use(BlockState blockstate, Level world, BlockPos pos, Player entity, InteractionHand hand, BlockHitResult hit) {
-//        super.use(blockstate, world, pos, entity, hand, hit);
-//        // 仅在服务器端处理界面打开逻辑
-//        if (!world.isClientSide()) {
-//            BlockEntity blockEntity = world.getBlockEntity(pos);
-//            super.use(blockstate, world, pos, entity, hand, hit);
-//            // 若方块实体是TangyuanBlockEntity，打开对应的GUI界面
-//            if (blockEntity instanceof TangyuanBlockEntity ovenBlockEntity) {
-//                InteractionHand otherHand = hand == InteractionHand.MAIN_HAND ?
-//                        InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
-//                if (entity.getItemInHand(hand).is(ImmortalersDelightItems.SPOON.get())) {
-//                    ovenBlockEntity.tryAddProgress(1);
-//                }
-//                ovenBlockEntity.tryAddProgress(1);
-////                NetworkHooks.openScreen(((ServerPlayer) entity), ovenBlockEntity, pos);
-////                return InteractionResult.CONSUME;
-//            } else {
-//                // 若方块实体不存在，抛出异常
-//                throw new IllegalStateException("Our Container provider is missing!");
-//            }
-//        }
-//        // 客户端返回成功
-//        return InteractionResult.SUCCESS;
-//    }
-
     /**
      * 获取方块的菜单提供器（用于GUI交互）
      * @param state 方块状态
@@ -237,7 +188,6 @@ public class UnfinishedTangyuanBlock extends BaseEntityBlock {
     public MenuProvider getMenuProvider(BlockState state, Level worldIn, BlockPos pos) {
         BlockEntity tileEntity = worldIn.getBlockEntity(pos);
         // 若方块实体是MenuProvider，则返回它，否则返回null
-        //return null;
         return tileEntity instanceof MenuProvider menuProvider ? menuProvider : null;
     }
 

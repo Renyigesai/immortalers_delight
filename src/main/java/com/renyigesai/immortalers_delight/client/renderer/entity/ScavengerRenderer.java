@@ -26,7 +26,6 @@ public class ScavengerRenderer extends IllagerRenderer<Scavenger> {
     public ScavengerRenderer(EntityRendererProvider.Context context) {
         super(context, new IllagerModel<>(context.bakeLayer(ScavengerModel.SCARVENGER_MODEL)),
                 0.5f);
-        //this.addLayer(new CustomHeadLayer(this, context.getModelSet(), context.getItemInHandRenderer()));
         this.addLayer(new ItemInHandLayer<>(this, context.getItemInHandRenderer()) {
 
             @Override

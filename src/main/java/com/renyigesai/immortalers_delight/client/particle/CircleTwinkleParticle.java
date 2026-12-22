@@ -65,9 +65,7 @@ public class CircleTwinkleParticle extends Particle {
     private final CircleTwinkleParticleModel<?> model;
     protected float quadSize = 1.0F + (this.random.nextFloat() * 0.5F + (this.random.nextBoolean() ? 1 : -1) * 0.5F) * 0.2F;
 
-//    protected float xRot = 0.0F;
     protected float yRot = 0.0F;
-//    protected float zRot = 0.0F;
 
     protected int color;
     protected boolean is_loon;
@@ -87,7 +85,6 @@ public class CircleTwinkleParticle extends Particle {
         this.gravity = 0;
         // 设置粒子生命周期
         this.lifetime = 20 + this.random.nextInt(4);
-//        this.lifetime = 99;
         this.is_loon = pLevel.random.nextBoolean();
         this.color = pColor;
     }
@@ -158,21 +155,15 @@ public class CircleTwinkleParticle extends Particle {
         col = col % 16;
         posestack.mulPose(Axis.YP.rotationDegrees(f2 * 0.1F * 180.0F));
         coreAnim(pBuffer,pRenderInfo,pPartialTicks);
-//        posestack.mulPose(Axis.XP.rotationDegrees(Mth.cos(f2 * 0.01F) * 180.0F));
-//        posestack.mulPose(Axis.ZP.rotationDegrees(Mth.sin(f2 * 0.015F) * 360.0F));
 
         // 获取渲染缓冲区源
         MultiBufferSource.BufferSource multibuffersource$buffersource = Minecraft.getInstance().renderBuffers().bufferSource();
         // 从缓冲区源获取对应渲染类型的顶点消费者
         // 将模型渲染到缓冲区
         // 参数说明：矩阵堆栈、顶点消费者、光照值、叠加纹理、RGBA颜色值（最后一个是透明度）
-//        float xOff = (float) (color % 8) / 8;
-//        float yOff = color >= 8 ? 0.5f : 0;
         float xOff =col >= 8 ? 0.25f : 0.75f;
         float yOff = ((float) col / 8) % 1.0F;
-//                this.age * 0.01F % 1.0F;
 
-//        System.out.println("当前偏移量" + xOff +", " + yOff);
         VertexConsumer vertexconsumer = multibuffersource$buffersource.getBuffer(RenderType.energySwirl(getTextureLocation(pBuffer,pRenderInfo,pPartialTicks),xOff,yOff));
         this.model.renderToBuffer(posestack, vertexconsumer, 15728880, OverlayTexture.NO_OVERLAY, this.rCol, this.gCol, this.bCol, this.alpha);
 
@@ -209,12 +200,7 @@ public class CircleTwinkleParticle extends Particle {
         // 计算粒子生命周期进度（0.0到1.0）
         float f = ((float)this.age + pPartialTicks) / (float)this.lifetime;
 
-//        if (f < 0.5f) {
             return TEXTURE_LOCATION;
-//        } else return LAYER_TEXTURE_LOCATION;
     }
 
-//    public ResourceLocation getLayerTextureLocation(VertexConsumer pBuffer, Camera pRenderInfo, float pPartialTicks) {
-//        return LAYER_TEXTURE_LOCATION;
-//    }
 }

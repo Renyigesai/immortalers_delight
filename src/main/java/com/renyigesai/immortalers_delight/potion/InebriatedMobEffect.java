@@ -2,7 +2,6 @@ package com.renyigesai.immortalers_delight.potion;
 
 import com.mojang.brigadier.ParseResults;
 import com.mojang.brigadier.context.CommandContext;
-import com.mojang.brigadier.context.CommandContextBuilder;
 import com.mojang.brigadier.context.ParsedCommandNode;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.renyigesai.immortalers_delight.Config;
@@ -16,16 +15,13 @@ import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
@@ -144,18 +140,6 @@ public class InebriatedMobEffect extends BaseMobEffect {
         @SubscribeEvent(priority = EventPriority.LOWEST)
         public static void onOpUseCommand(CommandEvent event) {
             if (event.isCanceled()) return;
-//            String rawInput = event.getParseResults().getReader().getString();
-//            System.out.println(rawInput);
-//
-//            // 判断是否是 effect clear
-//            if (rawInput.startsWith("effect clear")) {
-//                System.out.println("Somebody use the effect clear command. ");
-//                CommandSourceStack source = event.getParseResults().getContext().getSource();
-//                Player player = source.getPlayer(); // 获取执行者
-//                if (player != null) {
-//                    System.out.println("Who use the command? "+player.getUUID());
-//                }
-//            }
             List<ParsedCommandNode<CommandSourceStack>> nodes =
                     event.getParseResults().getContext().getNodes();
 
@@ -167,15 +151,9 @@ public class InebriatedMobEffect extends BaseMobEffect {
 
             // 确认是 /effect clear 命令
             if ("effect".equals(rootNode) && "clear".equals(subNode)) {
-                //System.out.println("Somebody use the effect clear command. ");
                 ParseResults<CommandSourceStack> parse = event.getParseResults();
 
                 // 获取命令发送者信息
-//                CommandSourceStack source = parse.getContext().getSource();
-//                String senderName = source.getTextName();
-//                ServerLevel level = source.getLevel();
-//                System.out.println("Who use the command? "+ senderName);
-//                System.out.println("Is client? "+ level.isClientSide());
                 boolean hasTargets = nodes.size() >= 3 && "targets".equals(nodes.get(2).getNode().getName());
                 if (!hasTargets) {return;}
 
@@ -184,10 +162,6 @@ public class InebriatedMobEffect extends BaseMobEffect {
                 try {
                     // 读取目标实体
                     Collection<? extends Entity> targets = EntityArgument.getEntities(ctx, "targets");
-
-                    // 调试信息
-//                    String sender = ctx.getSource().getTextName();
-//                    System.out.println(sender + " 对 " + targets.size() + " 个目标清除效果");
 
                     //将目标添加到豁免实体表
                     for (Entity entity : targets) {

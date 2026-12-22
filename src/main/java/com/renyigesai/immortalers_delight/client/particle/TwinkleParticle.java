@@ -2,7 +2,6 @@ package com.renyigesai.immortalers_delight.client.particle;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.client.model.projectile.TwinkleParticleModel;
 import net.minecraft.client.Camera;
@@ -89,7 +88,6 @@ public class TwinkleParticle extends Particle {
         // 设置粒子生命周期
         int i = pColor >= 0 ? pColor : pColor * -1;
         this.lifetime = i % 16 >= 8 ? 6 : 12;
-//        this.lifetime = 99;
     }
 
     /**
@@ -168,9 +166,6 @@ public class TwinkleParticle extends Particle {
         }
         col = col % 16;
         if (col >= 8) f2 *= 2;
-//        posestack.mulPose(Axis.YP.rotationDegrees(f2 * 0.1F * 180.0F));
-//        posestack.mulPose(Axis.XP.rotationDegrees(Mth.cos(f2 * 0.01F) * 180.0F));
-//        posestack.mulPose(Axis.ZP.rotationDegrees(Mth.sin(f2 * 0.015F) * 360.0F));
         this.coreAnim(pBuffer,pRenderInfo,pPartialTicks);
         this.model.setupAnim(f2,f2,f2,f2,f2);
 
@@ -180,12 +175,8 @@ public class TwinkleParticle extends Particle {
         // 将模型渲染到缓冲区
         // 参数说明：矩阵堆栈、顶点消费者、光照值、叠加纹理、RGBA颜色值（最后一个是透明度）
         float xOff = (float) (color % 8) / 8;
-//        float yOff = color >= 8 ? 0.5f : 0;
-//        float xOff =this.age * 0.01F % 1.0F;
-//                ((float) col / 8) % 1.0F;
         float yOff = 0f;
 
-//        System.out.println("当前偏移量" + xOff +", " + yOff);
         VertexConsumer vertexconsumer = multibuffersource$buffersource.getBuffer(RenderType.energySwirl(getTextureLocation(pBuffer,pRenderInfo,pPartialTicks),xOff,yOff));
         this.model.renderToBuffer(posestack, vertexconsumer, 15728880, OverlayTexture.NO_OVERLAY, this.rCol, this.gCol, this.bCol, this.alpha);
 
@@ -199,18 +190,6 @@ public class TwinkleParticle extends Particle {
      * @return
      */
     public float getQuadSize(float pScaleFactor) {
-//        float f = ((float)this.age + pScaleFactor) / (float)this.lifetime;
-//        if (this.age <= 5) {
-//            float f1 = this.age / 5;
-//            float f2 = this.quadSize * (f1 * f * 10 * this.lifetime / 64);
-//            return f2 > 1f ? 1 : f2;
-//        } else {
-////            if (f > 0.5f) {
-////                f -= 0.5f;
-////                return this.quadSize * (1.3F + f * 0.6f);
-////            } else return this.quadSize * (0.8F + f);
-//            return this.quadSize + 0.5f * Mth.sin((f - 0.05f) * 0.5f * (float)Math.PI);
-//        }
         int col = this.color >> 4;
         if (col < 0) col *= -1;
         return this.quadSize + 0.25f * (col);
@@ -223,17 +202,6 @@ public class TwinkleParticle extends Particle {
      * @param pPartialTicks
      */
     protected void doOnRender(VertexConsumer pBuffer, Camera pRenderInfo, float pPartialTicks) {
-//        // 计算粒子生命周期进度（0.0到1.0）
-//        float f = ((float)this.age + pPartialTicks) / (float)this.lifetime;
-//
-//        // 根据正弦函数计算透明度（实现淡入淡出效果：0→1→0）
-//        float f1 = 0.05f;
-//        //float f1_layer = f1;
-//
-//        if (f < 0.5f) {
-//            f1 += 0.8f;
-//        } else f1 += (f <= 0.5f ? 0 : 0.3f) + 0.5f * Mth.sin(f * (float)Math.PI);
-//        setAlpha(f1);
     }
 
     protected void coreAnim(VertexConsumer pBuffer, Camera pRenderInfo, float pPartialTicks) {
@@ -246,12 +214,7 @@ public class TwinkleParticle extends Particle {
         // 计算粒子生命周期进度（0.0到1.0）
         float f = ((float)this.age + pPartialTicks) / (float)this.lifetime;
 
-//        if (f < 0.5f) {
             return TEXTURE_LOCATION;
-//        } else return LAYER_TEXTURE_LOCATION;
     }
 
-//    public ResourceLocation getLayerTextureLocation(VertexConsumer pBuffer, Camera pRenderInfo, float pPartialTicks) {
-//        return LAYER_TEXTURE_LOCATION;
-//    }
 }

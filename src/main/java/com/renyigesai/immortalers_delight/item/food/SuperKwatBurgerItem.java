@@ -1,8 +1,6 @@
 package com.renyigesai.immortalers_delight.item.food;
 
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
-import com.renyigesai.immortalers_delight.api.AntiFeedingFoodItem;
-import com.renyigesai.immortalers_delight.item.DrinkItem;
 import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -16,9 +14,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import org.jetbrains.annotations.NotNull;
 import vectorwing.farmersdelight.common.Configuration;
-import vectorwing.farmersdelight.common.utility.TextUtils;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -37,14 +33,6 @@ public class SuperKwatBurgerItem extends EdibleBlockFoodItem {
             livingEntity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 80));
         }
     }
-
-//    @Override
-//    public void releaseUsing(ItemStack stack, Level level, LivingEntity consumer, int timeLeft) {
-//        if (!level.isClientSide() && timeLeft + 1 <= this.getUseDuration(stack) / 2) {
-//            this.finishUsingItem(stack, level, consumer);
-//        }
-//        super.releaseUsing(stack, level, consumer, timeLeft);
-//    }
 
     @SuppressWarnings({"all"})
     @Override

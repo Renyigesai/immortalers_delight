@@ -7,8 +7,6 @@ import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.client.model.projectile.SurveyorFangModel;
 import com.renyigesai.immortalers_delight.entities.projectile.PierceSoulEntity;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.TridentModel;
-import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -19,7 +17,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 
 public class PierceSoulEntityRenderer extends EntityRenderer<PierceSoulEntity> {
     public static final ResourceLocation TRIDENT_LOCATION = new ResourceLocation(ImmortalersDelightMod.MODID,"textures/entity/projectile/pierce_soul.png");

@@ -2,8 +2,6 @@ package com.renyigesai.immortalers_delight.screen.overlay;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
-import com.renyigesai.immortalers_delight.capabilitiy.EffectOverlayPlayerCapability;
-import com.renyigesai.immortalers_delight.capabilitiy.ImmortalersCapabilities;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightTags;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
@@ -14,7 +12,6 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.gui.overlay.ForgeGui;
 import net.minecraftforge.client.gui.overlay.IGuiOverlay;
-import net.minecraftforge.common.capabilities.Capability;
 
 @OnlyIn(Dist.CLIENT)
 public class FoodProgressIndicatorHUD implements IGuiOverlay {

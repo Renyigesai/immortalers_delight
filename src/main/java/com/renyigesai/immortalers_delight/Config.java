@@ -67,48 +67,6 @@ public class Config {
             .comment("For the sake of balance, you can use this option to synchronously strengthen some of the original enemies.")
             .comment("Configure which enemies can be strengthened in the entity tags file, to all the functions.")
             .define("needStrengthenTheEnemies", false);
-//    private static final ForgeConfigSpec.BooleanValue USE_DYNAMIC_DAMAGE = BUILDER
-//            .comment(" ")
-//            .comment("Configure the attack damage multiplier of powered mobs be increased based on the target's health value")
-//            .define("useDynamicDamage", false);
-//    private static final ForgeConfigSpec.ConfigValue<List<? extends Float>> MAXIMUM_ATTACK_DAMAGE_MULTIPLIER = BUILDER
-//            .comment(" ")
-//            .comment("Set the maximum attack damage multiplier of powered mobs")
-//            .comment("If use, it will make damage become (1 + the value) * old damage")
-//            .comment("Example: [0.5, 2.0, 5.0],it must have 3 number,to normal mobs,elite mobs,mod bosses.")
-//            .defineList("maximumDamageMultiplier", List.of(0.5f, 2.0f, 5.0f), o -> o instanceof Float);
-//    private static final ForgeConfigSpec.ConfigValue<List<? extends Float>> ATTACK_DAMAGE_MULTIPLIER_PER_HEALTH = BUILDER
-//            .comment(" ")
-//            .comment("Set the attack damage multiplier per target's health")
-//            .comment("Example: [0.002, 0.006, 0.02],it must have 3 number,to normal mobs,elite mobs,mod bosses.")
-//            .comment("Use gradient calculation. For example, for elite mobs, follow the default value:")
-//            .comment(" the damage multiplier increases by 0.002 per health point until it reaches 1.5x (1+0.5), ")
-//            .comment("then the damage multiplier increases by 0.006 per health point until it reaches 3.0x (1+2.0). ")
-//            .defineList("damageMultiplierPerHealth", List.of(0.002f, 0.006f, 0.02f), o -> o instanceof Float);
-//    private static final ForgeConfigSpec.BooleanValue USE_MIN_DAMAGE = BUILDER
-//            .comment(" ")
-//            .comment("Configure the min value when powered mobs attack")
-//            .define("useMinDamage", false);
-//    private static final ForgeConfigSpec.ConfigValue<List<? extends Float>> MIN_DAMAGE = BUILDER
-//            .comment(" ")
-//            .comment("Set the min value when powered mobs attack")
-//            .comment("Example: [1.0, 2.0, 2.5],it must have 3 number,to normal mobs,elite mobs,mod bosses.")
-//            .defineList("minDamageValue", List.of(1.0f, 2.0f, 2.5f), o -> o instanceof Float);
-//    private static final ForgeConfigSpec.BooleanValue USE_HIGH_DAMAGE_COUNTERACTION = BUILDER
-//            .comment(" ")
-//            .comment("Configure the damage multiplier taken by mobs will decrease as the base damage value increases.")
-//            .define("useHigh-DamageCounteraction", true);
-//    private static final ForgeConfigSpec.ConfigValue<List<? extends Float>> MAXIMUM_DAMAGE_COUNTERACTION = BUILDER
-//            .comment(" ")
-//            .comment("Set the maximum damage divisor taken by mobs")
-//            .comment("For example,if set 9.0 to a mob, damage taken by mobs will min become 0.1x.")
-//            .comment("Example: [7.0, 11.0, 15.0],it must have 3 number,to normal mobs,elite mobs,mod bosses.")
-//            .defineList("maximumDamageDivisor", List.of(7.0f, 11.0f, 15.0f), o -> o instanceof Float);
-//    private static final ForgeConfigSpec.ConfigValue<List<? extends Float>> DAMAGE_COUNTERACTION_PER_DAMAGE = BUILDER
-//            .comment(" ")
-//            .comment("Set the attack damage divisor per damage taken by mobs")
-//            .comment("Example: [0.04, 0.05, 0.08],it must have 3 number,to normal mobs,elite mobs,mod bosses.")
-//            .defineList("damageDivisorPerDamage", List.of(0.04f, 0.05f, 0.08f), o -> o instanceof Float);
     private static final ForgeConfigSpec.BooleanValue USE_BETTER_STUN = BUILDER
             .comment(" ")
             .comment("Configures whether to ignore the entity's potion effect immunity when the stun effect derives other potion effects.")
@@ -323,14 +281,6 @@ public class Config {
     public static boolean rightClickHarvest;
     public static boolean powerBattleModeHint;
     public static boolean powerBattleModeStrengthenTheEnemies;
-//    public static boolean useDynamicDamage;
-//    public static List<Float> maximumAttackDamageMultiplier;
-//    public static List<Float> attackDamageMultiplierPerHealth;
-//    public static boolean useMinDamage;
-//    public static List<Float> minDamage;
-//    public static boolean useHighDamageCounteraction;
-//    public static List<Float> maximumDamageCounteraction;
-//    public static List<Float> damageCounteractionPerDamage;
     public static boolean useBetterStun;
     public static double mininProbability;
 
@@ -400,14 +350,6 @@ public class Config {
         powerBattleModeHint = POWER_BATTLE_MODE_HINT.get();
 
         powerBattleModeStrengthenTheEnemies = POWER_BATTLE_MODE_STRENGTHEN_THE_ENEMIES.get();
-//        useDynamicDamage = USE_DYNAMIC_DAMAGE.get();
-//        maximumAttackDamageMultiplier = convertToListFloat(MAXIMUM_ATTACK_DAMAGE_MULTIPLIER.get());
-//        attackDamageMultiplierPerHealth = convertToListFloat(ATTACK_DAMAGE_MULTIPLIER_PER_HEALTH.get());
-//        useMinDamage = USE_MIN_DAMAGE.get();
-//        minDamage = convertToListFloat(MIN_DAMAGE.get());
-//        useHighDamageCounteraction =  USE_HIGH_DAMAGE_COUNTERACTION.get();
-//        maximumDamageCounteraction = convertToListFloat(MAXIMUM_DAMAGE_COUNTERACTION.get());
-//        damageCounteractionPerDamage = convertToListFloat(DAMAGE_COUNTERACTION_PER_DAMAGE.get());
 
         useBetterStun = USE_BETTER_STUN.get();
 

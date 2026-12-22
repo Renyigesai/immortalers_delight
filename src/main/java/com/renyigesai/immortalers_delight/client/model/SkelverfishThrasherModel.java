@@ -4,9 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.client.animation.SkelverfishThrasherAnimation;
-import com.renyigesai.immortalers_delight.client.animation.StrangeArmourStandAnimation;
 import com.renyigesai.immortalers_delight.entities.living.SkelverfishThrasher;
-import com.renyigesai.immortalers_delight.entities.living.StrangeArmourStand;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -14,7 +12,6 @@ import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Entity;
 
 public class SkelverfishThrasherModel<T extends SkelverfishThrasher> extends HierarchicalModel<T> {
     public static final ModelLayerLocation SKELVERFISH_THRASHER = new ModelLayerLocation(new ResourceLocation(ImmortalersDelightMod.MODID, "skelverfish_thrasher"), "main");

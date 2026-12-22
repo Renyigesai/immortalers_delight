@@ -1,6 +1,5 @@
 package com.renyigesai.immortalers_delight.potion.immortaleffects;
 
-import com.google.common.collect.ImmutableMap;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightMobEffect;
 import com.renyigesai.immortalers_delight.util.EffectUtils;
 import com.renyigesai.immortalers_delight.util.task.TimekeepingTask;
@@ -69,8 +68,6 @@ public class MagicalReverseEffectTask extends ScheduledExecuteTask {
         this.reverseEffect.put(MobEffects.HUNGER,FD_Nourished);
         this.reverseEffect.put(MobEffects.HARM,MobEffects.HEAL);
     }
-//    public MobEffect FD_Nourished = vectorwing.farmersdelight.common.registry.ModEffects.NOURISHMENT.get();
-//    public MobEffect FD_Comfit = vectorwing.farmersdelight.common.registry.ModEffects.COMFORT.get();
 
     public MobEffect FD_Nourished = EffectUtils.get0therModMobEffect(FarmersDelight.MODID + ":nourishment");
 

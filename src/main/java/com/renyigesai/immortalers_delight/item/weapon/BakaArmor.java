@@ -2,7 +2,6 @@ package com.renyigesai.immortalers_delight.item.weapon;
 
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
 import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -19,12 +18,7 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.event.entity.living.LivingDamageEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -132,7 +126,6 @@ public class BakaArmor extends ArmorItem {
         super.appendHoverText(pStack,pLevel,pTooltip,pFlag);
         pTooltip.add(Component.translatable("tooltip.immortalers_delight." + this).withStyle(ChatFormatting.BLUE));
         if (DifficultyModeUtil.isPowerBattleMode()){
-//            pTooltip.add(Component.translatable("tooltip.immortalers_delight." + this + "_n").withStyle(ChatFormatting.YELLOW));
             pTooltip.add(Component.translatable("tooltip.immortalers_delight." + this + "_p").withStyle(ChatFormatting.YELLOW));
         }
     }

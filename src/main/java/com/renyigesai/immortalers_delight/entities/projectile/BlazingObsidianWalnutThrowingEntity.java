@@ -1,8 +1,6 @@
 package com.renyigesai.immortalers_delight.entities.projectile;
 
 import com.renyigesai.immortalers_delight.client.particle.IntParticleOption;
-import com.renyigesai.immortalers_delight.client.particle.ShockWaveParticleOption;
-import com.renyigesai.immortalers_delight.fluid.ImmortalersDelightFluids;
 import com.renyigesai.immortalers_delight.init.*;
 import com.renyigesai.immortalers_delight.item.food.obsidian_walnut.BlazingObsidianWalnutItem;
 import com.renyigesai.immortalers_delight.potion.BaseMobEffect;
@@ -29,9 +27,7 @@ import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -223,7 +219,6 @@ public class BlazingObsidianWalnutThrowingEntity extends ThrowableItemProjectile
                         BlockState blockState = pLevel.getBlockState(blockPos);
                         if (blockState.is(ImmortalersDelightBlocks.HOT_SPRING_BLOCK.get())) {
                             pLevel.setBlock(blockPos, Fluids.LAVA.defaultFluidState().createLegacyBlock(), 11);
-                            //pLevel.setBlockAndUpdate(blockPos, Blocks.NETHERRACK.defaultBlockState());
                         }
                     }
                 }

@@ -3,19 +3,13 @@ package com.renyigesai.immortalers_delight.entities.projectile;
 import com.renyigesai.immortalers_delight.client.particle.SpiralSoulParticleOption;
 import com.renyigesai.immortalers_delight.fluid.ImmortalersDelightFluids;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightEntities;
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightParticleTypes;
 import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.SmallFireball;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -109,7 +103,6 @@ public class WarpedLaurelHitBoxEntity extends EffectCloudBaseEntity{
                         BlockState blockState = pLevel.getBlockState(blockPos);
                         if (blockState.is(Blocks.WATER)) {
                             pLevel.setBlock(blockPos, ImmortalersDelightFluids.HOT_SPRING.get().defaultFluidState().createLegacyBlock(), 11);
-                            //pLevel.setBlockAndUpdate(blockPos, Blocks.NETHERRACK.defaultBlockState());
                         }
                     }
                 }

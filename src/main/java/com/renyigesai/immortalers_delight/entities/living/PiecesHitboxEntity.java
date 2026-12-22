@@ -30,7 +30,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.entity.monster.Guardian;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.warden.AngerLevel;
 import net.minecraft.world.entity.monster.warden.Warden;
@@ -48,7 +47,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-
 
 public class PiecesHitboxEntity extends Mob implements TraceableEntity {
     private static final EntityDataAccessor<Float> DATA_RADIUS = SynchedEntityData.defineId(PiecesHitboxEntity.class, EntityDataSerializers.FLOAT);
@@ -170,9 +168,6 @@ public class PiecesHitboxEntity extends Mob implements TraceableEntity {
         super.readAdditionalSaveData(pCompound);
 
         String str = this.uuid.toString();
-//        String keyW = str.substring(0, str.length() - 1) + "1";
-//        String keyD = str.substring(0, str.length() - 1) + "2";
-//        String keyR = str.substring(0, str.length() - 1) + "3";
 
         this.warmupDelayTicks = pCompound.getInt(Warmup);
         this.setDamage(pCompound.getFloat(Damage));
@@ -232,7 +227,6 @@ public class PiecesHitboxEntity extends Mob implements TraceableEntity {
      * Called to update the entity's position/logic.
      */
     public void tick() {
-//        if (this.tickCount == 1) System.out.println("棋子ID" + this.getUUID());
         //双端逻辑，处理一些基础事务
 
         ((ILivingEntityExtension) this).immDelight$cabuSubaperShunck();
@@ -255,13 +249,6 @@ public class PiecesHitboxEntity extends Mob implements TraceableEntity {
 
     protected void doOnClient(boolean flag) {
         if (this.level().isClientSide) {
-//            System.out.println("瑕棋子" + this.getUUID().toString() + "客户端tick：");
-//            System.out.println("瑕棋子客户端参数sentSpikeEvent：" + this.sentSpikeEvent);
-//            System.out.println("瑕棋子客户端参数isWaiting：" + this.isWaiting());
-//            System.out.println("瑕棋子服务端参数WaitingTime：" + this.warmupDelayTicks);
-//            System.out.println("瑕棋子客户端参数animationTicks：" + this.animationTicks);
-//            System.out.println("瑕棋子客户端tickCount：" + this.tickCount);
-//            System.out.println("瑕棋子客户端Range：" + this.getRadius());
             if (this.sentSpikeEvent) {
                 //一次性释放前摇粒子
                 for (int j = 0; j < 32; ++j) {
@@ -353,13 +340,6 @@ public class PiecesHitboxEntity extends Mob implements TraceableEntity {
 
     protected void doOnServer(boolean flag) {
         if (!this.level().isClientSide) {
-//            System.out.println("瑕棋子服务端tick：");
-//            System.out.println("瑕棋子服务端参数sentSpikeEvent：" + this.sentSpikeEvent);
-//            System.out.println("瑕棋子服务端参数isWaiting：" + this.isWaiting());
-//            System.out.println("瑕棋子服务端参数WaitingTime：" + this.warmupDelayTicks);
-//            System.out.println("瑕棋子服务端参数animationTicks：" + this.animationTicks);
-//            System.out.println("瑕棋子服务端tickCount：" + this.tickCount);
-//            System.out.println("瑕棋子服务端Range：" + this.getRadius());
             //校验等待状态，如果客户端的等待状态与服务端不同，将其同步
             if (this.getEntityData().get(DATA_WAITING) != flag) {
                 this.setWaiting(flag);
@@ -479,8 +459,6 @@ public class PiecesHitboxEntity extends Mob implements TraceableEntity {
                 }
             }
         }
-        //System.out.println("看看伤害:" + getDamage());
-        //System.out.println("现在在造成伤害，当前lifeTicks：" + animationTicks + ",这里是客户端吗？" + this.level().isClientSide);
 
     }
     //对单个目标实际造成伤害
@@ -548,41 +526,12 @@ public class PiecesHitboxEntity extends Mob implements TraceableEntity {
 
         return super.isAlliedTo(pEntity);
     }
-//    @Override
-//    public boolean addEffect(MobEffectInstance pEffectInstance, @Nullable Entity pEntity) {
-//        return false;
-//    }
     @Override
     public boolean isDeadOrDying() {
         return false;
     }
     @Override
     public boolean isAlive() {return !this.isRemoved();}
-
-//
-//    @Override
-//    protected void actuallyHurt(DamageSource pDamageSource, float pDamageAmount) {
-//        System.out.println("actHurt传入的数值是" + pDamageAmount);
-//        System.out.println("当前血量" + getHealth());
-//        super.actuallyHurt(pDamageSource,pDamageAmount);
-//    }
-//
-//    @Override
-//    public void setHealth(float health) {
-//        System.out.println("原版改血传入的数值是" + health);
-//    }
-//
-//    @Override
-//    public float getHealth() {
-//        return this.getMaxHealth();
-//    }
-//
-//    @Override
-//    public double getAttributeValue(@NotNull Attribute pAttribute) {
-//        double d = super.getAttributeValue(pAttribute);
-//        if (pAttribute == Attributes.MAX_HEALTH && d < 16) return 16;
-//        return d;
-//    }
 
     /*===========================下面是实现棋子之间的伤害倍率==============================*/
 

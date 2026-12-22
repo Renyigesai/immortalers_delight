@@ -1,6 +1,5 @@
 package com.renyigesai.immortalers_delight.api.mobbase;
 
-import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;

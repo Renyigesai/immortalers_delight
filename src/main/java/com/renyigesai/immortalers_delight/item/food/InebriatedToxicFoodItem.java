@@ -3,33 +3,20 @@ package com.renyigesai.immortalers_delight.item.food;
 import com.renyigesai.immortalers_delight.api.ILivingEntityExtension;
 import com.mojang.datafixers.util.Pair;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightMobEffect;
-//import com.renyigesai.immortalers_delight.potion.immortaleffects.GasPoisonEffect;
-//import com.renyigesai.immortalers_delight.potion.immortaleffects.InebriatedEffect;
-import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.jetbrains.annotations.NotNull;
 import vectorwing.farmersdelight.common.item.DrinkableItem;
-import vectorwing.farmersdelight.common.utility.TextUtils;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -90,9 +77,6 @@ public class InebriatedToxicFoodItem extends DrinkableItem {
                         int oldTime = livingEntity.hasEffect(ImmortalersDelightMobEffect.INEBRIATED.get()) ? livingEntity.getEffect(ImmortalersDelightMobEffect.INEBRIATED.get()).getDuration() : 0;
                         int time = pair.getFirst().getDuration() + oldTime;
                         int lv = pair.getFirst().getAmplifier() > oldLv ? pair.getFirst().getAmplifier() : oldLv;
-//                        if (DifficultyModeUtil.isPowerBattleMode() || livingEntity instanceof Player) {
-//                            addEffectWithoutCanBeAffected(livingEntity, new MobEffectInstance(pair.getFirst().getEffect(), time, lv), null);
-//                        } else
                             livingEntity.addEffect(new MobEffectInstance(pair.getFirst().getEffect(), time, lv));
                     }
                     else  livingEntity.addEffect(pair.getFirst());

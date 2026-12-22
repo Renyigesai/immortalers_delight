@@ -10,16 +10,11 @@ import java.util.Map;
 import java.util.UUID;
 import javax.annotation.Nullable;
 
-import com.renyigesai.immortalers_delight.client.particle.ShockWaveParticleOption;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightEntities;
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightParticleTypes;
 import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
-import net.minecraft.Util;
 import net.minecraft.commands.arguments.ParticleArgument;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.particles.ShriekParticleOption;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -28,19 +23,13 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
-import net.minecraft.util.Unit;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.ai.memory.MemoryModuleType;
-import net.minecraft.world.entity.animal.sniffer.Sniffer;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.PushReaction;
-import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
 
 /**
@@ -268,12 +257,6 @@ public class EffectCloudBaseEntity extends Entity implements TraceableEntity {
         super.tick();
         boolean flag = this.isWaiting(); // 当前是否处于等待状态
         float f = this.getRadius(); // 当前半径
-//        System.out.println(" ");
-//        System.out.println("client tick?" + this.level().isClientSide);
-//        System.out.println("waitTime:" + this.waitTime);
-//        System.out.println("lifeTicks:" + this.lifeTicks);
-//        System.out.println("isStarting:" + this.isStarting);
-//        System.out.println("isWaiting?" + flag);
 
         // 客户端逻辑：渲染粒子效果并处理动画进度
         if (this.level().isClientSide) {
@@ -442,16 +425,6 @@ public class EffectCloudBaseEntity extends Entity implements TraceableEntity {
      * @return
      */
     protected boolean doAdditionalAction(float range) {
-//        LivingEntity caster = this.getOwner();
-//        if (hurtOne.isAlive() && !hurtOne.isInvulnerable() && hurtOne != caster) {
-//            if (caster == null) {
-//
-//            } else {
-//                if (!caster.isAlliedTo(hurtOne) && !hurtOne.isAlliedTo(caster)) {
-//
-//                }
-//            }
-//        }
         return false;
     }
 

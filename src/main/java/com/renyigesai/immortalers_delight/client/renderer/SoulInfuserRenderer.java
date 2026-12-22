@@ -17,7 +17,6 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.block.entity.BeaconBlockEntity;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
@@ -110,7 +109,6 @@ public class SoulInfuserRenderer implements BlockEntityRenderer<SoulInfuserBlock
 
             if (blockEntity.getActions().getAnimationTime() > 0 && blockEntity.getActions().getAnimationTime() <= endTime) {
                 poseStack.pushPose();
-//                System.out.println("开始渲染警告图层");
                 //修正倒转
                 poseStack.translate(0.5D, 0.5D, 0.5D);
                 poseStack.mulPose(Axis.XP.rotationDegrees(180.0F));
@@ -145,15 +143,7 @@ public class SoulInfuserRenderer implements BlockEntityRenderer<SoulInfuserBlock
     //视角剔除
     @Override
     public boolean shouldRenderOffScreen(@NotNull SoulInfuserBlockEntity pBlockEntity) {
-//        int animType = pBlockEntity.getActions().getAnimationType();
-//        //在出现警告层这种巨幅渲染的时候不应用视角剔除，以免背向的时候看不到警告层
-//        if (animType == SoulInfuserAttackHelper.ID_AWAKEN
-//                || animType == SoulInfuserAttackHelper.ID_ATTACK_EXPLODE
-//                || animType == SoulInfuserAttackHelper.ID_ATTACK_FIRE_RING) {
-//            System.out.println("正确的动画类型");
             return true;
-//        }
-//        return BlockEntityRenderer.super.shouldRenderOffScreen(pBlockEntity);
     }
     //无视渲染距离
     @Override

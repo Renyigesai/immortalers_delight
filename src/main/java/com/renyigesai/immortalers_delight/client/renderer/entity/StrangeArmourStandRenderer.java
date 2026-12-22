@@ -2,7 +2,6 @@ package com.renyigesai.immortalers_delight.client.renderer.entity;
 
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.client.model.StrangeArmourStandModel;
-import com.renyigesai.immortalers_delight.entities.living.SkelverfishThrasher;
 import com.renyigesai.immortalers_delight.entities.living.StrangeArmourStand;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;

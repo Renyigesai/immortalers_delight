@@ -93,8 +93,6 @@ public class SoulFireHitboxEntity extends BaseHitboxEntity{
                     }
                 }
             }
-            //System.out.println("看看伤害:" + getDamage());
-            //System.out.println("现在在造成伤害，当前lifeTicks：" + animationTicks + ",这里是客户端吗？" + this.level().isClientSide);
         }
     }
 

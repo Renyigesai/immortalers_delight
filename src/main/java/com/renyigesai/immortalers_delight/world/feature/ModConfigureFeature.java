@@ -24,7 +24,6 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 
 import java.util.List;
 
-import static com.renyigesai.immortalers_delight.init.ImmortalersDelightBlocks.HIMEKAIDO_LEAVES;
 import static com.renyigesai.immortalers_delight.init.ImmortalersDelightBlocks.HIMEKAIDO_LOG;
 
 public class ModConfigureFeature {
@@ -113,10 +112,6 @@ public class ModConfigureFeature {
     public static ResourceKey<ConfiguredFeature<?,?>> registerKey(String name) {
         return ResourceKey.create(Registries.CONFIGURED_FEATURE, new ResourceLocation(ImmortalersDelightMod.MODID, name));
     }
-
-//    public static ResourceKey<ConfiguredFeature<?, ?>> createKey(String pName) {
-//        return ResourceKey.create(Registries.CONFIGURED_FEATURE, new ResourceLocation(pName));
-//    }
 
     /**
      * 四参注册机，

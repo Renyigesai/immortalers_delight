@@ -26,7 +26,6 @@ public class LevelUpEnchantmentTrigger extends SimpleCriterionTrigger<LevelUpEnc
     public void trigger(ServerPlayer player) {
         // 第二个参数是“条件校验器”，true表示无条件触发
         this.trigger(player, instance -> true);
-//        System.out.println("触发条件");
     }
 
     // ===================== 触发条件实例（CriterionInstance） =====================
@@ -36,15 +35,5 @@ public class LevelUpEnchantmentTrigger extends SimpleCriterionTrigger<LevelUpEnc
             super(ID, playerPredicate);
         }
 
-        // 序列化：将条件写入JSON（无额外条件则返回空对象）
-//        @Override
-//        public JsonObject serializeToJson(DeserializationContext context) {
-//            return new JsonObject();
-//        }
-//        public @NotNull JsonObject serializeToJson(SerializationContext pConditions) {
-//            JsonObject jsonobject = new JsonObject();
-//            jsonobject.add("player", this.player.toJson(pConditions));
-//            return jsonobject;
-//        }
     }
 }

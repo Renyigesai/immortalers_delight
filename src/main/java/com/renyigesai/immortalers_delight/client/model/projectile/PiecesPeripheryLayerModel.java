@@ -92,26 +92,12 @@ public class PiecesPeripheryLayerModel <T extends Entity> extends EntityModel<T>
             this.periphery.yScale = (float) coreScales.getPositionAtTime(ageInTicks).y();
             this.periphery.zScale = (float) coreScales.getPositionAtTime(ageInTicks).z();
 
-//            if (limbSwingAmount >= 3) {
-//
-//            } else if (limbSwingAmount >= 2) {
-//
-//            } else if (limbSwingAmount >= 1) {
-//
-//            }
         } else {
             AnimationHelper coreRotations = new AnimationHelper(this.rootRotationIdleXia);
             this.root.xRot = (float) coreRotations.getPositionAtTime(ageInTicks).x() * ((float)Math.PI / 180F);
             this.root.yRot = (float) coreRotations.getPositionAtTime(ageInTicks).y() * ((float)Math.PI / 180F);
             this.root.zRot = (float) coreRotations.getPositionAtTime(ageInTicks).z() * ((float)Math.PI / 180F);
 
-//            if (limbSwingAmount >= 3) {
-//
-//            } else if (limbSwingAmount >= 2) {
-//
-//            } else if (limbSwingAmount >= 1) {
-//
-//            }
         }
 
     }

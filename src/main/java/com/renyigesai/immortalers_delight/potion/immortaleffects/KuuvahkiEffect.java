@@ -37,7 +37,6 @@ import net.minecraftforge.fml.common.Mod;
 import org.jetbrains.annotations.Nullable;
 
 import javax.annotation.Nonnull;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -146,7 +145,6 @@ public class KuuvahkiEffect {
      */
     private static void onImmortalEffectRemove (LivingEntity hurtOne, int lv) {
         if (lv < 0) return;
-        //UUID uuid = entity.getUUID();
         spawnBomb(hurtOne, lv);
     }
 

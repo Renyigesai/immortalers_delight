@@ -1,7 +1,6 @@
 package com.renyigesai.immortalers_delight.init;
 
 import net.minecraft.world.level.block.state.properties.BlockSetType;
-import net.minecraft.world.level.block.state.properties.WoodType;
 
 import static net.minecraft.world.level.block.state.properties.WoodType.register;
 

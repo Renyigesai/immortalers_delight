@@ -3,7 +3,6 @@ package com.renyigesai.immortalers_delight.event;
 import com.mojang.datafixers.util.Pair;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.client.particle.IntParticleOption;
-import com.renyigesai.immortalers_delight.client.particle.ShockWaveParticleOption;
 import com.renyigesai.immortalers_delight.entities.projectile.KiBlastEntity;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightFoodProperties;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
@@ -14,11 +13,9 @@ import com.renyigesai.immortalers_delight.potion.GasPoisonMobEffect;
 import com.renyigesai.immortalers_delight.potion.MagicalReverseMobEffect;
 import com.renyigesai.immortalers_delight.potion.MagicalReversePotionEffect;
 import com.renyigesai.immortalers_delight.potion.PrehistoricPowersMobEffect;
-import com.renyigesai.immortalers_delight.potion.immortaleffects.DeathlessEffect;
 import com.renyigesai.immortalers_delight.potion.immortaleffects.FreezeEffect;
 import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
 import com.renyigesai.immortalers_delight.util.task.TimekeepingTask;
-import net.minecraft.client.gui.font.glyphs.BakedGlyph;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -27,7 +24,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -39,7 +35,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.piglin.AbstractPiglin;
 import net.minecraft.world.entity.monster.piglin.PiglinBrute;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -336,67 +331,8 @@ public class FoodItemEventHelper {
                     itemStack.shrink(1);
                 }
             }
-            //诡异香肠喂狗
-//            if (itemStack.getItem() == ImmortalersDelightItems.BIZARRE_SAUSAGE.get()) {
-//                if (target.getType().is(ModTags.DOG_FOOD_USERS)) {
-//                    boolean isTameable = target instanceof TamableAnimal;
-//                    if (target.isAlive() && (!isTameable || ((TamableAnimal)target).isTame()) && itemStack.getItem().equals(ModItems.DOG_FOOD.get())) {
-//                        target.setHealth(target.getMaxHealth());
-//
-//                        for (Pair<MobEffectInstance, Float> pair : Objects.requireNonNull(itemStack.getFoodProperties(player)).getEffects()) {
-//                            if (pair.getFirst().getEffect().isBeneficial()) target.addEffect(new MobEffectInstance(pair.getFirst()));
-//                            else target.addEffect(new MobEffectInstance(ImmortalersDelightMobEffect.BURN_THE_BOATS.get(), 12000, 3));
-//                        }
-//
-//                        target.level().playSound((Player)null, target.blockPosition(), SoundEvents.GENERIC_EAT, SoundSource.PLAYERS, 0.8F, 0.8F);
-//
-//                        for(int i = 0; i < 5; ++i) {
-//                            double xSpeed = MathUtils.RAND.nextGaussian() * 0.02;
-//                            double ySpeed = MathUtils.RAND.nextGaussian() * 0.02;
-//                            double zSpeed = MathUtils.RAND.nextGaussian() * 0.02;
-//                            target.level().addParticle(ModParticleTypes.STAR.get(),target.getRandomX(1.0), target.getRandomY() + 0.5, target.getRandomZ(1.0), xSpeed, ySpeed, zSpeed);
-//                        }
-//
-//                        if (itemStack.getCraftingRemainingItem() != ItemStack.EMPTY && !player.isCreative()) {
-//                            player.addItem(itemStack.getCraftingRemainingItem());
-//                            itemStack.shrink(1);
-//                        }
-//
-//                        event.setCancellationResult(InteractionResult.SUCCESS);
-//                        event.setCanceled(true);
-//                    }
-//                }
-//            }
         }
     }
-
-//    private static void addInebriatedEffect(ItemStack stack, Level level, LivingEntity livingEntity) {
-//        // 从物品栈中获取具体的物品
-//        Item item = stack.getItem();
-//        // 检查该物品是否为可食用物品
-//        if (item.isEdible()) {
-//            // 遍历物品的食物属性中定义的所有药水效果及其概率
-//            for (Pair<MobEffectInstance, Float> pair : stack.getFoodProperties(livingEntity).getEffects()) {
-//                // 条件判断：
-//                // 1. 当前不是客户端，因为药水效果的添加通常在服务器端处理，以保证数据一致性。
-//                // 2. 药水效果实例不为空，确保有有效的药水效果。
-//                // 3. 药水效果为我们指定的酒精效果
-//                if (!level.isClientSide && pair.getFirst() != null) {
-//                    if (pair.getFirst().getEffect() == ImmortalersDelightMobEffect.INEBRIATED.get()) {
-//                        // 创建一个新的药水效果实例，使用原有的药水效果实例作为模板。
-//                        // 然后将该药水效果添加到食用物品的实体上。
-//                        int oldLv = livingEntity.hasEffect(ImmortalersDelightMobEffect.INEBRIATED.get()) ? livingEntity.getEffect(ImmortalersDelightMobEffect.INEBRIATED.get()).getAmplifier() : 0;
-//                        int oldTime = livingEntity.hasEffect(ImmortalersDelightMobEffect.INEBRIATED.get()) ? livingEntity.getEffect(ImmortalersDelightMobEffect.INEBRIATED.get()).getDuration() : 0;
-//                        int time = pair.getFirst().getDuration() + oldTime;
-//                        int lv = pair.getFirst().getAmplifier() > oldLv ? pair.getFirst().getAmplifier() : oldLv;
-//                        livingEntity.addEffect(new MobEffectInstance(pair.getFirst().getEffect(),time,lv));
-//                        //InebriatedEffect.applyImmortalEffect(livingEntity,(double) time / 20 + 0.1,lv);
-//                    }
-//                    else  livingEntity.addEffect(pair.getFirst());
-//                }
-//            }
-//        }
-//    }
 
     @SubscribeEvent
     public static void onLivingUpdate(LivingEvent.LivingTickEvent event) {

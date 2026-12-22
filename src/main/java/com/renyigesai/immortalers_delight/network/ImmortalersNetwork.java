@@ -5,7 +5,6 @@ import com.renyigesai.immortalers_delight.message.AntiqueToolKeyC2SPackage;
 import com.renyigesai.immortalers_delight.message.ImmortalersEffectMessage;
 import com.renyigesai.immortalers_delight.message.KeyAuxiliaryMessage;
 import com.renyigesai.immortalers_delight.message.PowerBattleModeMessage;
-import com.renyigesai.immortalers_delight.message.SnifferSaddleMessage;
 import com.renyigesai.immortalers_delight.message.SnifferRidingViewMessage;
 import com.renyigesai.immortalers_delight.message.SnifferSaddleMenuMessage;
 import com.renyigesai.immortalers_delight.message.TerracottaGolemMessage;

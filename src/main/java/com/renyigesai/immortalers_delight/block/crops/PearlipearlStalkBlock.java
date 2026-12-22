@@ -10,7 +10,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -26,7 +25,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -217,7 +215,6 @@ public class PearlipearlStalkBlock extends HorizontalDirectionalBlock implements
         // 获取点击位置下方方块的状态
         BlockState blockstate = pContext.getLevel().getBlockState(pContext.getClickedPos().below());
         // 获取点击位置的流体状态
-        //FluidState fluidstate = pContext.getLevel().getFluidState(pContext.getClickedPos());
         // 判断下方方块是否是此方块
         boolean flag = blockstate.is(this);
         // 创建方块状态，设置水logged和朝向

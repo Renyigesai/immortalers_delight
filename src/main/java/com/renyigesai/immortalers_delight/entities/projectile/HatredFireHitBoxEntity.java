@@ -4,7 +4,6 @@ import com.renyigesai.immortalers_delight.client.particle.IntParticleOption;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightEntities;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightParticleTypes;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -64,9 +63,7 @@ public class HatredFireHitBoxEntity extends BaseHitboxEntity{
     @Override
     protected void clientTick() {
         //根据动画进度释放粒子
-//        if (this.animationTicks > 0) {
             updateParticles(this.getRadius());
-//        }
 
     }
 
@@ -112,28 +109,6 @@ public class HatredFireHitBoxEntity extends BaseHitboxEntity{
         }
 
 
-        // 生成粒子
-//        for(int j = 0; j < i; ++j) {
-//            ParticleOptions particleoptions = ImmortalersDelightParticleTypes.HATRED_FLAME.get();
-//            if (level().getRandom().nextBoolean()) particleoptions = ParticleTypes.PORTAL;
-//            if (level().getRandom().nextInt(4) > 0) particleoptions = ParticleTypes.WITCH;
-//            // 随机计算粒子在圆上的位置（极坐标转直角坐标）
-//            float f2 = this.random.nextFloat() * ((float)Math.PI * 2F); // 随机角度
-//            float f3 = Mth.sqrt(this.random.nextFloat()) * f1; // 随机距离（确保在圆内均匀分布）
-//            double d0 = this.getX() + (double)(Mth.cos(f2) * f3); // X坐标
-//            double d2 = this.getY() + (double)(this.random.nextFloat() * f1) ; // Y坐标
-//            double d4 = this.getZ() + (double)(Mth.sin(f2) * f3); // Z坐标
-//
-//            // 粒子运动速度
-//            double d5, d6, d7;
-//            // 随机轻微速度
-//            d5 = (0.5D - this.random.nextDouble()) * 0.15D;
-//            d6 = (double)0.01F;
-//            d7 = (0.5D - this.random.nextDouble()) * 0.15D;
-//
-//            // 向世界添加粒子（始终可见）
-//            this.level().addAlwaysVisibleParticle(particleoptions, d0, d2, d4, d5, d6, d7);
-//        }
     }
     @Override
     protected void attackTick() {
@@ -161,8 +136,6 @@ public class HatredFireHitBoxEntity extends BaseHitboxEntity{
                     }
                 }
             }
-            //System.out.println("看看伤害:" + getDamage());
-            //System.out.println("现在在造成伤害，当前lifeTicks：" + animationTicks + ",这里是客户端吗？" + this.level().isClientSide);
         }
     }
 }

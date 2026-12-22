@@ -173,8 +173,6 @@ public class SurveyorFangEntity extends Entity implements TraceableEntity {
                         double d5 = i >= 12 ? 0.35D :(this.random.nextDouble() * 2.0D - 1.0D) * 0.3D;
                         this.level().addParticle(type, d0, d1 + 1.0D, d2, d3, d4, d5);
                     }
-                    //System.out.println("看看伤害:" + getDamage());
-                    //System.out.println("现在在刷新粒子，当前lifeTicks：" + lifeTicks);
                 }
             }
         } else if (--this.warmupDelayTicks < 0) {
@@ -184,8 +182,6 @@ public class SurveyorFangEntity extends Entity implements TraceableEntity {
                 for(LivingEntity livingentity : this.level().getEntitiesOfClass(LivingEntity.class, selection)) {
                     this.dealDamageTo(livingentity);
                 }
-                //System.out.println("看看伤害:" + getDamage());
-                //System.out.println("现在在造成伤害，当前lifeTicks：" + lifeTicks + ",这里是客户端吗？" + this.level().isClientSide);
             }
 
             if (!this.sentSpikeEvent) {

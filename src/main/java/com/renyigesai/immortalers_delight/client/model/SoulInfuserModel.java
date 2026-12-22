@@ -5,25 +5,15 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod; // 替换为你的Mod主类
 import com.renyigesai.immortalers_delight.block.soul_infuser.SoulInfuserBlockEntity;
 import com.renyigesai.immortalers_delight.client.animation.SoulInfuserAnimation;
-import com.renyigesai.immortalers_delight.client.animation.custom.AnimationHelper;
 import com.renyigesai.immortalers_delight.client.animation.custom.SoulInfuserAnimations;
-import net.minecraft.client.animation.AnimationDefinition;
-import net.minecraft.client.animation.KeyframeAnimations;
-import net.minecraft.client.animation.definitions.SnifferAnimation;
-import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
-import org.joml.Vector3f;
-
-import java.util.Map;
 
 public class SoulInfuserModel<T extends Entity> extends HierarchicalModel<T> {
 
@@ -130,8 +120,6 @@ public class SoulInfuserModel<T extends Entity> extends HierarchicalModel<T> {
 
     //用于方块实体渲染
     public void setupAnim(SoulInfuserBlockEntity blockEntity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-//        this.head.xRot = headPitch * ((float)Math.PI / 180F);
-//        this.head.yRot = netHeadYaw * ((float)Math.PI / 180F);
         resetAnim();
         this.animate(blockEntity.getActions().awakenAnimationState, SoulInfuserAnimation.awaken, ageInTicks);
         this.animate(blockEntity.getActions().idleAnimationState, SoulInfuserAnimation.idle, ageInTicks);
@@ -176,16 +164,6 @@ public class SoulInfuserModel<T extends Entity> extends HierarchicalModel<T> {
             case 7: SoulInfuserAnimations.AttackFireball.apply(this, ageInTicks); break;
             case 14: SoulInfuserAnimations.Die.apply(this, ageInTicks); break;
             default: break; // ID 15 (ID_NONE) 保持 resetAnim 的初始静止姿势
-//            case 0: SoulInfuserAnimations.Awaken.apply(this, ageInTicks); break;
-//            case 1: SoulInfuserAnimations.Idle.apply(this, ageInTicks); break;
-//            case 2: SoulInfuserAnimations.AttackFireRain.apply(this, ageInTicks); break;
-//            case 3: SoulInfuserAnimations.AttackExplode.apply(this, ageInTicks); break;
-//            case 4: SoulInfuserAnimations.AttackColumn.apply(this, ageInTicks); break;
-//            case 5: SoulInfuserAnimations.AttackSummon.apply(this, ageInTicks); break;
-//            case 6: SoulInfuserAnimations.AttackFireRing.apply(this, ageInTicks); break;
-//            case 7: SoulInfuserAnimations.AttackFireball.apply(this, ageInTicks); break;
-//            case 14: SoulInfuserAnimations.Die.apply(this, ageInTicks); break;
-//            default: break; // ID 15 (ID_NONE) 保持 resetAnim 的初始静止姿势
         }
     }
 

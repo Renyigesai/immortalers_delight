@@ -42,10 +42,6 @@ public class InebriatedEffect {
         return entityHasEffect;
     }
 
-//    public static void setEntityMap(Map<UUID, Long> pEntityMap) {
-//        timeToEntity.
-//    }
-
     /**
      * 对指定的生物实体应用特殊效果，输入实体与持续时间（秒）
      * @param entity
@@ -82,9 +78,6 @@ public class InebriatedEffect {
         entityHasEffect.put(uuid,effectData);
         System.out.println("应用了 " + durationSeconds + " 秒的特殊效果在实体 " + uuid + " 上");
         ImmortalersDelightMod.LOGGER.info("应用了 " + durationSeconds + " 秒的特殊效果在实体 " + uuid + " 上");
-//        if (!entity.level().isClientSide()) {
-//            InebriatedMapSaveLoadHelper.saveEntityHasEffect(entity.level(), entityHasEffect);
-//        }
     }
 
     /**
@@ -118,8 +111,6 @@ public class InebriatedEffect {
         /*
         如果当前系统时间超过了结束时刻，取消效果（将实体从Map中移除，取消计划任务）
          */
-//        ImmortalersDelightMod.LOGGER.info("你这B玩意还有多久结束？" + (expireTime - TimekeepingTask.getImmortalTickTime()) / 1000 + "秒");
-//        ImmortalersDelightMod.LOGGER.info("附一个现在的时间" + TimekeepingTask.getImmortalTickTime());
         if (TimekeepingTask.getImmortalTickTime() > expireTime) {
             removeImmortalEffect(entity);
             entity.addEffect(new MobEffectInstance(ImmortalersDelightMobEffect.INEBRIATED.get(),1,0,false,false));
@@ -133,20 +124,9 @@ public class InebriatedEffect {
             // 输出读取到的 Map
 
             if (task == null) {
-//                ImmortalersDelightMod.LOGGER.info("WTF怎么没找到计划任务？让我看看现在的实体表是什么玩意");
-//                for (Map.Entry<UUID, EffectData> entry : entityHasEffect.entrySet()) {
-//                    UUID uuid1 = entry.getKey();
-//                    EffectData effectData = entry.getValue();
-//                    ImmortalersDelightMod.LOGGER.info("UUID: " + uuid1 + ", Effect Level: " + effectData.getAmplifier() +
-//                            ", Duration: " + effectData.getType() + ", Task ID " + effectData.getTaskId());
-//                }
-
                 Long durationTime = expireTime - TimekeepingTask.getImmortalTickTime();
-//                ImmortalersDelightMod.LOGGER.info("你这B玩意还有多久结束？" + durationTime);
                 ScheduledExecuteTask newTask = buildEffectTask(taskID,entity,durationTime/1000,entityHasEffect.get(uuid).getAmplifier());
                 newTask.start();
-//                System.out.println("计划任务异常！已创建新的计划任务");
-//                ImmortalersDelightMod.LOGGER.info("计划任务异常！已创建新的计划任务");
             }
 
         }
@@ -162,9 +142,6 @@ public class InebriatedEffect {
         entityHasEffect.remove(uuid);
         System.out.println("已将实体" + uuid + "从携带者列表中移除");
         ImmortalersDelightMod.LOGGER.info("已将实体" + uuid + "从携带者列表中移除");
-//        if (!entity.level().isClientSide()) {
-//            InebriatedMapSaveLoadHelper.saveEntityHasEffect(entity.level(), entityHasEffect);
-//        }
     }
     /**
      * 用于去除指定实体的特殊效果时进行善后的方法
@@ -225,7 +202,6 @@ public class InebriatedEffect {
             ImmortalersDelightMod.LOGGER.info("UUID: " + uuid + ", Effect Level: " + effectData.getAmplifier() +
                     ", Duration: " + effectData.getTime() + ", Task ID " + effectData.getTaskId());
         }
-        //entityHasEffect = new ConcurrentHashMap<>();
             /*
             遍历存盘的Map，将存盘的Map数据同步到新Map
              */

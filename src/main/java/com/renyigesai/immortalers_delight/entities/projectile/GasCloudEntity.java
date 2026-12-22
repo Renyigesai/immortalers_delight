@@ -1,9 +1,7 @@
 package com.renyigesai.immortalers_delight.entities.projectile;
 
-import com.google.common.collect.Lists;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.client.particle.IntParticleOption;
-import com.renyigesai.immortalers_delight.client.particle.ShockWaveParticleOption;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightEntities;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightMobEffect;
@@ -229,7 +227,6 @@ public class GasCloudEntity extends EffectCloudBaseEntity{
                         0.0D             // 速度（无作用）
                 );
             } else if (level.isClientSide()) {
-                //System.out.println("生成冲击波粒子");
                 level.addAlwaysVisibleParticle(particleOption, x, y, z, 0.0D, 0.0D, 0.0D);
             }
         }

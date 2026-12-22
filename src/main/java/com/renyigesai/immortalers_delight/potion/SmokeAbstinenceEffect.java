@@ -6,7 +6,6 @@ import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -22,10 +21,6 @@ import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Supplier;
-
 public class SmokeAbstinenceEffect extends BaseMobEffect {
     public SmokeAbstinenceEffect() {
         super(MobEffectCategory.BENEFICIAL,-6710887);
@@ -33,7 +28,6 @@ public class SmokeAbstinenceEffect extends BaseMobEffect {
 
     @Override
     public void applyEffectTickInControl(LivingEntity pLivingEntity, int pAmplifier) {
-        //super.applyEffectTick(pLivingEntity, pAmplifier);
         if (pLivingEntity.level().isClientSide()){
             return;
         }

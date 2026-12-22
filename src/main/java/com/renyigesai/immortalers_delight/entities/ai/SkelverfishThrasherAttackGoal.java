@@ -1,15 +1,11 @@
 package com.renyigesai.immortalers_delight.entities.ai;
 
-import com.renyigesai.immortalers_delight.entities.living.ArmetSpiritBase;
 import com.renyigesai.immortalers_delight.entities.living.SkelverfishThrasher;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
-import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import org.jetbrains.annotations.NotNull;
-
-import java.util.EnumSet;
 
 public class SkelverfishThrasherAttackGoal extends MeleeAttackGoal {
     private final int ANIMATION_DURATION = 10;//动画时长

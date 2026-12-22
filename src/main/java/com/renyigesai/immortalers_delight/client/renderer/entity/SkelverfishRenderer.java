@@ -16,11 +16,6 @@ public class SkelverfishRenderer extends SilverfishRenderer {
         this.addLayer(new SkelverfishAmbusherEyesLayer<>(this));
     }
 
-//    @Override
-//    protected void scale(SkelverfishBase pLivingEntity, PoseStack pMatrixStack, float pPartialTickTime) {
-//        pMatrixStack.scale(0.5F, 0.5F, 0.5F);
-//    }
-//
     @Override
     public ResourceLocation getTextureLocation(Silverfish pEntity) {
         return TEXTURE;

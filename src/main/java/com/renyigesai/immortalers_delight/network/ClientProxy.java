@@ -6,37 +6,19 @@ import com.renyigesai.immortalers_delight.message.client.ClientPacketHandlers;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.multiplayer.ClientPacketListener;
-import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
-import net.minecraft.client.renderer.blockentity.SkullBlockRenderer;
-import net.minecraft.client.renderer.entity.EntityRenderers;
-import net.minecraft.client.renderer.entity.ItemRenderer;
-import net.minecraft.client.renderer.entity.ThrownItemRenderer;
-import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.CrossbowItem;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
-import net.minecraftforge.client.event.EntityRenderersEvent;
-import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
-import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
-import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 import javax.annotation.Nullable;
 import java.util.*;
-import java.util.concurrent.Callable;
 
 @OnlyIn(Dist.CLIENT)
 @Mod.EventBusSubscriber(modid = ImmortalersDelightMod.MODID, value = Dist.CLIENT)
@@ -70,11 +52,6 @@ public class ClientProxy extends CommonProxy {
         syncedPowerBattleMode = null;
     }
 
-//    @OnlyIn(Dist.CLIENT)
-//    public static Callable<BlockEntityWithoutLevelRenderer> getTEISR() {
-//        return CMItemstackRenderer::new;
-//    }
-
 
     public Player getClientSidePlayer() {
         return Minecraft.getInstance().player;
@@ -91,16 +68,6 @@ public class ClientProxy extends CommonProxy {
     public boolean isFirstPersonPlayer(Entity entity) {
         return entity.equals(Minecraft.getInstance().cameraEntity) && Minecraft.getInstance().options.getCameraType().isFirstPerson();
     }
-//
-//    @Override
-//    public Object getISTERProperties() {
-//        return new CMItemRenderProperties();
-//    }
-//
-//    @Override
-//    public Object getArmorRenderProperties() {
-//        return new CustomArmorRenderProperties();
-//    }
 
     public void clearSoundCacheFor(Entity entity) {
         ENTITY_SOUND_INSTANCE_MAP.remove(entity.getId());
@@ -125,7 +92,6 @@ public class ClientProxy extends CommonProxy {
             return Minecraft.getInstance().options.keySprint.isDown();
         }
         if (keyType == 2) {
-            //return ModKeybind.KEY_ABILITY.consumeClick();
             return false;
         }
         if (keyType == 3) {
@@ -135,15 +101,12 @@ public class ClientProxy extends CommonProxy {
             return Minecraft.getInstance().options.keyShift.isDown();
         }
         if (keyType == 5) {
-            //return ModKeybind.HELMET_KEY_ABILITY.isDown();
             return false;
         }
         if (keyType == 6) {
-            //return ModKeybind.CHESTPLATE_KEY_ABILITY.isDown();
             return false;
         }
         if (keyType == 7) {
-            //return ModKeybind.BOOTS_KEY_ABILITY.isDown();
             return false;
         }
         return false;

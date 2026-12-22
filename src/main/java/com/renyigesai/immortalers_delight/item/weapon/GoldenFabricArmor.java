@@ -2,19 +2,12 @@ package com.renyigesai.immortalers_delight.item.weapon;
 
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightMobEffect;
-//import com.renyigesai.immortalers_delight.potion.immortaleffects.BaseImmortalEffect;
-//import com.renyigesai.immortalers_delight.potion.immortaleffects.GasPoisonEffect;
 import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageSources;
-import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.ItemStack;
@@ -27,9 +20,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 @Mod.EventBusSubscriber
 public class GoldenFabricArmor extends ArmorItem {
@@ -80,7 +71,6 @@ public class GoldenFabricArmor extends ArmorItem {
         LivingEntity hurtOne = evt.getEntity();
         ItemStack itemStackHelm = hurtOne.getItemBySlot(EquipmentSlot.HEAD);
         if (!(itemStackHelm.getItem() instanceof GoldenFabricArmor)) return;
-        //GasPoisonEffect.removeImmortalEffect(hurtOne);
         hurtOne.removeEffect(ImmortalersDelightMobEffect.GAS_POISON.get());
         if (evt.getSource().getEntity() instanceof LivingEntity attacker){
 

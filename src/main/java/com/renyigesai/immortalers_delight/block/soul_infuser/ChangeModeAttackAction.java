@@ -52,7 +52,6 @@ public class ChangeModeAttackAction extends SoulInfuserAttackAction{
     @Override
     public void startAction() {
         super.startAction();
-//        this.attackStep++;
         this.attackStep = this.attackHelper.getModeID() - 1;
         if (attackStep < 0 || attackStep > 2) attackStep = 0;
         if (this.attackHelper.toolEntity != null) {
@@ -64,7 +63,6 @@ public class ChangeModeAttackAction extends SoulInfuserAttackAction{
             }
         }
 
-//        System.out.println("服务端更新连招ID：" + this.attackStep);
     }
 
     @Override
@@ -116,7 +114,6 @@ public class ChangeModeAttackAction extends SoulInfuserAttackAction{
             //释放大量灵魂弹
             if (attackTime >24 && attackTime <= 56) {
                 this.attackHelper.shootSoulFireBallRandom(level,pos.above(2));
-//            if (attackTime % 5 == 0) shootSoulFireBallToPos();
             }
 
             //AOE伤害
@@ -188,7 +185,6 @@ public class ChangeModeAttackAction extends SoulInfuserAttackAction{
             if ( this.attackStep < 2) this.attackStep++;
             else this.attackStep = 0;
 
-//            System.out.println("客户端更新连招ID：" + this.attackStep);
         }
         if (this.attackStep == 1) {
             //前摇期间特效
@@ -378,11 +374,7 @@ public class ChangeModeAttackAction extends SoulInfuserAttackAction{
                 }
                 e.hurt(source, (float) damage);
 
-//                if (level instanceof ServerLevel serverLevel) {
-//                    Vec3 targetPos = e.getEyePosition();
-//                    //缓存伤害过的实体避免重复伤害
                 victims.put(e, e.tickCount + 20);
-//                }
             }
         }
         level.playSound((Player)null, center.x(), center.y(),center.z(), SoundEvents.GENERIC_EXPLODE, SoundSource.NEUTRAL, 1.5F, 1.0F);
@@ -445,7 +437,6 @@ public class ChangeModeAttackAction extends SoulInfuserAttackAction{
      */
     private void spawnRing(Level level,BlockPos pos,int radius) {
 
-//        System.out.println("spawnRing尝试生成地面环");
         if (radius <= 0) return;
 
         // 根据半径动态计算角度步进，保证圆周上格子间距大致为 1 格，避免半径越大点越稀疏或半径小时点重叠过密
@@ -486,13 +477,11 @@ public class ChangeModeAttackAction extends SoulInfuserAttackAction{
         // 先检查基准高度本身是否已经是合适的地面
         BlockPos groundPos = findGround(level,mutablePos, baseY, 4);
         if (groundPos == null) {
-//            System.out.println("trySpawnAt高度差超过限制");
             return; // 高度差超过限制，跳过该坐标
         }
 
         BlockState state = level.getBlockState(groundPos);
         if (state.isAir()) {
-//            System.out.println("trySpawnAt发现地面是空气");
             return; // 理论上 findGround 已经保证非空气，这里是双重保险
         }
 
@@ -524,7 +513,6 @@ public class ChangeModeAttackAction extends SoulInfuserAttackAction{
             }
         }
 
-//        System.out.println("findGround没有找到地面：" + mutablePos);
         return null; // 超出范围仍未找到地面
     }
 
@@ -534,7 +522,6 @@ public class ChangeModeAttackAction extends SoulInfuserAttackAction{
     private void spawnParticleAt(Level level ,BlockPos pos, BlockState state) {
         // 注意：这里的方块状态应该是"地面方块"本身的状态，而不是above()那一格的状态
         BlockState groundState = level.getBlockState(pos);
-//        System.out.println("spawnParticleAt检查地面" + groundState);
 
         level.addParticle(
                 new net.minecraft.core.particles.BlockParticleOption(ImmortalersDelightParticleTypes.RISE_BLOCK.get(), groundState),
@@ -666,91 +653,5 @@ public class ChangeModeAttackAction extends SoulInfuserAttackAction{
             }
         }
     }
-//
-//    /**
-//     * 以 Boss 为中心，沿阿基米德螺旋线由内而外生成 48 个地火漩涡
-//     */
-//    public static void castSpiralSoulFireBurst(Level level, LivingEntity caster, float damage) {
-//        if (level.isClientSide || caster == null) return;
-//
-//        final int totalCount = 48;        // 共计 48 个地火
-//        final double r0 = 1.5D;           // 起始内圈半径（避开 Boss 自身碰撞箱）
-//        final double pitch = 3.0D;        // 每圈半径差（螺距 = 3）
-//        final double b = pitch / (2.0D * Math.PI); // 极坐标斜率系数 b ≈ 0.477
-//        final double pointSpacing = 2.0D; // 地火间的空间弧长间距（保持密度均匀）
-//        final float hitboxRadius = 1.5F;  // 伤害半径
-//
-//        // 垂直高度安全探测区间
-//        double minY = caster.getY() - 3.0D;
-//        double maxY = caster.getY() + 3.0D;
-//
-//        double currentRadius = r0;
-//        double currentTheta = 0.0D; // 当前旋转弧度
-//
-//        for (int i = 0; i < totalCount; i++) {
-//            // 1. 根据当前极坐标 (currentRadius, currentTheta) 计算水平绝对坐标
-//            double targetX = caster.getX() + currentRadius * Math.cos(currentTheta);
-//            double targetZ = caster.getZ() + currentRadius * Math.sin(currentTheta);
-//
-//            // 2. 依次顺延破土延时：每个地火比上一个晚 1 tick (0.05秒)
-//            // 48 个地火在 48 ticks (2.4秒) 内如多米诺骨牌般向外席卷破土，极具压迫感
-//            int warmupDelay = i * 1;
-//
-//            // 3. 生成地火实体
-//            spawnSoulFireHitBoxEntity(level, targetX, targetZ, minY, maxY, (float) currentTheta, warmupDelay, damage, hitboxRadius, caster);
-//
-//            // 4. 等弧长步进迭代：半径越大，转动的角度增量 dTheta 相应变小，确保间距均匀
-//            double dTheta = pointSpacing / Math.sqrt(currentRadius * currentRadius + b * b);
-//            currentTheta += dTheta;
-//            currentRadius = r0 + b * currentTheta;
-//        }
-//    }
-//
-//    /**
-//     * 坚固承载面探测与实体生成（同上，支持复杂台阶/半砖地形自适应）
-//     */
-//    private static void spawnSoulFireHitBoxEntity(Level level, double pX, double pZ, double pMinY, double pMaxY,
-//                                            float pYRot, int pWarmupDelay, float damage, float radius, LivingEntity owner) {
-//        BlockPos checkPos = BlockPos.containing(pX, pMaxY, pZ);
-//        if (!level.hasChunkAt(checkPos)) return; // 边界保护
-//
-//        boolean foundGround = false;
-//        double surfaceYOffset = 0.0D;
-//
-//        do {
-//            BlockPos belowPos = checkPos.below();
-//            BlockState belowState = level.getBlockState(belowPos);
-//
-//            if (belowState.isFaceSturdy(level, belowPos, Direction.UP)) {
-//                if (!level.isEmptyBlock(checkPos)) {
-//                    BlockState currentState = level.getBlockState(checkPos);
-//                    VoxelShape collisionShape = currentState.getCollisionShape(level, checkPos);
-//                    if (!collisionShape.isEmpty()) {
-//                        surfaceYOffset = collisionShape.max(Direction.Axis.Y);
-//                    }
-//                }
-//                foundGround = true;
-//                break;
-//            }
-//
-//            checkPos = checkPos.below();
-//        } while (checkPos.getY() >= Mth.floor(pMinY) - 1);
-//
-//        if (foundGround) {
-//            double finalSpawnY = (double) checkPos.getY() + surfaceYOffset;
-//
-//            SoulFireHitboxEntity entity = new SoulFireHitboxEntity(
-//                    level,
-//                    pX, finalSpawnY, pZ,
-//                    pYRot,
-//                    2 + pWarmupDelay,
-//                    damage,
-//                    owner
-//            );
-//
-//            entity.setRadius(radius);
-//            level.addFreshEntity(entity);
-//        }
-//    }
 
 }

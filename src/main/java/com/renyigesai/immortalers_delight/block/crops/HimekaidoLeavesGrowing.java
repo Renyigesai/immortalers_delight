@@ -75,10 +75,7 @@ public class HimekaidoLeavesGrowing extends LeavesBlock {
     }
 
     public BlockState getStateForPlacement(BlockPlaceContext pContext) {
-//        super.getStateForPlacement()
         FluidState fluidstate = pContext.getLevel().getFluidState(pContext.getClickedPos());
-//        BlockState blockstate = this.defaultBlockState().setValue(PERSISTENT, Boolean.valueOf(true)).setValue(WATERLOGGED, Boolean.valueOf(fluidstate.getType() == Fluids.WATER));
-//        return super.getStateForPlacement();
         return this.defaultBlockState().setValue(PERSISTENT,true).setValue(WATERLOGGED,fluidstate.getType() == Fluids.WATER).setValue(GROW,false);
     }
 

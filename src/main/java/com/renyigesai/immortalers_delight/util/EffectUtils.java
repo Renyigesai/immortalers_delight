@@ -3,9 +3,7 @@ package com.renyigesai.immortalers_delight.util;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightMobEffect;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.item.Item;
 import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.tags.ITag;
 
 import java.util.*;
 
@@ -58,7 +56,6 @@ public class EffectUtils {
         for (int i = 1; i <= n; i++) {
             sum += 1.0 / i;
         }
-        //System.out.println("调和级数前 " + n + " 项和为：" + sum + ", 对应2的次方的数值为：" + (float) Math.pow(2, sum));
         return sum;
     }
 
@@ -88,7 +85,6 @@ public class EffectUtils {
         // 最后处理：如果有不够一组的剩余项（count>0）
         // 把这些剩余项直接累加：count * (1/(k-1))
         if (count > 0 && k > 1) sum += (float) count / (k - 1);
-        //System.out.println("平缓的调和级数前 " + n + " 项和为：" + sum + ", 对应2的次方的数值为：" + (float) Math.pow(2, sum));
         return sum;
     }
 
