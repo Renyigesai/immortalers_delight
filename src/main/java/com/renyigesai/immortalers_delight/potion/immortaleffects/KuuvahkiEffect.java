@@ -156,11 +156,7 @@ public class KuuvahkiEffect {
      */
     @SubscribeEvent
     public static void onTick(@Nonnull TickEvent.LevelTickEvent evt) {
-        if (evt.phase.equals(TickEvent.Phase.START)) {
-            if (entityHasEffect.size() > 0 && TimekeepingTask.getImmortalTickTime() % 1000 * (entityHasEffect.size() + 1) <= 50) {
-                CheckAndClearMap(evt.level);
-            }
-        }
+        if (evt.phase.equals(TickEvent.Phase.START)) CheckAndClearMap(evt.level);
     }
 
     public static void CheckAndClearMap(Level level) {

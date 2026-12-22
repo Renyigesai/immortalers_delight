@@ -559,11 +559,6 @@ public class PiecesHitboxEntity extends Mob implements TraceableEntity {
     @Override
     public boolean isAlive() {return !this.isRemoved();}
 
-    @Override
-    public boolean hurt(DamageSource pSource, float pAmount) {
-        System.out.println("Hurt传入的数值是" + pAmount);
-        return super.hurt(pSource,pAmount);
-    }
 //
 //    @Override
 //    protected void actuallyHurt(DamageSource pDamageSource, float pDamageAmount) {

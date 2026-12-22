@@ -2,13 +2,9 @@ package com.renyigesai.immortalers_delight.potion.immortaleffects;
 
 import com.renyigesai.immortalers_delight.util.datautil.EffectData;
 import com.renyigesai.immortalers_delight.util.task.TimekeepingTask;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.*;
 import net.minecraftforge.eventbus.api.Event;
@@ -80,12 +76,7 @@ public class DeathlessEffect {
      */
     @SubscribeEvent
     public static void onTick(@Nonnull TickEvent.LevelTickEvent evt) {
-        if (evt.phase.equals(TickEvent.Phase.START)) {
-            int effectCount = entityHasEffect.size();
-            if (effectCount > 0 && TimekeepingTask.getImmortalTickTime() % 1000 * (effectCount + 1) <= 50) {
-                CheckAndClearMap(evt.level);
-            }
-        }
+        if (evt.phase.equals(TickEvent.Phase.START)) CheckAndClearMap(evt.level);
     }
 
     public static void CheckAndClearMap(Level level) {
@@ -125,7 +116,7 @@ public class DeathlessEffect {
             /* 具体效果的实现逻辑 */
             if (TimekeepingTask.getImmortalTickTime() <= expireTime) {
                 if (event.getSource().getEntity() != null) {
-                    spawnParticle(hurtOne, 0);
+                    TimedEffectParticles.spawnAboveHead(hurtOne, ParticleTypes.HAPPY_VILLAGER);
                     event.setCanceled(true);
                 }
             }
@@ -140,7 +131,7 @@ public class DeathlessEffect {
             /* 具体效果的实现逻辑 */
             if (TimekeepingTask.getImmortalTickTime() <= expireTime) {
                 event.setAmount(0.0F);
-                spawnParticle(hurtOne, 1);
+                TimedEffectParticles.spawnAboveHead(hurtOne, ParticleTypes.TOTEM_OF_UNDYING);
                 event.setCanceled(true);
             }
         }
@@ -161,28 +152,4 @@ public class DeathlessEffect {
         }
     }
 
-    private static void spawnParticle(@Nonnull Entity entity, int type) {
-        Level level = entity.level();
-        BlockPos pPos = entity.blockPosition().above(1 + (int) entity.getEyeHeight());
-        if (level instanceof ServerLevel serverLevel && entity.tickCount % 3 == 0) {
-            Vec3 center = new Vec3(pPos.getX() + 0.5, pPos.getY() + 0.5, pPos.getZ() + 0.5);
-            double radius = entity.getBbWidth();
-            for (int i = 0; i < (1 + entity.getBbWidth()*3); i++) {
-                double angle = 2 * Math.PI * Math.random();
-                double r = radius * Math.sqrt(Math.random());
-                double x = center.x + r * Math.cos(angle);
-                double z = center.z + r * Math.sin(angle);
-                double y = center.y;
-                if (type == 0) {
-                    serverLevel.sendParticles(
-                            ParticleTypes.HAPPY_VILLAGER, x, y, z, 1, 0, 0, 0, 0.025
-                    );
-                }if (type == 1) {
-                    serverLevel.sendParticles(
-                            ParticleTypes.TOTEM_OF_UNDYING, x, y, z, 1, 0, 0, 0, 0.025
-                    );
-                }
-            }
-        }
-    }
 }

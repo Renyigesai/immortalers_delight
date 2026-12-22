@@ -2,28 +2,23 @@ package com.renyigesai.immortalers_delight.potion.immortaleffects;
 
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightMobEffect;
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightParticleTypes;
 import com.renyigesai.immortalers_delight.potion.BaseMobEffect;
 import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
 import com.renyigesai.immortalers_delight.util.datautil.EffectData;
 import com.renyigesai.immortalers_delight.util.task.TimekeepingTask;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
@@ -99,11 +94,7 @@ public class FreezeEffect {
      */
     @SubscribeEvent
     public static void onTick(@Nonnull TickEvent.LevelTickEvent evt) {
-        if (evt.phase.equals(TickEvent.Phase.START)) {
-            if (entityHasEffect.size() > 0 && TimekeepingTask.getImmortalTickTime() % 1000 * (entityHasEffect.size() + 1) <= 50) {
-                CheckAndClearMap(evt.level);
-            }
-        }
+        if (evt.phase.equals(TickEvent.Phase.START)) CheckAndClearMap(evt.level);
     }
 
     public static void CheckAndClearMap(Level level) {
@@ -153,32 +144,8 @@ public class FreezeEffect {
             //令实体处于寒冷状态
             entity.setIsInPowderSnow(true);
             entity.setTicksFrozen(entity.getTicksRequiredToFreeze() + 4);
-            spawnParticle(entity, 1);
+            TimedEffectParticles.spawnAboveHead(entity, ParticleTypes.SNOWFLAKE);
         } else removeImmortalEffect(entity);
     }
 
-    private static void spawnParticle(@Nonnull Entity entity, int type) {
-        Level level = entity.level();
-        BlockPos pPos = entity.blockPosition().above(1 + (int) entity.getEyeHeight());
-        if (level instanceof ServerLevel serverLevel && entity.tickCount % 3 == 0) {
-            Vec3 center = new Vec3(pPos.getX() + 0.5, pPos.getY() + 0.5, pPos.getZ() + 0.5);
-            double radius = entity.getBbWidth();
-            for (int i = 0; i < (1 + entity.getBbWidth()*3); i++) {
-                double angle = 2 * Math.PI * Math.random();
-                double r = radius * Math.sqrt(Math.random());
-                double x = center.x + r * Math.cos(angle);
-                double z = center.z + r * Math.sin(angle);
-                double y = center.y;
-                if (type == 0) {
-                    serverLevel.sendParticles(
-                            ParticleTypes.ANGRY_VILLAGER, x, y, z, 1, 0, 0, 0, 0.025
-                    );
-                }if (type == 1) {
-                    serverLevel.sendParticles(
-                            ParticleTypes.SNOWFLAKE, x, y, z, 1, 0, 0, 0, 0.025
-                    );
-                }
-            }
-        }
-    }
 }

@@ -181,24 +181,22 @@ public class InfernalForgingMobEffect extends BaseMobEffect {
     @Override
     public void addAttributeModifiers(@NotNull LivingEntity pLivingEntity, @NotNull AttributeMap pAttributeMap, int pAmplifier) {
 
-        //缓存要查的表，避免并发修改错误
-        HashMap<UUID,Byte> bufferC = new HashMap<>(entitiesWithCharges);
+        byte charges = entitiesWithCharges.getOrDefault(pLivingEntity.getUUID(), (byte) 0);
 
         for(Map.Entry<Attribute, AttributeModifier> entry : this.getAttributeModifiersSimple().entrySet()) {
 
             if (entry.getKey() == Attributes.ATTACK_DAMAGE) continue;
 
-            Byte charges = bufferC.get(pLivingEntity.getUUID());
-            if (charges == null) return;
-
             AttributeInstance attributeinstance = pAttributeMap.getInstance(entry.getKey());
-            if (attributeinstance != null && charges > 0) {
-                AttributeModifier attributemodifier = entry.getValue();
-                attributeinstance.removeModifier(attributemodifier);
+            if (attributeinstance == null) continue;
+
+            AttributeModifier attributemodifier = entry.getValue();
+            //先移除旧加成，保证层数掉空后不会残留
+            if (attributeinstance.getModifier(attributemodifier.getId()) != null) attributeinstance.removeModifier(attributemodifier);
+            if (charges > 0) {
                 double amount = this.getAttributeModifierValueSimple(pAmplifier, attributemodifier) * charges;
-//                System.out.println("火成添加攻速" + amount);
                 attributeinstance.addPermanentModifier(new AttributeModifier(attributemodifier.getId(), this.getDescriptionId() + " " + pAmplifier, amount, attributemodifier.getOperation()));
-            } //else System.out.println("火成添加攻速失败1");
+            }
         }
     }
 

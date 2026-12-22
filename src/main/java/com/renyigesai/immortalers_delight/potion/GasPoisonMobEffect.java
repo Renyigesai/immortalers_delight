@@ -23,6 +23,8 @@ public class GasPoisonMobEffect extends BaseMobEffect {
     @Override
     public void applyEffectTick(LivingEntity pEntity, int amplifier) {
         super.applyEffectTick(pEntity, amplifier);
+        //随机结果两端不一致，只在服务端附加，由服务端同步
+        if (pEntity.level().isClientSide()) return;
         int i = pEntity.getRandom().nextInt(5);
         switch (i) {
             case 0 -> pEntity.addEffect(new MobEffectInstance(MobEffects.HUNGER, 100, amplifier));

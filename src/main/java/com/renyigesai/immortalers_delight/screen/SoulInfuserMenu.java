@@ -123,6 +123,13 @@ public class SoulInfuserMenu extends AbstractContainerMenu {
     }
 
     @Override
+    public void removed(Player player) {
+        super.removed(player);
+        //快速移动会原地修改物品栈而不触发物品栏通知，关闭菜单时补一次保存标记
+        if (!player.level().isClientSide) blockEntity.setChanged();
+    }
+
+    @Override
     public boolean stillValid(Player player) {
         return blockEntity.stillValid(player);
     }

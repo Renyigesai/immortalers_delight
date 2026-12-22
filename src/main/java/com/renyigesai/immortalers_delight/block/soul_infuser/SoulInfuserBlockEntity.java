@@ -14,6 +14,7 @@ import com.renyigesai.immortalers_delight.recipe.SoulInfuserRecipe;
 import com.renyigesai.immortalers_delight.screen.SoulInfuserMenu;
 import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
 import com.renyigesai.immortalers_delight.util.ItemUtils;
+import com.renyigesai.immortalers_delight.util.InputRecipeCache;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -73,10 +74,11 @@ public class SoulInfuserBlockEntity extends BaseContainerBlockEntity {
         protected void onContentsChanged(int slot) {
             if (slot == FUEL_SLOT && getStackInSlot(slot).isEmpty()) {
                 fuelSupplier = null;
-                setChanged();
             }
+            setChanged();
         }
     };
+    private final InputRecipeCache<SoulInfuserRecipe> recipeCache = new InputRecipeCache<>(INPUT_SLOTS.length);
     public int progress = 0;
     public int maxProgress = 200;
     public int charge = 0;          // 剩余充能
@@ -235,7 +237,10 @@ public class SoulInfuserBlockEntity extends BaseContainerBlockEntity {
             return;
         }
 
-        Optional<SoulInfuserRecipe> recipeOpt = entity.getCurrentRecipe();
+        int oldProgress = entity.progress;
+        int oldCharge = entity.charge;
+        int oldFuelTimer = entity.fuelTimer;
+        Optional<SoulInfuserRecipe> recipeOpt = entity.recipeCache.get(level, entity.inventory, entity::getCurrentRecipe);
         boolean hasRecipe = recipeOpt.isPresent() && entity.canCraft(recipeOpt.get().getResultItem(level.registryAccess()));
 
         UUID consumedFuelSupplier = null;
@@ -307,7 +312,9 @@ public class SoulInfuserBlockEntity extends BaseContainerBlockEntity {
             ServerPlayer player = serverLevel.getServer().getPlayerList().getPlayer(consumedFuelSupplier);
             if (player != null) ImmortalersTrigger.OVERLOAD_SOUL_INFUSER.trigger(player);
         }
-        setChanged(level, pos, state);
+        if (oldProgress != entity.progress || oldCharge != entity.charge || oldFuelTimer != entity.fuelTimer) {
+            setChanged(level, pos, state);
+        }
     }
 
     private Optional<SoulInfuserRecipe> getCurrentRecipe() {

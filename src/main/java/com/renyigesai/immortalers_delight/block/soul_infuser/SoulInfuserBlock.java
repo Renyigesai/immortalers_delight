@@ -2,7 +2,6 @@ package com.renyigesai.immortalers_delight.block.soul_infuser;
 
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.block.DrinksBlock;
-import com.renyigesai.immortalers_delight.entities.living.SoulInfuserEntity;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -127,7 +126,7 @@ public class SoulInfuserBlock extends BaseEntityBlock {
             if (blockEntity instanceof SoulInfuserBlockEntity infuserEntity) {
                 NetworkHooks.openScreen((ServerPlayer) player, infuserEntity, pos);
                 return InteractionResult.CONSUME;
-            } else System.out.println("方块实体不对");
+            }
         }
         return InteractionResult.SUCCESS;
     }
@@ -162,11 +161,6 @@ public class SoulInfuserBlock extends BaseEntityBlock {
             BlockEntity blockEntity = level.getBlockEntity(pos);
             if (blockEntity instanceof SoulInfuserBlockEntity infuserEntity) {
                 infuserEntity.needCheckAnimation = true;
-            }
-        } else if (!level.isClientSide() && !(newState.getBlock() == ImmortalersDelightBlocks.SOUL_INFUSER.get())){
-            if (SoulInfuserEntity.protectedPos.containsKey(pos)) {
-                SoulInfuserEntity.SoulInfuserEntityEvents.protectedState.put(pos, oldState);
-                SoulInfuserEntity.protectedPos.remove(pos);
             }
         }
     }

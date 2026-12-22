@@ -1,68 +1,18 @@
 package com.renyigesai.immortalers_delight.block.sextlotus_lantern;
 
-import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
-import com.renyigesai.immortalers_delight.block.sextlotus_lantern.SextlotusLightHelper;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightBlocks;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.level.BlockEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import org.jetbrains.annotations.NotNull;
 
-import javax.annotation.Nonnull;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-@Mod.EventBusSubscriber
 public class SextlotusLanternBlockEntity extends BlockEntity {
 
-    protected boolean useExtraTick = true;
-    private static List<BlockPos> allThisblock = new ArrayList<>();
-    private static Map<BlockPos, String> blocksNeedTick = new HashMap<>();
-    public Map<BlockPos, String> getBlocksNeedTick() {return blocksNeedTick;}
     public SextlotusLanternBlockEntity(BlockPos pPos, BlockState pBlockState) {
-        super(ImmortalersDelightBlocks.WARPED_LANTERN_ENTITY.get(), pPos, pBlockState);
+        super(ImmortalersDelightBlocks.SEXTLOTUS_LANTERN_BLOCK_ENTITY.get(), pPos, pBlockState);
     }
     public SextlotusLanternBlockEntity(BlockEntityType<?> pType, BlockPos pPos, BlockState pBlockState) {
         super(pType, pPos, pBlockState);
-    }
-
-    //=======================基础功能部分，实现方块实体的通用逻辑并管理数据==========================//
-
-    public void load(@NotNull CompoundTag pTag) {
-        this.addToPoses();
-        super.load(pTag);
-    }
-
-    public void setRemoved() {
-        this.removeFromPoses();
-        super.setRemoved();
-    }
-    public void clearRemoved() {
-        this.addToPoses();
-        super.clearRemoved();
-    }
-    @Override
-    public void onChunkUnloaded() {
-        this.removeFromPoses();
-        super.onChunkUnloaded();
-    }
-    public void addToPoses() {
-        allThisblock.add(this.getBlockPos());
-    }
-    public void removeFromPoses() {
-        allThisblock.remove(this.getBlockPos());
     }
 }
 //import com.renyigesai.immortalers_delight.init.ImmortalersDelightBlocks;

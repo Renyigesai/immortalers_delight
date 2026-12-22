@@ -194,7 +194,7 @@ public class WarmCurrentSurgesMobEffect extends BaseMobEffect {
         //保底逻辑，如果没有成功出伤，原样使用hurt方法打一个伪装成火伤的真实伤害
         @SubscribeEvent(priority = EventPriority.HIGHEST)
         public static void onLivingTick(LivingEvent.LivingTickEvent event) {
-            if (entityDamage.isEmpty()) return;
+            if (event.getEntity().level().isClientSide() || entityDamage.isEmpty()) return;
 
             boolean isPowerful = DifficultyModeUtil.isPowerBattleMode();
             LivingEntity pEntity = event.getEntity();

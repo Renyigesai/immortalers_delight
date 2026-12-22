@@ -55,7 +55,6 @@ public class SextlotusLanternBlock extends LanternBlock implements EntityBlock {
 
     @Override
     public void onPlace(BlockState pState, Level pLevel, BlockPos pPos, BlockState pOldState, boolean pMovedByPiston) {
-        System.out.println("月莲灯onPlace");
         super.onPlace(pState, pLevel, pPos, pOldState, pMovedByPiston);
         if (!pLevel.isClientSide && !pOldState.is(pState.getBlock())) {
             spreadLightGhostBlocks(pLevel, pPos);

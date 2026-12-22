@@ -30,17 +30,16 @@ import net.minecraftforge.fml.common.Mod;
 import java.util.List;
 
 public class MoonBrightMobEffect extends BaseMobEffect {
-    //用于限制大范围遍历实体的频率
-    private static boolean bypassLastUpdate = false;
     public MoonBrightMobEffect() {
         super(MobEffectCategory.BENEFICIAL, 9055202);
     }
 
     @Override
     public boolean isDurationEffectTickInControl(int pDuration, int pAmplifier) {
-        if (pDuration > 80) return pDuration % 80 == 0;
-        else if (pDuration > 40) return pDuration % 40 == 0;
-        else return pDuration % 20 == 0;
+        //发光持续200tick，每160tick刷新一次即可，减少大范围遍历实体的消耗；剩余时间较短时提高频率
+        if (pDuration > 160) return pDuration % 160 == 0;
+        else if (pDuration > 80) return pDuration % 80 == 0;
+        else return pDuration % 40 == 0;
     }
 
     //周期性对范围内的实体添加发光效果
@@ -49,11 +48,6 @@ public class MoonBrightMobEffect extends BaseMobEffect {
         if (pLivingEntity.level() instanceof ServerLevel serverLevel && !serverLevel.isClientSide) {
             //在暗处时，令周围的实体发光
             if (isNight(serverLevel, pLivingEntity.getOnPos().above((int) pLivingEntity.getEyeHeight()))) {
-                //降低检测频率，减少消耗
-                if (!bypassLastUpdate) {
-                    bypassLastUpdate = true;
-                    return;
-                } else bypassLastUpdate = false;
                 //检测大范围内实体，添加发光效果
                 List<LivingEntity> entities = serverLevel.getEntitiesOfClass(
                         LivingEntity.class,
@@ -64,10 +58,7 @@ public class MoonBrightMobEffect extends BaseMobEffect {
                         livingEntity.addEffect(new MobEffectInstance(MobEffects.GLOWING, 200, 0, false, false, true));
                     }
                 }
-            } else {
-                bypassLastUpdate = true;
             }
-
         }
     }
 

@@ -33,11 +33,9 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.CommandEvent;
-import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.event.level.ExplosionEvent;
 import net.minecraftforge.eventbus.api.Event;
@@ -47,7 +45,6 @@ import net.minecraftforge.fml.common.Mod;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import javax.annotation.Nonnull;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -478,22 +475,6 @@ public class SoulInfuserEntity extends Monster {
             bus = Mod.EventBusSubscriber.Bus.FORGE
     )
     public static class SoulInfuserEntityEvents {
-        public static final Map<BlockPos,BlockState> protectedState = new ConcurrentHashMap<>();    //记录受保护的方块坐标，这个值仅服务端
-
-        //尝试还原保护的方块
-        @SubscribeEvent
-        public static void onTick(@Nonnull TickEvent.LevelTickEvent evt) {
-            if (protectedState.isEmpty()) return;
-            if (evt.level == null || evt.level.isClientSide()) return;
-            if (evt.phase.equals(TickEvent.Phase.START)) {
-                for (Map.Entry<BlockPos,BlockState> entry : protectedState.entrySet()) {
-                    evt.level.setBlockAndUpdate(entry.getKey(),entry.getValue());
-                }
-                protectedState.clear();
-            }
-        }
-
-
         // 2. 在 SoulInfuserEntityEvents 中：
         private static boolean isPosProtected(Level level, BlockPos pos) {
             GlobalPos globalPos = GlobalPos.of(level.dimension(), pos);

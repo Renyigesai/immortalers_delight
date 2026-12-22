@@ -110,7 +110,7 @@ public class LotusLightGhostBlock extends Block implements SimpleWaterloggedBloc
 //        if (neighborDist + 1 < pState.getValue(DISTANCE) || neighborDist == MAX_DISTANCE) {
 //            System.out.println("光源方块准备计划刻更新");
 //            pLevel.scheduleTick(pCurrentPos, this, 1);
-//        } else System.out.println("光源方块新距离" + neighborDist);
+//        }
 //        return pState;
 //    }
 
@@ -227,7 +227,6 @@ public class LotusLightGhostBlock extends Block implements SimpleWaterloggedBloc
 //    }
 
     private static int getDistanceAt(BlockState neighborState) {
-        System.out.println("光源方块getDistanceAt" + neighborState);
         // 判断是否为源头：你的月莲灯方块
         if (neighborState.getBlock() instanceof SextlotusLanternBlock) {
             return 0;

@@ -125,6 +125,8 @@ public class BlazingObsidianWalnutItem extends Item {
                         } else {
                             //消耗物品
                             stack.shrink(count);
+                            itemLifeTick.remove(uuid);
+                            return;
                         }
                     }
                     //实际记录倒计时

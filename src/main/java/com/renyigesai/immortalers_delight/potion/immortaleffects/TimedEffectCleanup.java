@@ -11,13 +11,17 @@ import java.util.UUID;
 import java.util.function.Consumer;
 
 final class TimedEffectCleanup {
+    private static final int CHECK_INTERVAL_TICKS = 20;
+
     private TimedEffectCleanup() {
     }
 
     static void clearExpired(Level level, Map<UUID, EffectData> effects, Consumer<LivingEntity> onExpire) {
+        if (effects.isEmpty()) return;
         if (!(level instanceof ServerLevel serverLevel) || serverLevel != serverLevel.getServer().overworld()) {
             return;
         }
+        if (serverLevel.getServer().getTickCount() % CHECK_INTERVAL_TICKS != 0) return;
         long now = TimekeepingTask.getImmortalTickTime();
         effects.forEach((id, data) -> {
             if (data.getTime() >= now) {

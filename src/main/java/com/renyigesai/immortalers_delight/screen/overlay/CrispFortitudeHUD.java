@@ -38,7 +38,6 @@ public class CrispFortitudeHUD implements IGuiOverlay {
         //System.out.println("火成HUD渲染");
         Player player = gui.getMinecraft().player;
         if (player == null) {
-            System.out.println("内在酥质HUD：错误的GUI渲染上下文");
             return;
         }
 

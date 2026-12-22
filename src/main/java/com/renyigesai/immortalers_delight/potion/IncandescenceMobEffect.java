@@ -40,8 +40,9 @@ public class IncandescenceMobEffect extends BaseMobEffect {
     public static class IncandescencePotionEffect {
         @SubscribeEvent
         public static void onUseItemFinish(LivingEntityUseItemEvent.Finish event) {
-            if (event != null && event.getEntity() != null) {
-                ItemStack stack = event.getResultStack();
+            if (event != null && event.getEntity() != null && !event.getEntity().level().isClientSide()) {
+                //注意要取食用前的物品，getResultStack是吃完后剩余的物品（可能为空或碗）
+                ItemStack stack = event.getItem();
                 LivingEntity entity = event.getEntity();
                 if (stack.getItem().isEdible() && noIncandescenceFood(stack,entity)) {
                     MobEffectInstance thisEffect = entity.getEffect(ImmortalersDelightMobEffect.INCANDESCENCE.get());

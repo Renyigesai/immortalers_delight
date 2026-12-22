@@ -38,8 +38,9 @@ public class CoolMobEffect extends BaseMobEffect {
     public static class CoolPotionEffect {
         @SubscribeEvent
         public static void onUseItemFinish(LivingEntityUseItemEvent.Finish event) {
-            if (event != null && event.getEntity() != null) {
-                ItemStack stack = event.getResultStack();
+            if (event != null && event.getEntity() != null && !event.getEntity().level().isClientSide()) {
+                //注意要取食用前的物品，getResultStack是吃完后剩余的物品（可能为空或碗）
+                ItemStack stack = event.getItem();
                 LivingEntity livingEntity = event.getEntity();
                 if (stack.getItem().isEdible() && noCoolFood(stack,livingEntity)) {
                     MobEffectInstance thisEffect = livingEntity.getEffect(ImmortalersDelightMobEffect.COOL.get());

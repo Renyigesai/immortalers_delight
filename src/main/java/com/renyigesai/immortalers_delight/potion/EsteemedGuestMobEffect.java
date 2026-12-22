@@ -95,8 +95,9 @@ public class EsteemedGuestMobEffect extends BaseMobEffect {
             MobEffectInstance esteemedGuest = hurtOne.getEffect(ImmortalersDelightMobEffect.ESTEEMED_GUEST.get());
             if (esteemedGuest != null && esteemedGuest.getEffect() instanceof BaseMobEffect baseMobEffect && evt.getSource().getEntity() instanceof LivingEntity attacker) {
                 int lv = baseMobEffect.getTruthUsingAmplifier(esteemedGuest.getAmplifier());
-                //lv++;
-                float workHealth = (hurtOne.getMaxHealth() * lv) / (2 * (lv + 1)) > 3 * (lv + 1) ? 3 * (lv + 1) : (hurtOne.getMaxHealth() * lv / (2 * (lv + 1)));
+                //普通模式下I级（lv=0）的触发血线会算出0导致永不触发，因此血线至少按lv=1计算
+                int healthLv = isPowerful ? lv : Math.max(lv, 1);
+                float workHealth = Math.min(hurtOne.getMaxHealth() * healthLv / (2 * (healthLv + 1)), 3 * (healthLv + 1));
                 if (isPowerful) {
                     if (hurtOne.getHealth() - evt.getAmount() < workHealth) {
                         spawnPiglinFriends(hurtOne.level(),attacker,hurtOne,lv,esteemedGuest.getAmplifier());
@@ -189,8 +190,8 @@ public class EsteemedGuestMobEffect extends BaseMobEffect {
                         mob.getBrain().setMemoryWithExpiry(MemoryModuleType.ANGRY_AT, piglin.getUUID(), 600);
                         mob.getBrain().setMemoryWithExpiry(MemoryModuleType.ATTACK_TARGET, piglin, 600);
                         if (mob instanceof Warden warden) {
-                            warden.increaseAngerAt(target, AngerLevel.ANGRY.getMinimumAnger() + 20, false);
-                            warden.setAttackTarget(target);
+                            warden.increaseAngerAt(piglin, AngerLevel.ANGRY.getMinimumAnger() + 20, false);
+                            warden.setAttackTarget(piglin);
                         }
                     }
                 }

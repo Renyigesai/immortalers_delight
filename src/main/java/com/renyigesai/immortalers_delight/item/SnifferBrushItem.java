@@ -179,8 +179,6 @@ public class SnifferBrushItem extends BrushItem {
                         soundevent = brushableblock.getBrushSound();
                         pLevel.playSound(player, blockpos, soundevent, SoundSource.BLOCKS);
                         needReturn = true;
-                    } else {
-                        System.out.println("不是mod内方块");
                     }
                     if (!pLevel.isClientSide()) {
                         //判断mod内方块实体，刷扫并扣耐久
@@ -194,7 +192,7 @@ public class SnifferBrushItem extends BrushItem {
                                 });
                             }
                             needReturn = true;
-                        } else System.out.println("mod内方块实体不存在");
+                        }
                     }
                     if (needReturn) return;
                 }

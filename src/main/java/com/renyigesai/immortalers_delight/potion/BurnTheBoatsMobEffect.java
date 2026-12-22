@@ -33,6 +33,8 @@ public class BurnTheBoatsMobEffect extends BaseMobEffect {
     static HashMap<UUID, Float> entityWithHeal = new HashMap<UUID, Float>();
     //实现生命恢复II的回血效果,并管理属性修饰符
     protected void applyEffectTickInControl(LivingEntity entity, int amplifier) {
+        //属性、回血与护盾数据均由服务端管理，避免单人游戏中两端共用数据表
+        if (entity.level().isClientSide()) return;
         float health = 2 << amplifier;
         this.removeAttributeModifiers(entity, entity.getAttributes(), amplifier);
         //判断当前是否满足破釜条件
@@ -150,7 +152,7 @@ public class BurnTheBoatsMobEffect extends BaseMobEffect {
                     removeEffects(entity, lv);
                 }
                 //获取buff等级，注意此处原版就是有+1的
-                lv += effect.getTruthUsingAmplifier(lv);
+                lv += effect.getTruthUsingAmplifier(thisEffect.getAmplifier());
                 //计算跳跃提升III获取的额外动量
                 float vx = 0.3F;
                 float vy = 0.2F + 0.1f * (float)lv;

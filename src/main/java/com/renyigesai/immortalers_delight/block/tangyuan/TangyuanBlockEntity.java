@@ -207,7 +207,6 @@ public class TangyuanBlockEntity extends BaseContainerBlockEntity implements Wor
     public boolean tryCraftItem(int progress,BlockPos pos, BlockState state){
         if (this.craftItem()) {
             this.residualProgress -= progress;
-            System.out.println("汤圆进度增加成功");
             if (level != null) {
                 setChanged(level, pos, state);
                 if (!level.isClientSide) {
@@ -216,7 +215,6 @@ public class TangyuanBlockEntity extends BaseContainerBlockEntity implements Wor
             }
             return true;
         }
-        System.out.println("汤圆进度增加失败");
         return false;
     }
 
@@ -524,7 +522,7 @@ public class TangyuanBlockEntity extends BaseContainerBlockEntity implements Wor
         if (level != null) {
             return level.getRecipeManager()
                     .getRecipeFor(TangyuanRecipe.Type.INSTANCE, inventory, level);
-        } else System.out.println("level is null");
+        }
         return Optional.empty();
     }
 
@@ -600,7 +598,6 @@ public class TangyuanBlockEntity extends BaseContainerBlockEntity implements Wor
         //Optional<PillagerKnifeAddPotionRecipe> specialRecipe = findSpecialRecipe();
         // 检查普通配方
         Optional<TangyuanRecipe> recipeOptional = getCurrentRecipe();
-        if (recipeOptional.isEmpty()) System.out.println("no recipe");
         // 若无匹配配方，返回null，否则返回配方实例
         return recipeOptional.orElse(null);
     }
@@ -658,7 +655,6 @@ public class TangyuanBlockEntity extends BaseContainerBlockEntity implements Wor
             // 放入合成结果
             // 如果没有结束，将结果放入缓存槽，否则放入输出槽
             int slot_id = recipe.isFinished() ? OUTPUT_SLOT : RESULT_CACHE_SLOT;
-            System.out.println("is finished? "+recipe.isFinished());
             if (outputStack.isEmpty()) {
                 inventory.setStackInSlot(slot_id, resultItem);
             } else {

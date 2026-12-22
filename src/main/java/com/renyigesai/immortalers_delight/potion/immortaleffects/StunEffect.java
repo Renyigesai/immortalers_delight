@@ -6,13 +6,10 @@ import com.renyigesai.immortalers_delight.init.ImmortalersDelightParticles;
 import com.renyigesai.immortalers_delight.item.food.InebriatedToxicFoodItem;
 import com.renyigesai.immortalers_delight.message.ImmortalersEffectMessage;
 import com.renyigesai.immortalers_delight.network.ImmortalersNetwork;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.monster.warden.AngerLevel;
@@ -20,7 +17,6 @@ import net.minecraft.world.entity.monster.warden.Warden;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemCooldowns;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -30,7 +26,6 @@ import com.renyigesai.immortalers_delight.util.datautil.EffectData;
 import com.renyigesai.immortalers_delight.util.datautil.datasaveloadhelper.ExitTimeSaveLoadHelper;
 import com.renyigesai.immortalers_delight.util.task.ScheduledExecuteTask;
 import com.renyigesai.immortalers_delight.util.task.TimekeepingTask;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
@@ -123,11 +118,7 @@ public class StunEffect {
      */
     @SubscribeEvent
     public static void onTick(@Nonnull TickEvent.LevelTickEvent evt) {
-        if (evt.phase.equals(TickEvent.Phase.START)) {
-            if (entityHasEffect.size() > 0 && TimekeepingTask.getImmortalTickTime() % 1000 * (entityHasEffect.size() + 1) <= 50) {
-                CheckAndClearMap(evt.level);
-            }
-        }
+        if (evt.phase.equals(TickEvent.Phase.START)) CheckAndClearMap(evt.level);
     }
 
     public static void CheckAndClearMap(Level level) {
@@ -161,7 +152,7 @@ public class StunEffect {
                 mob.getBrain().setMemory(MemoryModuleType.ANGRY_AT, Optional.empty());
                 mob.getBrain().setMemory(MemoryModuleType.ATTACK_TARGET, Optional.empty());
             }
-            spawnParticle(entity, 1);
+            TimedEffectParticles.spawnAboveHead(entity, ImmortalersDelightParticleTypes.STUN.get());
             if (Config.useBetterStun) {
                 InebriatedToxicFoodItem.addEffectWithoutCanBeAffected(entity, new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, time, 9, true, false), null);
                 InebriatedToxicFoodItem.addEffectWithoutCanBeAffected(entity, new MobEffectInstance(MobEffects.DIG_SLOWDOWN, time, 9, true, false), null);
@@ -193,28 +184,4 @@ public class StunEffect {
         }
     }
 
-    private static void spawnParticle(@Nonnull Entity entity, int type) {
-        Level level = entity.level();
-        BlockPos pPos = entity.blockPosition().above(1 + (int) entity.getEyeHeight());
-        if (level instanceof ServerLevel serverLevel && entity.tickCount % 3 == 0) {
-            Vec3 center = new Vec3(pPos.getX() + 0.5, pPos.getY() + 0.5, pPos.getZ() + 0.5);
-            double radius = entity.getBbWidth();
-            for (int i = 0; i < (1 + entity.getBbWidth()*3); i++) {
-                double angle = 2 * Math.PI * Math.random();
-                double r = radius * Math.sqrt(Math.random());
-                double x = center.x + r * Math.cos(angle);
-                double z = center.z + r * Math.sin(angle);
-                double y = center.y;
-                if (type == 0) {
-                    serverLevel.sendParticles(
-                            ParticleTypes.ANGRY_VILLAGER, x, y, z, 1, 0, 0, 0, 0.025
-                    );
-                }if (type == 1) {
-                    serverLevel.sendParticles(
-                            ImmortalersDelightParticleTypes.STUN.get(), x, y, z, 1, 0, 0, 0, 0.025
-                    );
-                }
-            }
-        }
-    }
 }

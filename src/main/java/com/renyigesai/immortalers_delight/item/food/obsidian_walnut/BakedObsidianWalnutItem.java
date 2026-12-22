@@ -85,6 +85,7 @@ public class BakedObsidianWalnutItem extends EnchantAbleFoodItem {
 
                     //时间到，转化为燃
                     if (time >= getMaxLoadTime()) {
+                        itemLifeTick.remove(uuid);
                         int count = stack.getCount();
                         stack.shrink(count);
                         //生成新物品

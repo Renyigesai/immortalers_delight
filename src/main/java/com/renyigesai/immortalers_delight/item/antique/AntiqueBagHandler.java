@@ -2,6 +2,7 @@ package com.renyigesai.immortalers_delight.item.antique;
 
 import com.renyigesai.immortalers_delight.api.IPlayerLastAntiqueSlot;
 import com.renyigesai.immortalers_delight.api.event.AntiqueBagTickEvent;
+import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.PlayerEnderChestContainer;
 import net.minecraft.world.item.ItemStack;
@@ -26,16 +27,22 @@ public class AntiqueBagHandler {
     }
 
     private static void onAntiqueBagTick(Player player){
-        BagRecord oldRecord = ((IPlayerLastAntiqueSlot) player).getLastAntiqueSlot();
-        if (oldRecord != null && oldRecord.stack.getItem() instanceof AntiqueBagItem oldBag) {
-            player.getAttributes().removeAttributeModifiers(oldBag.getAllAttributeModifier(oldRecord.stack));
+        IPlayerLastAntiqueSlot holder = (IPlayerLastAntiqueSlot) player;
+        BagRecord oldRecord = holder.getLastAntiqueSlot();
+        BagRecord bagRecord = getOptimalBag(player, oldRecord);
+        //仅在古物包或其内容变化时更新属性，避免每tick移除再添加导致持续同步
+        if (bagRecord != oldRecord) {
+            if (oldRecord != null && oldRecord.stack.getItem() instanceof AntiqueBagItem oldBag) {
+                player.getAttributes().removeAttributeModifiers(oldBag.getAllAttributeModifier(oldRecord.stack));
+            }
+            holder.setLastAntiqueSlot(bagRecord);
+            if (bagRecord != null && bagRecord.stack.getItem() instanceof AntiqueBagItem newBag) {
+                player.getAttributes().addTransientAttributeModifiers(newBag.getAllAttributeModifier(bagRecord.stack));
+            }
         }
-        BagRecord bagRecord = getOptimalBag(player);
-        ((IPlayerLastAntiqueSlot)player).setLastAntiqueSlot(bagRecord);
         if (bagRecord != null){
             ItemStack realBag = getRealBag(bagRecord, player);
             if (!realBag.isEmpty() && realBag.getItem() instanceof AntiqueBagItem bagItem) {
-                player.getAttributes().addTransientAttributeModifiers(bagItem.getAllAttributeModifier(realBag));
                 AntiqueBagTickEvent antiqueBagTickEvent = new AntiqueBagTickEvent(TickEvent.Phase.START, player, bagRecord);
                 MinecraftForge.EVENT_BUS.post(antiqueBagTickEvent);
                 bagItem.onAllAntiqueTick(realBag, player, player.level());
@@ -43,40 +50,37 @@ public class AntiqueBagHandler {
         }
     }
 
-    private static BagRecord getOptimalBag(Player player){
-        BagRecord bag = null;
-        for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
-            ItemStack item = player.getInventory().getItem(slot);
-            if (item.getItem() instanceof AntiqueBagItem bagItem){
-                if (bag == null){
-                    bag = new BagRecord(item.copy(), slot, false);
-                }else {
-                    int level = bagItem.getLevel();
-                    if (level > ((AntiqueBagItem)bag.stack.getItem()).getLevel() || slot < bag.slot){
-                        bag = new BagRecord(item.copy(), slot, false);
-                    }
-                }
-            }
+    /** 优先使用背包内等级最高的古物包，背包内没有时才查找末影箱；与旧记录一致时直接返回旧记录 */
+    private static BagRecord getOptimalBag(Player player, BagRecord oldRecord){
+        boolean isEnderChest = false;
+        Container container = player.getInventory();
+        int slot = findBestBagSlot(container);
+        if (slot < 0) {
+            isEnderChest = true;
+            container = player.getEnderChestInventory();
+            slot = findBestBagSlot(container);
         }
-        if (bag != null){
-            return bag;
-        }
+        if (slot < 0) return null;
 
-        PlayerEnderChestContainer enderChest = player.getEnderChestInventory();
-        for (int slot = 0; slot < enderChest.getContainerSize(); slot++) {
-            ItemStack item = enderChest.getItem(slot);
-            if (item.getItem() instanceof AntiqueBagItem bagItem){
-                if (bag == null){
-                    bag = new BagRecord(item.copy(), slot, true);
-                }else {
-                    int level = bagItem.getLevel();
-                    if (level > ((AntiqueBagItem)bag.stack.getItem()).getLevel() || slot < bag.slot){
-                        bag = new BagRecord(item.copy(), slot, true);
-                    }
-                }
+        ItemStack bag = container.getItem(slot);
+        if (oldRecord != null && oldRecord.slot == slot && oldRecord.isEnderChest == isEnderChest
+                && ItemStack.matches(oldRecord.stack, bag)) {
+            return oldRecord;
+        }
+        return new BagRecord(bag.copy(), slot, isEnderChest);
+    }
+
+    private static int findBestBagSlot(Container container) {
+        int bestSlot = -1;
+        int bestLevel = 0;
+        for (int slot = 0; slot < container.getContainerSize(); slot++) {
+            if (container.getItem(slot).getItem() instanceof AntiqueBagItem bagItem
+                    && (bestSlot < 0 || bagItem.getLevel() > bestLevel)) {
+                bestSlot = slot;
+                bestLevel = bagItem.getLevel();
             }
         }
-        return bag;
+        return bestSlot;
     }
 
     public static ItemStack getRealBag(BagRecord bagRecord,Player player) {

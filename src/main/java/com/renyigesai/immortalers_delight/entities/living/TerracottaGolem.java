@@ -386,7 +386,6 @@ public class TerracottaGolem extends TamableAnimal implements ContainerListener,
      */
     @Override
     public void openCustomInventoryScreen(Player pPlayer) {
-        System.out.println("openCustomInventoryScreen开始");
         if(pPlayer instanceof ServerPlayer serverplayer) {
             if (isAlive()) {
 
@@ -550,7 +549,6 @@ public class TerracottaGolem extends TamableAnimal implements ContainerListener,
         // 读取狼的持续愤怒数据
         this.readPersistentAngerSaveData(this.level(), pCompound);
 
-        System.out.println("readAdditionalSaveData读完了狼的nbt");
         this.createInventory();
         ListTag listtag = pCompound.getList("Items", 10); // 更改为正确的tag类型，防止读取时出错
 
@@ -628,7 +626,6 @@ public class TerracottaGolem extends TamableAnimal implements ContainerListener,
     }
 
     public InteractionResult openInventoryScreenByRightClick(Player player, InteractionHand hand) {
-        System.out.println("openInventoryScreenByRightClick开始");
         ItemStack stack = player.getItemInHand(hand);
         boolean owner = this.isTame() && isOwnedBy(player);
         InteractionResult type = super.mobInteract(player, hand);
@@ -640,8 +637,6 @@ public class TerracottaGolem extends TamableAnimal implements ContainerListener,
                 return InteractionResult.sidedSuccess(this.level().isClientSide);
             }
 
-        } else {
-            System.out.println("不是主人");
         }
 
         //驯服该生物
