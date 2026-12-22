@@ -1,33 +1,28 @@
 package com.renyigesai.immortalers_delight.potion.immortaleffects;
 
+import com.renyigesai.immortalers_delight.util.ParticleUtil;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.entities.projectile.MoonArrowHitboxEntity;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightMobEffect;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightParticleTypes;
 import com.renyigesai.immortalers_delight.potion.BaseMobEffect;
 import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
-import com.renyigesai.immortalers_delight.util.datautil.EffectData;
-import com.renyigesai.immortalers_delight.util.task.TimekeepingTask;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
@@ -37,51 +32,23 @@ import net.minecraftforge.fml.common.Mod;
 import org.jetbrains.annotations.Nullable;
 
 import javax.annotation.Nonnull;
-import java.util.Map;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 
 @Mod.EventBusSubscriber
 public class KuuvahkiEffect {
-    /**
-     * 这个类能对实体进行标记（以及解除标记），
-     * 用Map存储受到当前效果的实体与对应的持续时间（表示为结束时刻）
-     * 需要注意的是这个类的信息不存盘，跟摔落高度一样退出游戏刷新
-     * 所以仅适用于短时间(几秒)的一些状态（例如这是眩晕，如果你希望眩晕一分钟，那可阴的没边了）
-     **/
     private static final String SAVED_TIMER = "ImmortalersKuuvahkiTimer";
-    private static final Map<UUID, EffectData> entityHasEffect = new ConcurrentHashMap<>();
-
-    public static Map<UUID, EffectData> getEntityMap() {return entityHasEffect;}
-
-//==========================================状态处理部分，处理map实体的添加与去除===============================================//
+    static final TimedEffectTracker TRACKER = new TimedEffectTracker(KuuvahkiEffect::removeImmortalEffect);
 
     /**
      * 对指定的生物实体应用特殊效果，输入实体与持续时间（tick）
-     * @param entity
-     * @param duration
-     * @param amplifier
      */
     public static void applyImmortalEffect(LivingEntity entity, int duration, int amplifier) {
-        /* 判断合理的实体目标 */
-        if (entity == null || entity.isRemoved() || entity.level().isClientSide()) {return;}
-        /* 获取实体UUID以唯一标记对应实体 */
-        UUID uuid = entity.getUUID();
-        /* 计算效果的结束时刻，使用自定义的计时器以绕开WorldTime相关操作 */
-        long expireTime = TimekeepingTask.getImmortalTickTime() + duration * 50L;
-        /* 将实体与Buff相关数据保存到Map */
-        EffectData effectData = new EffectData(entity.blockPosition(),expireTime,amplifier,entity.getRandom().nextInt());
-        entityHasEffect.put(uuid,effectData);
-        saveTimer(entity, effectData);
-        if (entity instanceof Player player) player.displayClientMessage(
-                Component.translatable("message." +ImmortalersDelightMod.MODID+ ".effect.kuuvahki", new Object[0]),
-                true);
+        if (!TimedEffectTracker.isValidTarget(entity)) return;
+        saveTimer(entity, TRACKER.add(entity, duration, amplifier));
+        TimedEffectTracker.notifyPlayer(entity, "kuuvahki");
 
         //为实体累积伤害标签，用于移除时进行范围轰击
-        MobEffect thisEffect = ImmortalersDelightMobEffect.MOONBRIGHT.get();
-        int lv = amplifier;
-        if (thisEffect instanceof BaseMobEffect baseMobEffect) lv = baseMobEffect.getTruthUsingAmplifier(lv);
-        lv++;
+        int lv = getTruthLevel(amplifier) + 1;
 
         long damage = 2L << lv;
         if (duration < 40 || DifficultyModeUtil.isPowerBattleMode()) {
@@ -105,31 +72,26 @@ public class KuuvahkiEffect {
         }
     }
 
-    /**
-     * 用于主动去除指定实体的特殊效果的方法
-     * 因为要保证实体状态的善后，这里要求实体必须是活的
-     * 超时解除与这个不同的是，超时解除无论有没找到实体都清表
-     * @param entity
-     */
-    public static void removeImmortalEffect(LivingEntity entity) {
-        if (entity == null || entity.isRemoved() || entity.level().isClientSide()) {return;}
-        UUID uuid = entity.getUUID();
-        int lv = -1;
-        if (!(entityHasEffect.get(uuid) == null)) {
-            MobEffect thisEffect = ImmortalersDelightMobEffect.MOONBRIGHT.get();
-            lv = entityHasEffect.get(uuid).getAmplifier();
-            if (thisEffect instanceof BaseMobEffect baseMobEffect) lv = baseMobEffect.getTruthUsingAmplifier(lv);
-
-            entityHasEffect.remove(uuid);
-        }
-        entity.getPersistentData().remove(SAVED_TIMER);
-        onImmortalEffectRemove(entity,lv);
+    /** 月明的等级按配置换算后的实际等级 */
+    private static int getTruthLevel(int amplifier) {
+        return ImmortalersDelightMobEffect.MOONBRIGHT.get() instanceof BaseMobEffect effect
+                ? effect.getTruthUsingAmplifier(amplifier) : amplifier;
     }
 
-    static void saveTimer(LivingEntity entity, EffectData data) {
+    /**
+     * 主动去除指定实体的特殊效果，若效果存在则触发一次范围轰击
+     */
+    public static void removeImmortalEffect(LivingEntity entity) {
+        if (!TimedEffectTracker.isValidTarget(entity)) return;
+        TimedEffectTracker.Entry entry = TRACKER.remove(entity);
+        entity.getPersistentData().remove(SAVED_TIMER);
+        if (entry != null) spawnBomb(entity, getTruthLevel(entry.amplifier()));
+    }
+
+    static void saveTimer(LivingEntity entity, TimedEffectTracker.Entry data) {
         CompoundTag timer = new CompoundTag();
-        timer.putLong("Expires", data.getTime());
-        timer.putInt("Amplifier", data.getAmplifier());
+        timer.putLong("Expires", data.expireTime());
+        timer.putInt("Amplifier", data.amplifier());
         entity.getPersistentData().put(SAVED_TIMER, timer);
     }
 
@@ -139,26 +101,9 @@ public class KuuvahkiEffect {
         if (nbt.contains(MOON_ARROW_TAG)) {nbt.remove(MOON_ARROW_TAG);}
         removeImmortalEffect(entity);
     }
-    /**
-     * 用于去除指定实体的特殊效果时进行善后的方法，比如涉及到状态修饰符之类标记在实体中的数据，需要处理
-     * 此处用于移除时进行范围轰击
-     */
-    private static void onImmortalEffectRemove (LivingEntity hurtOne, int lv) {
-        if (lv < 0) return;
-        spawnBomb(hurtOne, lv);
-    }
-
-    /**
-     * 定期检查map，并清除过期的实体
-     * @param evt
-     */
     @SubscribeEvent
     public static void onTick(@Nonnull TickEvent.LevelTickEvent evt) {
-        if (evt.phase.equals(TickEvent.Phase.START)) CheckAndClearMap(evt.level);
-    }
-
-    public static void CheckAndClearMap(Level level) {
-        TimedEffectCleanup.clearExpired(level, entityHasEffect, KuuvahkiEffect::removeImmortalEffect);
+        TRACKER.onLevelTick(evt);
     }
 
 //====================================具体逻辑部分，通过外部调用或事件执行具体的效果=========================================//
@@ -177,27 +122,21 @@ public class KuuvahkiEffect {
      */
     @SubscribeEvent
     public static void onTick(LivingEvent.LivingTickEvent event) {
-        /* 判断当前实体是否合法 */
         LivingEntity entity = event.getEntity();
-        if (entity == null || entity.isRemoved() || !entity.isAlive()) {return;}
-        if (entity.level().isClientSide()) {return;}
-        /* 获取当前实体的效果结束时刻 */
-        EffectData effectData = entityHasEffect.get(entity.getUUID());
-        if (effectData == null && entity.getPersistentData().contains(SAVED_TIMER, Tag.TAG_COMPOUND)) {
+        if (!TimedEffectTracker.isValidTarget(entity) || !entity.isAlive()) return;
+        TimedEffectTracker.Entry entry = TRACKER.get(entity);
+        //重进游戏后从实体数据恢复计时
+        if (entry == null && entity.getPersistentData().contains(SAVED_TIMER, Tag.TAG_COMPOUND)) {
             CompoundTag timer = entity.getPersistentData().getCompound(SAVED_TIMER);
-            effectData = new EffectData(entity.blockPosition(), timer.getLong("Expires"), timer.getInt("Amplifier"));
-            entityHasEffect.put(entity.getUUID(), effectData);
+            entry = new TimedEffectTracker.Entry(timer.getLong("Expires"), timer.getInt("Amplifier"));
+            TRACKER.put(entity, entry);
         }
-        if (effectData == null) {return;}
-        long expireTime = effectData.getTime();
+        if (entry == null) return;
         /* 具体效果的实现逻辑 */
-        if (TimekeepingTask.getImmortalTickTime() <= expireTime) {
+        if (entry.isActive()) {
             // 每秒对实体造成2点伤害，每级翻倍
             if (entity.tickCount % 40 == 20) {
-                MobEffect thisEffect = ImmortalersDelightMobEffect.MOONBRIGHT.get();
-                int lv = effectData.getAmplifier();
-                if (thisEffect instanceof BaseMobEffect baseMobEffect) lv = baseMobEffect.getTruthUsingAmplifier(lv);
-                lv++;
+                int lv = getTruthLevel(entry.amplifier()) + 1;
 
                 long damage = 1L << lv;
                 spawnParticle(entity, 1);
@@ -229,18 +168,8 @@ public class KuuvahkiEffect {
     public static void onLivingDead(LivingDeathEvent event) {
         LivingEntity deadOne = event.getEntity();
         if (deadOne.level().isClientSide()) return;
-        EffectData effectData = entityHasEffect.get(deadOne.getUUID());
-        if (effectData != null) {
-            long expireTime = effectData.getTime();
-            /* 具体效果的实现逻辑 */
-            if (TimekeepingTask.getImmortalTickTime() <= expireTime) {
-                MobEffect thisEffect = ImmortalersDelightMobEffect.MOONBRIGHT.get();
-                int lv = effectData.getAmplifier();
-                if (thisEffect instanceof BaseMobEffect baseMobEffect) lv = baseMobEffect.getTruthUsingAmplifier(lv);
-
-                spawnBomb(deadOne, lv);
-            }
-        }
+        TimedEffectTracker.Entry entry = TRACKER.get(deadOne);
+        if (entry != null && entry.isActive()) spawnBomb(deadOne, getTruthLevel(entry.amplifier()));
     }
 
     private static void spawnBomb(LivingEntity hurtOne, int lv) {
@@ -337,29 +266,17 @@ public class KuuvahkiEffect {
         return decimalPart;
     }
 
+    /** 类型0为触发轰击时的光点，类型1为月光束 */
     private static void spawnParticle(@Nonnull Entity entity, int type) {
-        Level level = entity.level();
-        BlockPos pPos = entity.blockPosition();
-        if (level instanceof ServerLevel serverLevel) {
-            Vec3 center = new Vec3(pPos.getX() + 0.5, pPos.getY() + 0.05, pPos.getZ() + 0.5);
-            double radius = entity.getBbWidth();
-            if (type == 1 && radius > 0.6) radius = 0.6;
-            for (int i = 0; i < (1 + entity.getBbWidth()*3); i++) {
-                double angle = 2 * Math.PI * Math.random();
-                double r = radius * Math.sqrt(Math.random());
-                double x = center.x + r * Math.cos(angle);
-                double z = center.z + r * Math.sin(angle);
-                double y = center.y;
-                if (type == 0) {
-                    serverLevel.sendParticles(
-                            ParticleTypes.END_ROD, x, y + entity.getEyeHeight(), z, 1, 0, 0, 0, 0.025
-                    );
-                }if (type == 1 && i % 3 == 0) {
-                    serverLevel.sendParticles(
-                            ImmortalersDelightParticleTypes.MOONLIGHT_BEAM.get(), x, y, z, 1, 0, 0, 0, 0.025
-                    );
-                }
-            }
+        if (!(entity.level() instanceof ServerLevel serverLevel)) return;
+        BlockPos pos = entity.blockPosition();
+        double x = pos.getX() + 0.5, y = pos.getY() + 0.05, z = pos.getZ() + 0.5;
+        int count = ParticleUtil.countByWidth(entity);
+        double radius = entity.getBbWidth();
+        if (type == 0) {
+            ParticleUtil.sendDisk(serverLevel, ParticleTypes.END_ROD, x, y + entity.getEyeHeight(), z, count, radius);
+        } else {
+            ParticleUtil.sendDisk(serverLevel, ImmortalersDelightParticleTypes.MOONLIGHT_BEAM.get(), x, y, z, Mth.positiveCeilDiv(count, 3), Math.min(radius, 0.6));
         }
     }
 }

@@ -92,7 +92,7 @@ public class FrostyCrownMousseItem extends EdibleBlockFoodItem {
                 if (tag.contains(EAT_THIS, Tag.TAG_INT) && tag.getInt(EAT_THIS) > 0) {
 
                     //如果玩家因为重启游戏等原因冻结状态丢了，从这里补一个
-                    if (!FreezeEffect.getEntityMap().containsKey(entity.getUUID())) {
+                    if (!FreezeEffect.hasEffect(entity)) {
                         FreezeEffect.applyImmortalEffect(entity, tag.getInt(EAT_THIS), 2);
                     }
 

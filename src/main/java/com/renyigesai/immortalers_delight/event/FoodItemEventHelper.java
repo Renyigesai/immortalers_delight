@@ -1,5 +1,6 @@
 package com.renyigesai.immortalers_delight.event;
 
+import com.renyigesai.immortalers_delight.util.ParticleUtil;
 import com.mojang.datafixers.util.Pair;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.client.particle.IntParticleOption;
@@ -356,24 +357,8 @@ public class FoodItemEventHelper {
     private static void spawnParticle(Level level, BlockPos pPos,int type) {
         if (level instanceof ServerLevel serverLevel) {
             Vec3 center = new Vec3(pPos.getX() + 0.5, pPos.getY() + 0.5, pPos.getZ() + 0.5);
-            double radius = 0.32 + type;
-            for (int i = 0; i < 3 + 12 * type; i++) {
-                double angle = 2 * Math.PI * Math.random();
-                double r = radius * Math.sqrt(Math.random());
-                double x = center.x + r * Math.cos(angle);
-                double z = center.z + r * Math.sin(angle);
-                double y = center.y;
-                if (type == 0) {
-                    serverLevel.sendParticles(
-                            ParticleTypes.HEART, x, y, z, 1, 0, 0, 0, 0.025
-                    );
-                }
-                if (type == 1) {
-                    serverLevel.sendParticles(
-                            ParticleTypes.WITCH, x, y, z, 1, 0, 0, 0, 0.025
-                    );
-                }
-            }
+            ParticleUtil.sendDisk(serverLevel, type == 1 ? ParticleTypes.WITCH : ParticleTypes.HEART,
+                    center.x, center.y, center.z, 3 + 12 * type, 0.32 + type);
         }
     }
 }

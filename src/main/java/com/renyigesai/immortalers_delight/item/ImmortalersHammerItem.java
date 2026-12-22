@@ -140,7 +140,7 @@ public class ImmortalersHammerItem extends DiggerItem {
                             hurtOne.addEffect(new MobEffectInstance(ImmortalersDelightMobEffect.VULNERABLE.get(), GIDDINESS_TIME[hammer.getTier().getLevel()] + 50, 1));
 
                     //非玩家攻击眩晕
-                    if (StunEffect.getEntityMap().get(hurtOne.getUUID()) != null || attacker instanceof Player) return;
+                    if (StunEffect.hasEffect(hurtOne) || attacker instanceof Player) return;
                     float f = (float) GIDDINESS_TIME[hammer.getTier().getLevel()] / 50;
                     if (attacker.getRandom().nextFloat() < f) {
                         StunEffect.applyImmortalEffect(hurtOne, GIDDINESS_TIME[hammer.getTier().getLevel()], 0);

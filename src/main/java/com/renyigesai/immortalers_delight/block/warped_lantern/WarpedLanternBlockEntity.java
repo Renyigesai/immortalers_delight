@@ -1,5 +1,7 @@
 package com.renyigesai.immortalers_delight.block.warped_lantern;
 
+import net.minecraft.core.particles.ParticleOptions;
+import com.renyigesai.immortalers_delight.util.ParticleUtil;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.block.sextlotus_lantern.SextlotusLightHelper;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightBlocks;
@@ -12,7 +14,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.event.level.LevelEvent;
@@ -99,7 +100,7 @@ public class WarpedLanternBlockEntity extends BlockEntity {
                         if (Math.abs(cropPos.getX() - lanternPos.getX()) <= RANGE
                                 && Math.abs(cropPos.getY() - lanternPos.getY()) <= RANGE
                                 && Math.abs(cropPos.getZ() - lanternPos.getZ()) <= RANGE) {
-                            spawnParticle(serverLevel, lanternPos, 0);
+                            spawnParticle(serverLevel, lanternPos, ParticleTypes.SCULK_SOUL);
                             PENDING_CROPS.computeIfAbsent(serverLevel.dimension(), key -> new HashSet<>()).add(cropPos.immutable());
                         }
                     }
@@ -116,7 +117,7 @@ public class WarpedLanternBlockEntity extends BlockEntity {
             for (BlockPos pos : crops) {
                 BlockState state = SextlotusLightHelper.getBlockStateIfLoaded(serverLevel, pos);
                 if (!state.isAir() && state.getBlock().isRandomlyTicking(state)) {
-                    spawnParticle(serverLevel, pos, 1);
+                    spawnParticle(serverLevel, pos, ParticleTypes.EGG_CRACK);
                     state.randomTick(serverLevel, pos, serverLevel.getRandom());
                 }
             }
@@ -130,25 +131,8 @@ public class WarpedLanternBlockEntity extends BlockEntity {
             }
         }
 
-        private static void spawnParticle(Level level, BlockPos pPos, int type) {
-            if (level instanceof ServerLevel serverLevel) {
-                Vec3 center = new Vec3(pPos.getX() + 0.5, pPos.getY() + 0.5, pPos.getZ() + 0.5);
-                double radius = 1.1;
-                for (int i = 0; i < 11; i++) {
-                    double angle = 2 * Math.PI * Math.random();
-                    double r = radius * Math.sqrt(Math.random());
-                    double x = center.x + r * Math.cos(angle);
-                    double z = center.z + r * Math.sin(angle);
-                    double y = center.y;
-                    if (type == 0) {
-                        serverLevel.sendParticles(
-                                ParticleTypes.SCULK_SOUL, x, y, z, 1, 0, 0, 0, 0.025
-                        );
-                    } else serverLevel.sendParticles(
-                            ParticleTypes.EGG_CRACK, x, y, z, 1, 0, 0, 0, 0.025
-                    );
-                }
-            }
+        private static void spawnParticle(ServerLevel level, BlockPos pos, ParticleOptions particle) {
+            ParticleUtil.sendDisk(level, particle, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 11, 1.1);
         }
     }
 

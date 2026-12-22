@@ -1,11 +1,11 @@
 package com.renyigesai.immortalers_delight.potion.immortaleffects;
 
+import com.renyigesai.immortalers_delight.util.ParticleUtil;
 import com.renyigesai.immortalers_delight.Config;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightParticleTypes;
 import com.renyigesai.immortalers_delight.item.food.InebriatedToxicFoodItem;
 import com.renyigesai.immortalers_delight.message.ImmortalersEffectMessage;
 import com.renyigesai.immortalers_delight.network.ImmortalersNetwork;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
@@ -17,101 +17,57 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.fml.common.Mod;
-import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
-import com.renyigesai.immortalers_delight.util.datautil.EffectData;
-import com.renyigesai.immortalers_delight.util.task.TimekeepingTask;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.Level;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.network.PacketDistributor;
 
 import javax.annotation.Nonnull;
 import java.util.*;
-import java.util.concurrent.ConcurrentHashMap;
 
 @Mod.EventBusSubscriber
 public class StunEffect {
-    /**
-     * 这个类能对实体进行标记（以及解除标记），
-     * 用Map存储受到当前效果的实体与对应的持续时间（表示为结束时刻）
-     * 需要注意的是这个类的信息不存盘，跟摔落高度一样退出游戏刷新
-     * 所以仅适用于短时间(几秒)的一些状态（例如这是眩晕，如果你希望眩晕一分钟，那可阴的没边了）
-     **/
-    private static final Map<UUID, EffectData> entityHasEffect = new ConcurrentHashMap<>();
+    static final TimedEffectTracker TRACKER = new TimedEffectTracker(StunEffect::removeImmortalEffect);
 
-    public static Map<UUID, EffectData> getEntityMap() {return entityHasEffect;}
-
-//==========================================状态处理部分，处理map实体的添加与去除===============================================//
+    /** 实体是否带有本效果的记录 */
+    public static boolean hasEffect(LivingEntity entity) {
+        return TRACKER.has(entity);
+    }
 
     /**
      * 对指定的生物实体应用特殊效果，输入实体与持续时间（tick）
-     * @param entity
-     * @param duration
-     * @param amplifier
      */
     public static void applyImmortalEffect(LivingEntity entity, int duration, int amplifier) {
-        /* 判断合理的实体目标 */
-        if (entity == null || entity.isRemoved() || entity.level().isClientSide()) {return;}
-        /* 获取实体UUID以唯一标记对应实体 */
-        UUID uuid = entity.getUUID();
-        /* 计算效果的结束时刻，使用自定义的计时器以绕开WorldTime相关操作 */
-        long expireTime = TimekeepingTask.getImmortalTickTime() + duration * 50L;
-        /* 将实体与Buff相关数据保存到Map */
-        EffectData effectData = new EffectData(entity.blockPosition(),expireTime,amplifier,entity.getRandom().nextInt());
-        entityHasEffect.put(uuid,effectData);
-        if (entity instanceof Player player) {
-            player.displayClientMessage(
-                    Component.translatable("message." + ImmortalersDelightMod.MODID + ".effect.stun", new Object[0]),
-                    true);
-            if (player instanceof ServerPlayer serverPlayer) {
-            // 通知客户端更新眩晕剩余时间（用于HUD显示）
+        if (!TimedEffectTracker.isValidTarget(entity)) return;
+        TRACKER.add(entity, duration, amplifier);
+        TimedEffectTracker.notifyPlayer(entity, "stun");
+        // 通知客户端更新眩晕剩余时间（用于HUD显示）
+        syncToClient(entity, duration);
+    }
+
+    /**
+     * 主动去除指定实体的特殊效果，因为要保证实体状态的善后，这里要求实体必须存在
+     */
+    public static void removeImmortalEffect(LivingEntity entity) {
+        if (!TimedEffectTracker.isValidTarget(entity)) return;
+        TRACKER.remove(entity);
+        // 通知客户端眩晕已结束，清零HUD
+        syncToClient(entity, 0);
+    }
+
+    private static void syncToClient(LivingEntity entity, int duration) {
+        if (entity instanceof ServerPlayer serverPlayer) {
             ImmortalersNetwork.getChannel().send(
                     PacketDistributor.PLAYER.with(() -> serverPlayer),
                     new ImmortalersEffectMessage(4, duration)
             );
-            }
         }
     }
 
-    /**
-     * 用于主动去除指定实体的特殊效果的方法
-     * 因为要保证实体状态的善后，这里要求实体必须是活的
-     * 超时解除与这个不同的是，超时解除无论有没找到实体都清表
-     * @param entity
-     */
-    public static void removeImmortalEffect(LivingEntity entity) {
-        if (entity == null || entity.isRemoved() || entity.level().isClientSide()) {return;}
-        UUID uuid = entity.getUUID();
-        if (!(entityHasEffect.get(uuid) == null)) {entityHasEffect.remove(uuid);}
-        onImmortalEffectRemove(entity);
-    }
-    /**
-     * 用于去除指定实体的特殊效果时进行善后的方法，比如涉及到状态修饰符之类标记在实体中的数据，需要处理
-     * @param entity
-     */
-    private static void onImmortalEffectRemove (LivingEntity entity) {
-        if (entity instanceof ServerPlayer serverPlayer) {
-            // 通知客户端眩晕已结束，清零HUD
-            ImmortalersNetwork.getChannel().send(
-                    PacketDistributor.PLAYER.with(() -> serverPlayer),
-                    new ImmortalersEffectMessage(4, 0)
-            );
-        }
-    }
-
-    /**
-     * 定期检查map，并清除过期的实体
-     * @param evt
-     */
     @SubscribeEvent
     public static void onTick(@Nonnull TickEvent.LevelTickEvent evt) {
-        if (evt.phase.equals(TickEvent.Phase.START)) CheckAndClearMap(evt.level);
-    }
-
-    public static void CheckAndClearMap(Level level) {
-        TimedEffectCleanup.clearExpired(level, entityHasEffect, StunEffect::removeImmortalEffect);
+        TRACKER.onLevelTick(evt);
     }
 
 //====================================具体逻辑部分，通过外部调用或事件执行具体的效果=========================================//
@@ -122,17 +78,13 @@ public class StunEffect {
      */
     @SubscribeEvent
     public static void onTick(LivingEvent.LivingTickEvent event) {
-        /* 判断当前实体是否合法 */
         LivingEntity entity = event.getEntity();
-        if (entity == null || entity.isRemoved() || !entity.isAlive()) {return;}
-        if (entity.level().isClientSide()) {return;}
-        /* 获取当前实体的效果结束时刻 */
-        UUID uuid = entity.getUUID();
-        if (entityHasEffect.get(uuid) == null) {return;}
-        Long expireTime = entityHasEffect.get(uuid).getTime();
+        if (!TimedEffectTracker.isValidTarget(entity) || !entity.isAlive()) return;
+        TimedEffectTracker.Entry entry = TRACKER.get(entity);
+        if (entry == null) return;
         /* 具体效果的实现逻辑 */
-        if (TimekeepingTask.getImmortalTickTime() <= expireTime) {
-            int time = (int) ((expireTime - TimekeepingTask.getImmortalTickTime()) / 50);
+        if (entry.isActive()) {
+            int time = entry.remainingTicks();
             if (entity instanceof Player player) {
                 extendHeldItemCooldown(player.getCooldowns(), player.getItemInHand(InteractionHand.MAIN_HAND), time);
                 extendHeldItemCooldown(player.getCooldowns(), player.getItemInHand(InteractionHand.OFF_HAND), time);
@@ -141,7 +93,7 @@ public class StunEffect {
                 mob.getBrain().setMemory(MemoryModuleType.ANGRY_AT, Optional.empty());
                 mob.getBrain().setMemory(MemoryModuleType.ATTACK_TARGET, Optional.empty());
             }
-            TimedEffectParticles.spawnAboveHead(entity, ImmortalersDelightParticleTypes.STUN.get());
+            ParticleUtil.spawnAboveHead(entity, ImmortalersDelightParticleTypes.STUN.get());
             if (Config.useBetterStun) {
                 InebriatedToxicFoodItem.addEffectWithoutCanBeAffected(entity, new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, time, 9, true, false), null);
                 InebriatedToxicFoodItem.addEffectWithoutCanBeAffected(entity, new MobEffectInstance(MobEffects.DIG_SLOWDOWN, time, 9, true, false), null);
@@ -166,7 +118,7 @@ public class StunEffect {
         LivingEntity hurtOne = event.getEntity();
         if (hurtOne.level().isClientSide()) return;
         if (event.getSource().getEntity() instanceof LivingEntity attacker) {
-            if (entityHasEffect.get(attacker.getUUID()) != null) {
+            if (hasEffect(attacker)) {
                 event.setAmount(0.0F);
                 event.setCanceled(true);
             }

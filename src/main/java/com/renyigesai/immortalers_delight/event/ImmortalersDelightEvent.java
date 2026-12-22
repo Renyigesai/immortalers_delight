@@ -1,6 +1,5 @@
 package com.renyigesai.immortalers_delight.event;
 
-import com.google.common.collect.Maps;
 import com.renyigesai.immortalers_delight.Config;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
@@ -24,6 +23,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 import java.util.List;
+import java.util.HashMap;
 import java.util.Map;
 
 @Mod.EventBusSubscriber
@@ -64,8 +64,11 @@ public class ImmortalersDelightEvent {
         }
     }
     
+    //燃料表，首次查询时填充（此时物品已完成注册）
+    private static volatile Map<Item,Integer> fuelCache;
     private static Map<Item,Integer> getFuels(){
-        Map<Item,Integer> fuels = Maps.newLinkedHashMap();
+        if (fuelCache != null) return fuelCache;
+        Map<Item,Integer> fuels = new HashMap<>();
         fuels.put(ImmortalersDelightItems.A_BUSH_LOG.get(),1200);
         fuels.put(ImmortalersDelightItems.STRIPPED_A_BUSH_LOG.get(),1200);
         fuels.put(ImmortalersDelightItems.A_BUSH_WOOD.get(),1200);
@@ -74,6 +77,7 @@ public class ImmortalersDelightEvent {
         fuels.put(ImmortalersDelightItems.A_BUSH_CABINET.get(),1200);
         fuels.put(ImmortalersDelightItems.MOON_OIL.get(),1600);
         fuels.put(ImmortalersDelightItems.ANCIENT_FIBER.get(),100);
+        fuelCache = fuels;
         return fuels;
     }
 

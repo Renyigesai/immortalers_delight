@@ -1,5 +1,6 @@
 package com.renyigesai.immortalers_delight.potion;
 
+import com.renyigesai.immortalers_delight.util.ParticleUtil;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightMobEffect;
 import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
@@ -30,7 +31,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -258,24 +258,9 @@ public class EsteemedGuestMobEffect extends BaseMobEffect {
 
         private static void spawnParticle(Level level, BlockPos pPos, int type) {
             if (level instanceof ServerLevel serverLevel) {
-                Vec3 center = new Vec3(pPos.getX() + 0.5, pPos.getY() + 0.5, pPos.getZ() + 0.5);
-                double radius = 1.5;
-                for (int i = 0; i < 16; i++) {
-                    double angle = 2 * Math.PI * Math.random();
-                    double r = radius * Math.sqrt(Math.random());
-                    double x = center.x + r * Math.cos(angle);
-                    double z = center.z + r * Math.sin(angle);
-                    double y = center.y + angle * 0.5;
-                    if (type == 0) {
-                        serverLevel.sendParticles(
-                                ParticleTypes.ANGRY_VILLAGER, x, y, z, 1, 0, 0, 0, 0.025
-                        );
-                    }if (type == 1) {
-                        serverLevel.sendParticles(
-                                ParticleTypes.WITCH, x, y, z, 1, 0, 0, 0, 0.025
-                        );
-                    }
-                }
+                double halfHeight = Math.PI / 2;
+                ParticleUtil.sendCloud(serverLevel, type == 1 ? ParticleTypes.WITCH : ParticleTypes.ANGRY_VILLAGER,
+                        pPos.getX() + 0.5, pPos.getY() + 0.5 + halfHeight, pPos.getZ() + 0.5, 16, 1.5, halfHeight);
             }
         }
     }

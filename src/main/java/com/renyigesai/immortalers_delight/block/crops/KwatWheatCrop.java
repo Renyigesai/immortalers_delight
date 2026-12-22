@@ -1,5 +1,6 @@
 package com.renyigesai.immortalers_delight.block.crops;
 
+import com.renyigesai.immortalers_delight.util.ParticleUtil;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.block.ReapCropBlock;
 import com.renyigesai.immortalers_delight.entities.projectile.EffectCloudBaseEntity;
@@ -153,21 +154,10 @@ public class KwatWheatCrop extends ReapCropBlock {
     private void spawnParticle(Level level, BlockPos pPos) {
         if (level instanceof ServerLevel serverLevel) {
             Vec3 center = new Vec3(pPos.getX() + 0.5, pPos.getY() + 0.5, pPos.getZ() + 0.5);
+            //中心少量烟雾，外围大片瓦斯粒子
             double radius = 3.3;
-            for (int i = 0; i < 32; i++) {
-                double angle = 2 * Math.PI * Math.random();
-                double r = radius * Math.sqrt(Math.random());
-                double x = center.x + r * Math.cos(angle);
-                double z = center.z + r * Math.sin(angle);
-                double y = center.y;
-                if (r <= radius / 3) {
-                    serverLevel.sendParticles(
-                            ImmortalersDelightParticleTypes.GAS_SMOKE.get(), x, y, z, 1, 0, 0, 0, 0.025
-                    );
-                } else serverLevel.sendParticles(
-                        ImmortalersDelightParticleTypes.KWAT.get(), x, y, z, 1, 0, 0, 0, 0.025
-                );
-            }
+            ParticleUtil.sendDisk(serverLevel, ImmortalersDelightParticleTypes.GAS_SMOKE.get(), center.x, center.y, center.z, 4, radius / 3);
+            ParticleUtil.sendDisk(serverLevel, ImmortalersDelightParticleTypes.KWAT.get(), center.x, center.y, center.z, 28, radius);
         }
     }
 
