@@ -2,35 +2,22 @@ package com.renyigesai.immortalers_delight.item.food;
 
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
-import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
-import com.renyigesai.immortalers_delight.client.model.projectile.ScreenLayerParticleModel;
 import com.renyigesai.immortalers_delight.client.particle.CircleTwinkleParticleOption;
 import com.renyigesai.immortalers_delight.client.particle.TwinkleParticleOption;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightMobEffect;
 import com.renyigesai.immortalers_delight.item.EnchantAbleFoodItem;
 import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageSources;
-import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -42,18 +29,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderPlayerEvent;
-import net.minecraftforge.event.entity.living.LivingDamageEvent;
-import net.minecraftforge.event.entity.player.ItemTooltipEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 public class AlfalfaPopsicleItem extends EnchantAbleFoodItem {
 
@@ -231,7 +211,6 @@ public class AlfalfaPopsicleItem extends EnchantAbleFoodItem {
         List<Component> tooltips = new ArrayList<>();
         tooltips.add(Component.translatable("tooltip.immortalers_delight." + this + "_0").withStyle(ChatFormatting.DARK_PURPLE));
         tooltips.add(Component.translatable("tooltip.immortalers_delight." + this + "_1").withStyle(ChatFormatting.YELLOW));
-//        tooltips.add(Component.translatable("tooltip.immortalers_delight." + this + "_2").withStyle(ChatFormatting.GRAY));
         /*多条时需按住Shift查看*/
         if (Screen.hasShiftDown()){
             pTooltip.addAll(tooltips);

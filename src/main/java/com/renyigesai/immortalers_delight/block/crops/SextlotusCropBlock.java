@@ -80,17 +80,6 @@ public class SextlotusCropBlock extends ReapCropBlock{
         boolean flag = Config.rightClickHarvest;
         return (flag && state.getValue(AGE) == getMaxAge() - 1) || super.canReap(state, level, pos, player, hand, hitResult);
     }
-//    @Override
-//    public boolean canSurvive(BlockState pState, LevelReader pLevel, BlockPos pPos) {
-//        BlockPos blockpos = pPos.below();
-//        if (pState.getBlock() == this)
-//            return pLevel.getBlockState(blockpos).canSustainPlant(pLevel, blockpos, Direction.UP, this);
-//        return this.mayPlaceOn(pLevel.getBlockState(blockpos), pLevel, blockpos);
-//    }
-//    @Override
-//    protected boolean mayPlaceOn(BlockState pState, BlockGetter pLevel, BlockPos pPos) {
-//        return pState.is(BlockTags.DIRT) || pState.is(BlockTags.SAND);
-//    }
 
     public byte hasNearLantern(ServerLevel level, BlockPos pos) {
         byte type = 0;
@@ -121,8 +110,6 @@ public class SextlotusCropBlock extends ReapCropBlock{
 
         if (max >= 3 && state.is(ImmortalersDelightTags.Blocks.SEXTLOTUS_TRANSFORM_COAL)) {
             level.setBlock(pos,ImmortalersDelightBlocks.PEAT.get().defaultBlockState(), Block.UPDATE_ALL);
-//            if (level.getRandom().nextFloat() < chance) level.setBlockAndUpdate(pos, Blocks.COAL_BLOCK.defaultBlockState());
-//            else level.setBlockAndUpdate(pos, Blocks.DIRT.defaultBlockState());
             return 3;
         }
         if (max >= 1 && state.is(ImmortalersDelightTags.Blocks.SEXTLOTUS_TRANSFORM_DIRT)) {
@@ -308,7 +295,6 @@ public class SextlotusCropBlock extends ReapCropBlock{
                     if (y <= 1 && sum > 1) break;
                 }
                 //使用幻月灯的的代价：生长速度-25%同时不吞噬不再自然生长，以免幻月灯过于逃课
-//                if (canGrow > 1) sum -= 2;
                 //实际进行生长
                 if (sum > 0 && random.nextInt((7 / sum) + 1) == 0) {
                     worldIn.setBlock(pos, this.getStateForAge(i + 1), Block.UPDATE_CLIENTS);
@@ -352,25 +338,4 @@ public class SextlotusCropBlock extends ReapCropBlock{
     }
 
 
-//            List<LivingEntity> list = level.getEntitiesOfClass(LivingEntity.class, new AABB(pPos).inflate(5.0D, 5.0D, 5.0D));
-//            if (!list.isEmpty()) {
-//                List<LivingEntity> useList = new ArrayList<>();
-//                for (LivingEntity livingentity : list) {
-//                    if (!(livingentity instanceof Enemy)){
-//                        useList.add(livingentity);
-//                    }
-//                    int k = useList.size();
-//                    if (k > 0) {
-//                        for (LivingEntity hurtOne : useList) {
-//                            //将49点伤害分配给周围实体
-//                            if (hurtOne instanceof Player player
-//                                    && !player.isCreative()
-//                                    && hurtOne.getHealth() > hurtOne.getMaxHealth() * 0.05f)
-//                                hurtOne.setHealth(hurtOne.getHealth() - hurtOne.getMaxHealth() * 0.05f);
-//                            hurtOne.hurt(level.damageSources().wither(), 49.0F / k);
-//                            f = true;
-//                        }
-//                    }
-//                }
-//            }
 }

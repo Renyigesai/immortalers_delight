@@ -109,13 +109,6 @@ public class WeakWitherHealthOverlay
 			} else if (effectiveHealthOfBar >= .5) {
 				graphics.blit(HEALTH_ICONS_TEXTURE, x, y, 18, 9, 9, 9);
 			} else graphics.blit(HEALTH_ICONS_TEXTURE, x, y, 0, 9, 9, 9);
-//
-//			if (column == comfortSheen / 2) {
-//				graphics.blit(HEALTH_ICONS_TEXTURE, x, y, 0, 9, textureWidth[comfortHeartFrame], 9);
-//			}
-//			if (column == (comfortSheen / 2) - 1 && comfortHeartFrame == 0) {
-//				graphics.blit(HEALTH_ICONS_TEXTURE, x + 5, y, 5, 9, 4, 9);
-//			}
 		}
 
 		RenderSystem.disableBlend();

@@ -101,12 +101,6 @@ public class ImmortalersKnifeItem extends KnifeItem {
             multimap.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Tool modifier", (double)this.attackDamage + (isPowerful ? extra_attackDamage : 0), AttributeModifier.Operation.ADDITION));
             return multimap;
         }
-//        else if (equipmentSlot == EquipmentSlot.OFFHAND) {
-//            boolean flag = stack.getOrCreateTag().contains(ANCIENT_KNIFE_COMBO_SKILL, Tag.TAG_BYTE)
-//                    && stack.getOrCreateTag().getBoolean(ANCIENT_KNIFE_COMBO_SKILL);
-//            multimap.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Tool modifier", flag ? (isPowerful ? 2.125F : 1.333F) : 0, AttributeModifier.Operation.MULTIPLY_TOTAL));
-//            return multimap;
-//        }
         return super.getDefaultAttributeModifiers(equipmentSlot);
     }
 

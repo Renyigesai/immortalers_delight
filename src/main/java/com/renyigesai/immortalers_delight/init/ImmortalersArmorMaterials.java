@@ -9,58 +9,9 @@ import net.minecraft.util.LazyLoadedValue;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 
 public enum ImmortalersArmorMaterials implements StringRepresentable, ArmorMaterial {
-//    LEATHER("leather", 5, Util.make(new EnumMap<>(ArmorItem.Type.class), (p_266652_) -> {
-//        p_266652_.put(ArmorItem.Type.BOOTS, 1);
-//        p_266652_.put(ArmorItem.Type.LEGGINGS, 2);
-//        p_266652_.put(ArmorItem.Type.CHESTPLATE, 3);
-//        p_266652_.put(ArmorItem.Type.HELMET, 1);
-//    }), 15, SoundEvents.ARMOR_EQUIP_LEATHER, 0.0F, 0.0F, () -> {
-//        return Ingredient.of(Items.LEATHER);
-//    }),
-//    CHAIN("chainmail", 15, Util.make(new EnumMap<>(ArmorItem.Type.class), (p_266651_) -> {
-//        p_266651_.put(ArmorItem.Type.BOOTS, 1);
-//        p_266651_.put(ArmorItem.Type.LEGGINGS, 4);
-//        p_266651_.put(ArmorItem.Type.CHESTPLATE, 5);
-//        p_266651_.put(ArmorItem.Type.HELMET, 2);
-//    }), 12, SoundEvents.ARMOR_EQUIP_CHAIN, 0.0F, 0.0F, () -> {
-//        return Ingredient.of(Items.IRON_INGOT);
-//    }),
-//    IRON("iron", 15, Util.make(new EnumMap<>(ArmorItem.Type.class), (p_266654_) -> {
-//        p_266654_.put(ArmorItem.Type.BOOTS, 2);
-//        p_266654_.put(ArmorItem.Type.LEGGINGS, 5);
-//        p_266654_.put(ArmorItem.Type.CHESTPLATE, 6);
-//        p_266654_.put(ArmorItem.Type.HELMET, 2);
-//    }), 9, SoundEvents.ARMOR_EQUIP_IRON, 0.0F, 0.0F, () -> {
-//        return Ingredient.of(Items.IRON_INGOT);
-////    }),
-//    GOLD("gold", 7, Util.make(new EnumMap<>(ArmorItem.Type.class), (p_266650_) -> {
-//        p_266650_.put(ArmorItem.Type.BOOTS, 1);
-//        p_266650_.put(ArmorItem.Type.LEGGINGS, 3);
-//        p_266650_.put(ArmorItem.Type.CHESTPLATE, 5);
-//        p_266650_.put(ArmorItem.Type.HELMET, 2);
-//    }), 25, SoundEvents.ARMOR_EQUIP_GOLD, 0.0F, 0.0F, () -> {
-//        return Ingredient.of(Items.GOLD_INGOT);
-//    }),
-//    DIAMOND("diamond", 33, Util.make(new EnumMap<>(ArmorItem.Type.class), (p_266649_) -> {
-//        p_266649_.put(ArmorItem.Type.BOOTS, 3);
-//        p_266649_.put(ArmorItem.Type.LEGGINGS, 6);
-//        p_266649_.put(ArmorItem.Type.CHESTPLATE, 8);
-//        p_266649_.put(ArmorItem.Type.HELMET, 3);
-//    }), 10, SoundEvents.ARMOR_EQUIP_DIAMOND, 2.0F, 0.0F, () -> {
-//        return Ingredient.of(Items.DIAMOND);
-//    }),
-//    TURTLE("turtle", 25, Util.make(new EnumMap<>(ArmorItem.Type.class), (p_266656_) -> {
-//        p_266656_.put(ArmorItem.Type.BOOTS, 2);
-//        p_266656_.put(ArmorItem.Type.LEGGINGS, 5);
-//        p_266656_.put(ArmorItem.Type.CHESTPLATE, 6);
-//        p_266656_.put(ArmorItem.Type.HELMET, 2);
-//    }), 9, SoundEvents.ARMOR_EQUIP_TURTLE, 0.0F, 0.0F, () -> {
-//        return Ingredient.of(Items.SCUTE);
-//    }),
     GOLDEN_FABRIC("golden_fabric", 21, Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
     map.put(ArmorItem.Type.BOOTS, 0);
     map.put(ArmorItem.Type.LEGGINGS, 0);

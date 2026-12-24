@@ -49,7 +49,6 @@ public class InebriatedToxicDrinkBlockItem extends DrinkItem {
                         int time = pair.getFirst().getDuration() + oldTime;
                         int lv = pair.getFirst().getAmplifier() > oldLv ? pair.getFirst().getAmplifier() : oldLv;
                         livingEntity.addEffect(new MobEffectInstance(pair.getFirst().getEffect(),time,lv));
-                        //InebriatedEffect.applyImmortalEffect(livingEntity,(double) time / 20 + 0.1,lv);
                     }
                     else  livingEntity.addEffect(pair.getFirst());
                 }

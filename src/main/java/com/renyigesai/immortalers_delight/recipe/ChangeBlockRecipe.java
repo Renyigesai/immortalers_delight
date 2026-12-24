@@ -2,7 +2,6 @@ package com.renyigesai.immortalers_delight.recipe;
 
 import com.google.gson.*;
 import com.mojang.serialization.JsonOps;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.FriendlyByteBuf;

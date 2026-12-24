@@ -1,6 +1,5 @@
 package com.renyigesai.immortalers_delight.screen.slot;
 
-import com.renyigesai.immortalers_delight.item.antique.IAntiqueItem;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.items.IItemHandler;

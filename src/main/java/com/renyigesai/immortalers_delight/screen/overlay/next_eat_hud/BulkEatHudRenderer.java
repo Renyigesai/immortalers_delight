@@ -64,7 +64,6 @@ public final class BulkEatHudRenderer {
         int totalWidth = 16;
         int totalHeight = 16;
         gui.blit(HUD_MOCHA, x, y, 0, 0, totalWidth, totalHeight, totalWidth, totalHeight);
-//        gui.drawString(font, text, x, y, argb, true);
         gui.pose().popPose();
     }
 

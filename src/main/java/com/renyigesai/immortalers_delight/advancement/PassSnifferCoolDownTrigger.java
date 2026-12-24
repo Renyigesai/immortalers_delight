@@ -37,10 +37,6 @@ public class PassSnifferCoolDownTrigger extends SimpleCriterionTrigger<PassSniff
         }
 
         // 序列化：将条件写入JSON（无额外条件则返回空对象）
-//        @Override
-//        public JsonObject serializeToJson(DeserializationContext context) {
-//            return new JsonObject();
-//        }
         public @NotNull JsonObject serializeToJson(SerializationContext pConditions) {
             JsonObject jsonobject = super.serializeToJson(pConditions);
             return jsonobject;

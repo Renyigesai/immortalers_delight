@@ -1,6 +1,5 @@
 package com.renyigesai.immortalers_delight.entities.living;
 
-
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -22,8 +21,6 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.TargetGoal;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.world.entity.animal.AbstractGolem;
-import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
-import net.minecraft.world.entity.monster.Vex;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -150,10 +147,8 @@ public class FireMonolithEntity extends AbstractGolem implements TraceableEntity
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor pLevel, net.minecraft.world.DifficultyInstance pDifficulty,
                                         MobSpawnType pReason, @Nullable SpawnGroupData pSpawnData, @Nullable CompoundTag pDataTag) {
-//        if (this.random.nextInt(10) == 0) {
             int roll = this.random.nextInt(4);
             this.setVariant(roll);
-//        }
         return super.finalizeSpawn(pLevel, pDifficulty, pReason, pSpawnData, pDataTag);
     }
 
@@ -426,29 +421,3 @@ public class FireMonolithEntity extends AbstractGolem implements TraceableEntity
         }
     }
 }
-//
-//import com.renyigesai.immortalers_delight.init.ImmortalersDelightEntities;
-//import net.minecraft.core.BlockPos;
-//import net.minecraft.world.entity.*;
-//import net.minecraft.world.level.Level;
-//import org.jetbrains.annotations.Nullable;
-//
-//public class FireMonolithEntity extends Mob implements TraceableEntity {
-//    protected FireMonolithEntity(EntityType<? extends Mob> pEntityType, Level pLevel) {super(pEntityType, pLevel);}
-//
-//    public FireMonolithEntity(Level pLevel) {
-//        super(ImmortalersDelightEntities.HIJACKED_SOUL_INFUSER.get(), pLevel);
-//    }
-//
-//    @javax.annotation.Nullable
-//    Mob owner;
-//    @javax.annotation.Nullable
-//    private BlockPos boundOrigin;
-//    private boolean hasLimitedLife;
-//    private int limitedLifeTicks;
-//    @Nullable
-//    @Override
-//    public Entity getOwner() {
-//        return null;
-//    }
-//}

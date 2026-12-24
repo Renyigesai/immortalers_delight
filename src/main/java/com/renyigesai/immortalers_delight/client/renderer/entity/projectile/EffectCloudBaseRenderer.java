@@ -30,7 +30,6 @@ public class EffectCloudBaseRenderer extends EntityRenderer<EffectCloudBaseEntit
 
     public void render(EffectCloudBaseEntity pEntity, float pEntityYaw, float pPartialTicks, PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight) {
         float f = pEntity.getAnimationProgress(pPartialTicks);
-        //System.out.println("实体动画进度" + f);
         if (f > 0.0F) {
             //随着实体的半径缩放模型
             float f1 = (float)pEntity.getRadius();
@@ -45,8 +44,6 @@ public class EffectCloudBaseRenderer extends EntityRenderer<EffectCloudBaseEntit
             float f2 = 0.03125F;
             pPoseStack.translate(0.0D, -0.626D, 0.0D);
             pPoseStack.scale(0.5F, 0.5F, 0.5F);
-            //scaleAnimation(pEntity,pPoseStack,pPartialTicks);
-            //this.model.setupAnim(pEntity, f, 1.0F, pEntity.tickCount + pPartialTicks, pEntity.getYRot(), pEntity.getXRot());
             this.model.setupAnim(pEntity, f, 0.0F, 0.0F, pEntity.getYRot(), pEntity.getXRot());
             // 获取Minecraft客户端实例，用于判断实体渲染状态
             Minecraft minecraft = Minecraft.getInstance();
@@ -70,23 +67,6 @@ public class EffectCloudBaseRenderer extends EntityRenderer<EffectCloudBaseEntit
             super.render(pEntity, pEntityYaw, pPartialTicks, pPoseStack, pBuffer, pPackedLight);
         }
     }
-
-//    protected void scaleAnimation(EffectCloudBaseEntity entity, PoseStack pPoseStack, float pPartialTickTime) {
-//        float f = entity.getAnimationProgress(pPartialTickTime);
-//        pPoseStack.scale(0.999F, 0.999F, 0.999F);
-//        pPoseStack.translate(0.0F, 0.001F, 0.0F);
-//        //System.out.println("实体动画进度" + f);
-//        if (f > 0.0F) {
-//            float f1 = (float)entity.getRadius() * 0.25f;
-//            if (f <= 0.9F) {
-//                f = f * f * f;
-//                f1 *= f;
-//            }
-////            float f2 = Mth.lerp(pPartialTickTime, entity.oSquish, entity.squish) / (f1 * 0.5F + 1.0F);
-////            float f3 = 1.0F / (f2 + 1.0F);
-//            pPoseStack.scale(f1, f1, f1);
-//        }
-    //}
 
     /**
      * Returns the location of an entity's texture.

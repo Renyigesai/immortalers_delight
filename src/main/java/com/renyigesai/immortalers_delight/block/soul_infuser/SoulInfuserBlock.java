@@ -1,13 +1,10 @@
 package com.renyigesai.immortalers_delight.block.soul_infuser;
 
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
-import com.renyigesai.immortalers_delight.block.DrinksBlock;
-import com.renyigesai.immortalers_delight.entities.living.SoulInfuserEntity;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -18,7 +15,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Explosion;
@@ -42,7 +38,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import vectorwing.farmersdelight.common.utility.TextUtils;
 
 public class SoulInfuserBlock extends BaseEntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -127,7 +122,7 @@ public class SoulInfuserBlock extends BaseEntityBlock {
             if (blockEntity instanceof SoulInfuserBlockEntity infuserEntity) {
                 NetworkHooks.openScreen((ServerPlayer) player, infuserEntity, pos);
                 return InteractionResult.CONSUME;
-            } else System.out.println("方块实体不对");
+            }
         }
         return InteractionResult.SUCCESS;
     }
@@ -162,11 +157,6 @@ public class SoulInfuserBlock extends BaseEntityBlock {
             BlockEntity blockEntity = level.getBlockEntity(pos);
             if (blockEntity instanceof SoulInfuserBlockEntity infuserEntity) {
                 infuserEntity.needCheckAnimation = true;
-            }
-        } else if (!level.isClientSide() && !(newState.getBlock() == ImmortalersDelightBlocks.SOUL_INFUSER.get())){
-            if (SoulInfuserEntity.protectedPos.containsKey(pos)) {
-                SoulInfuserEntity.SoulInfuserEntityEvents.protectedState.put(pos, oldState);
-                SoulInfuserEntity.protectedPos.remove(pos);
             }
         }
     }

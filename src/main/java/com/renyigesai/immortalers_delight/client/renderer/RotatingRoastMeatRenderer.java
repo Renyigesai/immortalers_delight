@@ -27,12 +27,6 @@ public class RotatingRoastMeatRenderer implements BlockEntityRenderer<RotatingRo
         poseStack.mulPose(Axis.XP.rotationDegrees(180F));
         poseStack.scale(0.9995F, 0.9995F, 0.9995F);
         VertexConsumer vertexConsumer = multiBufferSource.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
-//        this.model.getUp().xRot = (float) Math.toRadians(blender.getProgress(pPartialTick) * -25);
-//        if (!BakeriesMod.aprilFoolsDay){
-//            this.model.getHead().yRot = (float) Math.toRadians(blender.getRprogress(pPartialTick) * 360);
-//        }else {
-//            this.model.getAll().yRot = (float) Math.toRadians(blender.getRprogress(pPartialTick) * 360);
-//        }
         this.model.renderToBuffer(poseStack, vertexConsumer, i, i1, 1.0F, 1.0F, 1.0F, 1.0F);
         poseStack.popPose();
     }

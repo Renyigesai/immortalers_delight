@@ -1,6 +1,5 @@
 package com.renyigesai.immortalers_delight.event;
 
-
 import com.renyigesai.immortalers_delight.Config;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.entities.living.illager_archaeological_team.Scavenger;
@@ -202,9 +201,6 @@ public class SkelverfishEventHelper {
         if (event.getEntity() instanceof SkelverfishBase skelverfishBase) {
             event.setResult(Event.Result.DENY);
         }
-//        if (event.getEntity() instanceof SkelverfishThrasher skelverfishThrasher) {
-//            skelverfishThrasher.goalSelector.removeGoal(new MeleeAttackGoal(skelverfishThrasher, 1.0D, false));
-//        }
     }
 
 }

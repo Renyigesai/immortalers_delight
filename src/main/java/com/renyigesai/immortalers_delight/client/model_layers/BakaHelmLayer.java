@@ -39,9 +39,6 @@ public class BakaHelmLayer<T extends LivingEntity, M extends HumanoidModel<T>> e
         // 2. 将父级 HumanoidModel 的头部旋转和位移同步给当前附加模型的 head 部件
         this.getParentModel().getHead().translateAndRotate(poseStack);
 
-        // 3. 如果使用的是 copyFrom 方式同步姿态（二选一即可）：
-        // this.model.head.copyFrom(this.getParentModel().getHead());
-
         poseStack.pushPose();
 
         // 获取顶点缓冲并渲染

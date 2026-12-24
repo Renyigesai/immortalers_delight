@@ -5,7 +5,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
@@ -29,7 +28,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
-import vectorwing.farmersdelight.common.registry.ModSounds;
 
 import java.util.List;
 import java.util.OptionalInt;
@@ -226,7 +224,6 @@ public class HimekaidoLeavesGrowingOld extends ReapCropBlock {
                 ) {
                     f1 = 1.0F;
                     if (d < 3
-                        //blockstate.isFertile(p_52274_, p_52275_.offset(i, 0, j))
                     ) {
                         f1 = 3.0F;
                     }

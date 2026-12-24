@@ -1,6 +1,5 @@
 package com.renyigesai.immortalers_delight.client.model;
 
-import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
@@ -42,7 +41,6 @@ public class FireMonolithEntityModel<T extends Entity> extends EntityModel<T> {
         float f = ageInTicks % 8;//动画进度
         int i = (int) (f / 2);
         this.all.yRot = i * 90 * Mth.DEG_TO_RAD;
-//        this.head.xRot = pPitch * ((float)Math.PI / 180F);
         this.head.yRot = netHeadYaw * ((float)Math.PI / 180F);
 
     }

@@ -4,12 +4,9 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.capabilitiy.EffectOverlayPlayerCapability;
 import com.renyigesai.immortalers_delight.capabilitiy.ImmortalersCapabilities;
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightTags;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.gui.overlay.ForgeGui;
@@ -38,7 +35,6 @@ public class FightProgressHUD implements IGuiOverlay {
         Capability<EffectOverlayPlayerCapability> playerEffectOverlay = ImmortalersCapabilities.PLAYER_EFFECT_OVERLAY;
         gui.getMinecraft().player.getCapability(playerEffectOverlay).ifPresent((cap) -> {
 
-//            System.out.println("尝试绘制血条hud");
             float f2 = cap.getFightProgressData();
             if (f2 > 0) {
                 renderProgressBar(guiGraphics,f2,screenWidth,screenHeight);
@@ -48,7 +44,6 @@ public class FightProgressHUD implements IGuiOverlay {
     }
 
     protected void renderProgressBar(GuiGraphics guiGraphics, float f2, int screenWidth, int screenHeight) {
-//        System.out.println("正在绘制进度条");
         //计算坐标与尺寸
         int totalWidth = 256;
         int totalHeight = 48;

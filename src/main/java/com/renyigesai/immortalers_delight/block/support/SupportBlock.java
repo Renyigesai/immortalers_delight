@@ -1,6 +1,5 @@
 package com.renyigesai.immortalers_delight.block.support;
 
-import com.mojang.serialization.MapCodec;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;

@@ -3,23 +3,12 @@ package com.renyigesai.immortalers_delight.potion;
 import com.google.common.collect.Maps;
 import com.renyigesai.immortalers_delight.Config;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
-import com.renyigesai.immortalers_delight.client.particle.ScreenLayerParticle;
-//import com.renyigesai.immortalers_delight.client.particle.ScreenLayerParticleOption;
-import com.renyigesai.immortalers_delight.client.particle.ScreenLayerParticleOption;
-import com.renyigesai.immortalers_delight.client.particle.ShockWaveParticleOption;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightMobEffect;
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightParticleTypes;
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightParticles;
 import com.renyigesai.immortalers_delight.message.ImmortalersEffectMessage;
-import com.renyigesai.immortalers_delight.message.KeyAuxiliaryMessage;
 import com.renyigesai.immortalers_delight.network.ImmortalersNetwork;
 import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
 import com.renyigesai.immortalers_delight.util.task.TimekeepingTask;
 import net.minecraft.client.Minecraft;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.effect.MobEffect;
@@ -28,23 +17,17 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.vehicle.Minecart;
-import net.minecraft.world.level.Level;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
-import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Random;
 import java.util.UUID;
 
 public class InfernalForgingMobEffect extends BaseMobEffect {
@@ -181,24 +164,22 @@ public class InfernalForgingMobEffect extends BaseMobEffect {
     @Override
     public void addAttributeModifiers(@NotNull LivingEntity pLivingEntity, @NotNull AttributeMap pAttributeMap, int pAmplifier) {
 
-        //缓存要查的表，避免并发修改错误
-        HashMap<UUID,Byte> bufferC = new HashMap<>(entitiesWithCharges);
+        byte charges = entitiesWithCharges.getOrDefault(pLivingEntity.getUUID(), (byte) 0);
 
         for(Map.Entry<Attribute, AttributeModifier> entry : this.getAttributeModifiersSimple().entrySet()) {
 
             if (entry.getKey() == Attributes.ATTACK_DAMAGE) continue;
 
-            Byte charges = bufferC.get(pLivingEntity.getUUID());
-            if (charges == null) return;
-
             AttributeInstance attributeinstance = pAttributeMap.getInstance(entry.getKey());
-            if (attributeinstance != null && charges > 0) {
-                AttributeModifier attributemodifier = entry.getValue();
-                attributeinstance.removeModifier(attributemodifier);
+            if (attributeinstance == null) continue;
+
+            AttributeModifier attributemodifier = entry.getValue();
+            //先移除旧加成，保证层数掉空后不会残留
+            if (attributeinstance.getModifier(attributemodifier.getId()) != null) attributeinstance.removeModifier(attributemodifier);
+            if (charges > 0) {
                 double amount = this.getAttributeModifierValueSimple(pAmplifier, attributemodifier) * charges;
-//                System.out.println("火成添加攻速" + amount);
                 attributeinstance.addPermanentModifier(new AttributeModifier(attributemodifier.getId(), this.getDescriptionId() + " " + pAmplifier, amount, attributemodifier.getOperation()));
-            } //else System.out.println("火成添加攻速失败1");
+            }
         }
     }
 
@@ -347,7 +328,6 @@ public class InfernalForgingMobEffect extends BaseMobEffect {
                     //刷新重置时间
                     entitiesLastAttack.put(attacker.getUUID(), TimekeepingTask.getImmortalTickTime());
 
-//                    System.out.println("服务端火伤叠层：" + charge);
                     //标记目标，用于火焰伤害加伤
                     AttributeModifier attackDamage = effect.getAttributeModifiersSimple().get(Attributes.ATTACK_DAMAGE);
                     if (attackDamage != null) {
@@ -362,10 +342,6 @@ public class InfernalForgingMobEffect extends BaseMobEffect {
                         playersNeedMSG.put(player.getUUID(),true);
                     }
 
-//                    AttributeInstance attributeinstance = attacker.getAttribute(Attributes.ATTACK_SPEED);
-//                    if (attributeinstance != null) {
-//                        System.out.println("当前攻速：" + attributeinstance.getValue());
-//                    }
                 }
             }
 
@@ -374,7 +350,6 @@ public class InfernalForgingMobEffect extends BaseMobEffect {
             if (!hurtOne.level().isClientSide && evt.getSource().is(DamageTypeTags.IS_FIRE)) {
                 if (bufferF.get(hurtOne.getUUID()) != null) {
                     float amount = bufferF.get(hurtOne.getUUID());
-                    //System.out.println("现在的火伤倍率是：" + amount);
                     evt.setAmount(evt.getAmount() * (1 + amount));
 
                     entitiesFearFire.remove(hurtOne.getUUID());

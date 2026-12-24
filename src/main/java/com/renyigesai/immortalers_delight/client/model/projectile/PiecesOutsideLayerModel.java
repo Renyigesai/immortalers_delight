@@ -64,7 +64,6 @@ public class PiecesOutsideLayerModel <T extends Entity> extends EntityModel<T> {
         this.all.getAllParts().forEach(ModelPart::resetPose);
         if (limbSwing > 0) {
             if (limbSwingAmount >= 3) {
-                if (entity.tickCount % 5 == 0)System.out.println("setupAnim 为" + entity.getUUID() + "设置攻击动画：" + ageInTicks);
                 AnimationHelper coreRotations = new AnimationHelper(this.allRotationAttackXia);
                 this.all.xRot = (float) coreRotations.getPositionAtTime(ageInTicks).x() * ((float)Math.PI / 180F);
                 this.all.yRot = (float) coreRotations.getPositionAtTime(ageInTicks).y() * ((float)Math.PI / 180F);

@@ -5,7 +5,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.client.model.projectile.SoulFireHitboxEntityModel;
-import com.renyigesai.immortalers_delight.entities.projectile.MoonArrowHitboxEntity;
 import com.renyigesai.immortalers_delight.entities.projectile.SoulFireHitboxEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;

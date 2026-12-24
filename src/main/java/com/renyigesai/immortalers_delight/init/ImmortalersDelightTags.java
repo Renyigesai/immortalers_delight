@@ -8,7 +8,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
-import vectorwing.farmersdelight.common.tag.ModTags;
 
 public class ImmortalersDelightTags {
 

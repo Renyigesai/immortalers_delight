@@ -1,6 +1,5 @@
 package com.renyigesai.immortalers_delight.compat.init;
 
-import com.doggystudio.chirencqr.ltc.server.item.ItemLatiaoBase;
 import com.doggystudio.chirencqr.ltc.server.misc.EnumLatiaoGrade;
 import com.doggystudio.chirencqr.ltc.server.item.UpgradableLatiaoItem;
 import com.google.common.collect.Sets;
@@ -8,7 +7,6 @@ import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.compat.item.DeveloperLatiaoItem;
 import com.renyigesai.immortalers_delight.compat.item.KwatWheatLatiaoItem;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightFoodProperties;
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightMobEffect;
 import com.renyigesai.immortalers_delight.item.LatiaoLuckyBagItem;
 import net.minecraft.world.item.Item;

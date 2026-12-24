@@ -26,7 +26,6 @@ import java.util.Random;
 
 import static com.renyigesai.immortalers_delight.init.ImmortalersDelightBlocks.*;
 
-
 public class HimekaidoShrubBlockOld extends EvolutcornBlock {
     public HimekaidoShrubBlockOld(Properties p_52247_) {
         super(p_52247_);
@@ -106,9 +105,6 @@ public class HimekaidoShrubBlockOld extends EvolutcornBlock {
                 /*
                 在指定位置生成一个包含 4 个南瓜种子的物品实体，并设置其运动速度和方向，这个方法已被弃用
                  */
-//                ItemEntity itementity = new ItemEntity(pLevel, (double)pPos.getX() + 0.5D + (double)direction1.getStepX() * 0.65D, (double)pPos.getY() + 0.1D, (double)pPos.getZ() + 0.5D + (double)direction1.getStepZ() * 0.65D, new ItemStack(Items.PUMPKIN_SEEDS, 4));
-//                itementity.setDeltaMovement(0.05D * (double)direction1.getStepX() + pLevel.random.nextDouble() * 0.02D, 0.05D, 0.05D * (double)direction1.getStepZ() + pLevel.random.nextDouble() * 0.02D);
-//                pLevel.addFreshEntity(itementity);
                 /*
                  对玩家手中的工具造成 1 点耐久损耗，并触发物品损坏事件
                  */

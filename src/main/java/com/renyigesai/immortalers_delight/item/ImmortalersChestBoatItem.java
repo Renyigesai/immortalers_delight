@@ -1,6 +1,5 @@
 package com.renyigesai.immortalers_delight.item;
 
-import com.renyigesai.immortalers_delight.entities.boat.ImmortalersBoat;
 import com.renyigesai.immortalers_delight.entities.boat.ImmortalersChestBoat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;

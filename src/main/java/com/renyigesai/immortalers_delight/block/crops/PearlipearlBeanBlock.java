@@ -48,7 +48,6 @@ public class PearlipearlBeanBlock extends HorizontalDirectionalBlock implements 
     }
 
     public void randomTick(BlockState pState, ServerLevel pLevel, BlockPos pPos, RandomSource pRandom) {
-        //if (!pLevel.isAreaLoaded(pPos, 1) || pLevel.getRawBrightness(pPos, 0) <= 9) return;
         int i = pState.getValue(AGE);
         if (i < 2 ) {
             if (pLevel.getBlockState(pPos.above().relative(pState.getValue(FACING))).is(ImmortalersDelightBlocks.PEARLIPEARL_STALK.get())
@@ -96,31 +95,16 @@ public class PearlipearlBeanBlock extends HorizontalDirectionalBlock implements 
         // 获取上方方块的状态
         BlockState blockstate = pLevel.getBlockState(pPos.above());
         // 判断上方方块是否可以被替换
-        //return canReplace(blockstate);
         return  false;
     }
 
     // 判断使用骨粉是否成功的方法，这里总是返回true
     public boolean isBonemealSuccess(Level pLevel, RandomSource pRandom, BlockPos pPos, BlockState pState) {
-        //return true;
         return false;
     }
 
     // 使用骨粉后的处理方法，在上方放置茎和叶子方块
     public void performBonemeal(ServerLevel pLevel, RandomSource pRandom, BlockPos pPos, BlockState pState) {
-//        // 获取上方方块的位置和状态
-//        BlockPos blockpos = pPos.above();
-//        BlockState blockstate = pLevel.getBlockState(blockpos);
-//        // 如果上方可以放置方块
-//        if (canPlaceAt(pLevel, blockpos, blockstate)) {
-//            // 获取当前方块的朝向
-//            Direction direction = pState.getValue(FACING);
-//            // 放置茎方块
-//            SpikeTrapBlock.place(pLevel, pPos, pState.getFluidState(), direction);
-//            // 放置叶子方块
-//            place(pLevel, blockpos, blockstate.getFluidState(), direction);
-//        }
-
     }
 
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> p_51778_) {

@@ -9,16 +9,13 @@ import com.renyigesai.immortalers_delight.init.ImmortalersDelightBlocks;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightEntities;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightMobEffect;
-import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
@@ -332,8 +329,6 @@ public class Languages extends LanguageProvider {
         createFarmersdelightTooltip("alfalfa_flower_tea","Special thanks to BaiFanXiaoMiao.","鸣谢：白帆小喵");
         createFarmersdelightTooltip("pen_di_lao","Special thanks to BaiFanXiaoMiao.","鸣谢：白帆小喵");
 
-//        createFarmersdelightTooltip("spoon","You need a %s to eat it.","你需要一个%s以食用它。");
-
         createFarmersdelightTooltipReverse("vara_ji","Perhaps one would need to drink through a straw.","也许需要一个吸管过滤着喝。");
         createFarmersdelightTooltipReverse("hong_mei_ling","You have gained a new understanding of \"using qi\"","你对“用气”有了新的理解……");
         createFarmersdelightTooltipReverse("pearlip_beer","Perhaps one would need to drink through a straw.","也许需要一个吸管过滤着喝。");
@@ -585,7 +580,6 @@ public class Languages extends LanguageProvider {
 
         add("key." + ImmortalersDelightMod.MODID + "." + ImmortalersDelightMod.MODID,"Immortalers Delight","千古乐事");
 
-//        add("jei.immortalers_delight.info.evolutcorn_grains","It was obtained by the sniffing animals by digging in the plains, snowfields, meadows and sunflower plains.","由嗅探兽在平原、雪原、草甸、向日葵平原挖掘获得。");
     }
 
     private void addIngredientInfos(){

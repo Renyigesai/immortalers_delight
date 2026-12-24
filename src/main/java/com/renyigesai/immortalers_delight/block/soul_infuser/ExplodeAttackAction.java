@@ -79,7 +79,6 @@ public class ExplodeAttackAction extends SoulInfuserAttackAction {
         victims.clear();
 
         //连招：在结束时直接开启火环的攻击
-//        BlockPos pos = this.attackHelper.getBlockPos();
         if (isDangerous()) {
             this.cooldown = 800;
 
@@ -89,15 +88,6 @@ public class ExplodeAttackAction extends SoulInfuserAttackAction {
 
             if (this.attackHelper.getActionMap().containsKey(SoulInfuserAttackHelper.ID_ATTACK_FIRE_RING)) {
                 attackHelper.nextActions.add(SoulInfuserAttackHelper.ID_ATTACK_FIRE_RING);
-//                    if (this.attackHelper.getActionMap().get(SoulInfuserAttackHelper.ID_ATTACK_FIRE_RING) instanceof FireRingAttackAction fireRing) {
-//                fireRing.setCanUse(true);
-//                attackHelper.setAttackType(SoulInfuserAttackHelper.ID_ATTACK_FIRE_RING);
-//                fireRing.startAction();
-//                //利用方块状态同步到客户端，动画状态切换为当前攻击动画
-//                BlockState state = attackHelper.level().getBlockState(pos);
-//                if (state.hasProperty(SoulInfuserBlock.AGE)) level.setBlockAndUpdate(pos, state.setValue(SoulInfuserBlock.AGE,SoulInfuserAttackHelper.ID_ATTACK_FIRE_RING));
-//
-//            }
             }
         }
     }
@@ -146,7 +136,6 @@ public class ExplodeAttackAction extends SoulInfuserAttackAction {
 
     @Override
     public void animationTick() {
-//        System.out.println("爆炸行为的客户端tick");
         int animationTime = this.attackHelper.getAnimationTime();
         BlockPos pos = this.attackHelper.getBlockPos();
         if (this.attackHelper.level() == null) return;
@@ -238,7 +227,6 @@ public class ExplodeAttackAction extends SoulInfuserAttackAction {
      */
     private void spawnRing(Level level,BlockPos pos,int radius) {
 
-//        System.out.println("spawnRing尝试生成地面环");
         if (radius <= 0) return;
 
         // 根据半径动态计算角度步进，保证圆周上格子间距大致为 1 格，避免半径越大点越稀疏或半径小时点重叠过密
@@ -279,13 +267,11 @@ public class ExplodeAttackAction extends SoulInfuserAttackAction {
         // 先检查基准高度本身是否已经是合适的地面
         BlockPos groundPos = findGround(level,mutablePos, baseY, 4);
         if (groundPos == null) {
-//            System.out.println("trySpawnAt高度差超过限制");
             return; // 高度差超过限制，跳过该坐标
         }
 
         BlockState state = level.getBlockState(groundPos);
         if (state.isAir()) {
-//            System.out.println("trySpawnAt发现地面是空气");
             return; // 理论上 findGround 已经保证非空气，这里是双重保险
         }
 
@@ -317,7 +303,6 @@ public class ExplodeAttackAction extends SoulInfuserAttackAction {
             }
         }
 
-//        System.out.println("findGround没有找到地面：" + mutablePos);
         return null; // 超出范围仍未找到地面
     }
 
@@ -327,7 +312,6 @@ public class ExplodeAttackAction extends SoulInfuserAttackAction {
     private void spawnParticleAt(Level level ,BlockPos pos, BlockState state) {
         // 注意：这里的方块状态应该是"地面方块"本身的状态，而不是above()那一格的状态
         BlockState groundState = level.getBlockState(pos);
-//        System.out.println("spawnParticleAt检查地面" + groundState);
 
         level.addParticle(
                 new net.minecraft.core.particles.BlockParticleOption(ImmortalersDelightParticleTypes.RISE_BLOCK.get(), groundState),

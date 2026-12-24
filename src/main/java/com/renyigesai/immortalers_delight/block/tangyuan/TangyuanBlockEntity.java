@@ -21,7 +21,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -187,27 +186,10 @@ public class TangyuanBlockEntity extends BaseContainerBlockEntity implements Wor
         }
         return ItemStack.EMPTY;
     }
-//
-//    /**
-//     * 检查燃料是否需要补充（剩余燃料小于3）
-//     * @return 若需要补充燃料则返回true
-//     */
-//    private boolean fuelSupplement(){
-//        return this.residualProgress < 3;
-//    }
-//
-//    /**
-//     * 检查燃料是否为空
-//     * @return 若燃料为空则返回true
-//     */
-//    private boolean isFuelEmpty(){
-//        return this.residualProgress == 0;
-//    }
 
     public boolean tryCraftItem(int progress,BlockPos pos, BlockState state){
         if (this.craftItem()) {
             this.residualProgress -= progress;
-            System.out.println("汤圆进度增加成功");
             if (level != null) {
                 setChanged(level, pos, state);
                 if (!level.isClientSide) {
@@ -216,7 +198,6 @@ public class TangyuanBlockEntity extends BaseContainerBlockEntity implements Wor
             }
             return true;
         }
-        System.out.println("汤圆进度增加失败");
         return false;
     }
 
@@ -415,7 +396,6 @@ public class TangyuanBlockEntity extends BaseContainerBlockEntity implements Wor
             }
         }
         // 加载其他数据
-        //cookingTotalTime = tag.getInt("CookingTotalTime");
         residualProgress = tag.getInt("ResidualDye");
         loadVersion = tag.getInt("LoadVersion");
     }
@@ -428,7 +408,6 @@ public class TangyuanBlockEntity extends BaseContainerBlockEntity implements Wor
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         tag.put("Inventory", inventory.serializeNBT());
-        //tag.putInt("CookingTotalTime", cookingTotalTime);
         tag.putInt("ResidualDye", residualProgress);
         tag.putInt("LoadVersion", 11); // 保存当前版本号
     }
@@ -498,7 +477,6 @@ public class TangyuanBlockEntity extends BaseContainerBlockEntity implements Wor
      * @param blockEntity 方块实体实例
      */
     public static void craftTick(Level level, BlockPos pos, BlockState state, TangyuanBlockEntity blockEntity) {
-        //System.out.println("tangyuan_tick");
         boolean flag = false;
         // 若有燃料且有输入物品，则进行合成
         if (blockEntity.hasInput()){
@@ -524,47 +502,9 @@ public class TangyuanBlockEntity extends BaseContainerBlockEntity implements Wor
         if (level != null) {
             return level.getRecipeManager()
                     .getRecipeFor(TangyuanRecipe.Type.INSTANCE, inventory, level);
-        } else System.out.println("level is null");
+        }
         return Optional.empty();
     }
-
-    /**
-     * 使用工具处理砧板上的物品（核心切割逻辑）
-     * @param toolStack 工具物品栈
-     * @param player 使用工具的玩家（可为空）
-     * @return 是否成功处理物品
-     */
-//    public boolean processStoredItemUsingTool(ItemStack toolStack, @Nullable Player player) {
-//        // 检查世界是否存在
-//        if (this.level == null) {
-//            return false;
-//        }
-//
-//        // 查找匹配的切割配方
-//        Optional<CuttingBoardRecipe> matchingRecipe = this.getMatchingRecipe(new RecipeWrapper(this.inventory), toolStack, player);
-//        matchingRecipe.ifPresent(recipe -> {
-//
-//            // 消耗工具耐久度
-//            if (player != null) {
-//                toolStack.hurtAndBreak(1, player, user -> user.broadcastBreakEvent(EquipmentSlot.MAINHAND));
-//            } else if (toolStack.hurt(1, this.level.random, null)) {
-//                toolStack.setCount(0); // 工具耐久耗尽则销毁
-//            }
-//        });
-//
-//        return matchingRecipe.isPresent();
-//    }
-//
-//    /**
-//     * 查找特殊配方（掠夺者小刀添加药水配方）
-//     * @return 特殊配方的可选实例
-//     */
-//    private Optional<PillagerKnifeAddPotionRecipe> findSpecialRecipe() {
-//        SimpleContainer inventory = getInput(true);
-//
-//        return level.getRecipeManager()
-//                .getRecipeFor(PillagerKnifeAddPotionRecipe.Type.INSTANCE, inventory, level);
-//    }
 
     /**
      * 获取输入物品容器（用于配方匹配）
@@ -597,10 +537,8 @@ public class TangyuanBlockEntity extends BaseContainerBlockEntity implements Wor
     @Nullable
     public TangyuanRecipe fineRecipe() {
         // 优先检查特殊配方
-        //Optional<PillagerKnifeAddPotionRecipe> specialRecipe = findSpecialRecipe();
         // 检查普通配方
         Optional<TangyuanRecipe> recipeOptional = getCurrentRecipe();
-        if (recipeOptional.isEmpty()) System.out.println("no recipe");
         // 若无匹配配方，返回null，否则返回配方实例
         return recipeOptional.orElse(null);
     }
@@ -627,7 +565,6 @@ public class TangyuanBlockEntity extends BaseContainerBlockEntity implements Wor
 
         // 检查是否可以合成（输出槽是否能容纳结果）
         if (!canCraft(resultItem, outputStack)) {
-            //cookingTotalTime = 0;
             residualProgress = 3;
             return false;
         }
@@ -651,14 +588,12 @@ public class TangyuanBlockEntity extends BaseContainerBlockEntity implements Wor
 
             // 消耗缓存物品（若配方需要）
             if (!recipe.getCacheItem().isEmpty()) {
-                //removeItemNoUpdate(RESULT_CACHE_SLOT);
                 inventory.extractItem(RESULT_CACHE_SLOT,1,false);
             }
 
             // 放入合成结果
             // 如果没有结束，将结果放入缓存槽，否则放入输出槽
             int slot_id = recipe.isFinished() ? OUTPUT_SLOT : RESULT_CACHE_SLOT;
-            System.out.println("is finished? "+recipe.isFinished());
             if (outputStack.isEmpty()) {
                 inventory.setStackInSlot(slot_id, resultItem);
             } else {
@@ -667,7 +602,6 @@ public class TangyuanBlockEntity extends BaseContainerBlockEntity implements Wor
 
             // 重置合成进度
             residualProgress = 3;
-            //cookingTotalTime = 0;
         }
         return true;
     }
@@ -682,17 +616,6 @@ public class TangyuanBlockEntity extends BaseContainerBlockEntity implements Wor
         double z = worldPosition.getZ() + 0.5;
         ItemUtils.spawnItemEntity(this.level,remainderStack,x,y,z,0.0f,0.0f,0.0f);
     }
-
-    /**
-     * 补充燃料（从燃料槽位消耗物品增加剩余燃料）
-     */
-//    private void fillFuel(){
-//        ItemStack stack = inventory.getStackInSlot(RESULT_CACHE_SLOT);
-//        if (isFuel(stack)) {
-//            this.residualProgress++;
-//            stack.shrink(1);
-//        }
-//    }
 
     /**
      * 检查是否可以合成（输出槽是否能容纳结果）

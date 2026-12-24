@@ -7,12 +7,9 @@ import com.renyigesai.immortalers_delight.api.SnifferAnimations;
 import com.renyigesai.immortalers_delight.event.SnifferEvent;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightParticleTypes;
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightParticles;
 import com.renyigesai.immortalers_delight.item.antique.AntiqueBagHandler;
 import com.renyigesai.immortalers_delight.item.antique.AntiqueBagItem;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -34,20 +31,14 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.BrushItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BrushableBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BrushableBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.NotNull;
-
 
 public class SnifferBrushItem extends BrushItem {
     public SnifferBrushItem(Properties pProperties) {
@@ -179,8 +170,6 @@ public class SnifferBrushItem extends BrushItem {
                         soundevent = brushableblock.getBrushSound();
                         pLevel.playSound(player, blockpos, soundevent, SoundSource.BLOCKS);
                         needReturn = true;
-                    } else {
-                        System.out.println("不是mod内方块");
                     }
                     if (!pLevel.isClientSide()) {
                         //判断mod内方块实体，刷扫并扣耐久
@@ -194,7 +183,7 @@ public class SnifferBrushItem extends BrushItem {
                                 });
                             }
                             needReturn = true;
-                        } else System.out.println("mod内方块实体不存在");
+                        }
                     }
                     if (needReturn) return;
                 }

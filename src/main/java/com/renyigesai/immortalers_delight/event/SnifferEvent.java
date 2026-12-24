@@ -5,7 +5,6 @@ import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.api.ISnifferSaddleData;
 import com.renyigesai.immortalers_delight.api.event.SnifferDropSeedEvent;
 import com.renyigesai.immortalers_delight.block.brushable.ModBrushableBlock;
-import com.renyigesai.immortalers_delight.block.brushable.ModBrushableBlockEntity;
 import com.renyigesai.immortalers_delight.entities.SnifferSaddleStorage;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightTags;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
@@ -30,12 +29,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ShearsItem;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.CakeBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.capabilities.CapabilityProvider;
@@ -43,8 +39,6 @@ import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import vectorwing.farmersdelight.common.registry.ModItems;
-import vectorwing.farmersdelight.common.tag.ModTags;
 import vectorwing.farmersdelight.common.utility.ItemUtils;
 
 import java.lang.reflect.InvocationTargetException;
@@ -280,8 +274,6 @@ public class SnifferEvent {
                 }
                 event.getEntity().setItemInHand(event.getHand(), newStack);
             }
-            //event.setCancellationResult(InteractionResult.SUCCESS);
-            //event.setCanceled(true);
         }
     }
 
@@ -296,7 +288,6 @@ public class SnifferEvent {
             CompoundTag value = (CompoundTag) method.invoke(itemStack); // 通过实例访问private字段
             if (value != null) {
                 tag = value.copy();
-                //System.out.println("获取capNBT字段成功");
             } else System.out.println("我们get到了null值，怎么会这样呢？");
         } catch (InvocationTargetException | NoSuchMethodException | IllegalAccessException e) {
             System.out.println("获取capNBT字段失败");
@@ -305,13 +296,4 @@ public class SnifferEvent {
         return tag;
     }
 
-//    private static CompoundTag getItemStackCapNBT(ItemStack itemStack) {
-//        // 获取父类的private字段
-//        Field capNBT = ItemStack.class.getDeclaredField("capNBT");
-//        capNBT.setAccessible(true); // 允许访问private成员
-//
-//        // 读取值
-//        CompoundTag value = (CompoundTag) capNBT.get(this); // 通过子类实例访问父类private字段
-//        //Sy//stem.out.println("通过反射获取父类private字段值：" + value);
-//    }
 }

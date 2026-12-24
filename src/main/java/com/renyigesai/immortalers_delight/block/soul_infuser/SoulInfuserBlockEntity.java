@@ -2,18 +2,13 @@ package com.renyigesai.immortalers_delight.block.soul_infuser;
 
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.block.WrappedHandler;
-import com.renyigesai.immortalers_delight.entities.living.SoulInfuserEntity;
-import com.renyigesai.immortalers_delight.entities.projectile.KiBlastEntity;
-import com.renyigesai.immortalers_delight.entities.projectile.SoulFireballEntity;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightBlocks;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
 import com.renyigesai.immortalers_delight.init.ImmortalersTrigger;
-import com.renyigesai.immortalers_delight.message.ImmortalersEffectMessage;
-import com.renyigesai.immortalers_delight.network.ImmortalersNetwork;
 import com.renyigesai.immortalers_delight.recipe.SoulInfuserRecipe;
 import com.renyigesai.immortalers_delight.screen.SoulInfuserMenu;
-import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
 import com.renyigesai.immortalers_delight.util.ItemUtils;
+import com.renyigesai.immortalers_delight.util.InputRecipeCache;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -35,13 +30,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
-import net.minecraftforge.network.PacketDistributor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -73,10 +66,11 @@ public class SoulInfuserBlockEntity extends BaseContainerBlockEntity {
         protected void onContentsChanged(int slot) {
             if (slot == FUEL_SLOT && getStackInSlot(slot).isEmpty()) {
                 fuelSupplier = null;
-                setChanged();
             }
+            setChanged();
         }
     };
+    private final InputRecipeCache<SoulInfuserRecipe> recipeCache = new InputRecipeCache<>(INPUT_SLOTS.length);
     public int progress = 0;
     public int maxProgress = 200;
     public int charge = 0;          // 剩余充能
@@ -147,9 +141,7 @@ public class SoulInfuserBlockEntity extends BaseContainerBlockEntity {
     //客户端tick，虽然方块实体和AttackHelper都是两端的，但它没有EntityDataAccessor那样的自动同步，所以服务端需要方块状态协助同步
     public static void animationTick(Level level, BlockPos pos, BlockState state, SoulInfuserBlockEntity entity) {
         if (!level.isClientSide) return;
-//        System.out.println("灵魂炸锅客户端tick：");
         if (entity.needCheckAnimation) {
-//            System.out.println("查动画状态");
             entity.actions.setLevel(entity.level);
             entity.actions.setBlockPos(entity.worldPosition);
 
@@ -158,14 +150,9 @@ public class SoulInfuserBlockEntity extends BaseContainerBlockEntity {
             entity.needCheckAnimation = false;
         }
         if (state.getValue(SoulInfuserBlock.AGE) != SoulInfuserAttackHelper.ID_NONE) {
-//            System.out.println("方块实体执行客户端tick");
             entity.actions.AnimationTick();
         }
     }
-//    private int attackTime = 0;//当前战斗已开始的时间，这个值仅服务端
-//    public static void craftTick(Level level, BlockPos pos, BlockState state, SoulInfuserBlockEntity entity) {
-////        System.out.println("灵魂炸锅服务端tick：" + entity.attackTime);
-//        if (!(level instanceof ServerLevel serverLevel)) return;
 
     public static void combatTick(Level level, BlockPos pos, BlockState state, SoulInfuserBlockEntity entity) {
 
@@ -173,7 +160,6 @@ public class SoulInfuserBlockEntity extends BaseContainerBlockEntity {
         if (!entity.actions.isFighting()) {
             entity.actions.setLevel(entity.level);
             entity.actions.setBlockPos(entity.worldPosition);
-//            System.out.println("启动战斗状态");
             // 先销毁容器内所有物品
             for (int i = 0; i < entity.inventory.getSlots(); i++) {
                 entity.inventory.setStackInSlot(i, ItemStack.EMPTY);
@@ -184,13 +170,11 @@ public class SoulInfuserBlockEntity extends BaseContainerBlockEntity {
             level.setBlockAndUpdate(pos, state.setValue(SoulInfuserBlock.AGE,SoulInfuserAttackHelper.ID_AWAKEN));
             setChanged(level, pos, state);
         } else {
-//            if (entity.actions.getAttackTime() % 20 == 0)System.out.println("战斗进行");
             //战斗进行
             entity.actions.AttackTick();
             //战斗结束
             if (entity.actions.needEndFighting()) {
 
-//                System.out.println("战斗结束");
                 entity.actions.endFighting();
                 entity.charge=0;
                 //利用方块状态同步到客户端，动画状态切换为无动画
@@ -201,7 +185,6 @@ public class SoulInfuserBlockEntity extends BaseContainerBlockEntity {
     }
     private int attackTime = 0;//当前战斗已开始的时间，这个值仅服务端
     public static void craftTick(Level level, BlockPos pos, BlockState state, SoulInfuserBlockEntity entity) {
-//        System.out.println("灵魂炸锅服务端tick：" + entity.attackTime);
         if (level.isClientSide) return;
         if (!(level instanceof ServerLevel serverLevel)) return;
 
@@ -235,7 +218,10 @@ public class SoulInfuserBlockEntity extends BaseContainerBlockEntity {
             return;
         }
 
-        Optional<SoulInfuserRecipe> recipeOpt = entity.getCurrentRecipe();
+        int oldProgress = entity.progress;
+        int oldCharge = entity.charge;
+        int oldFuelTimer = entity.fuelTimer;
+        Optional<SoulInfuserRecipe> recipeOpt = entity.recipeCache.get(level, entity.inventory, entity::getCurrentRecipe);
         boolean hasRecipe = recipeOpt.isPresent() && entity.canCraft(recipeOpt.get().getResultItem(level.registryAccess()));
 
         UUID consumedFuelSupplier = null;
@@ -307,7 +293,9 @@ public class SoulInfuserBlockEntity extends BaseContainerBlockEntity {
             ServerPlayer player = serverLevel.getServer().getPlayerList().getPlayer(consumedFuelSupplier);
             if (player != null) ImmortalersTrigger.OVERLOAD_SOUL_INFUSER.trigger(player);
         }
-        setChanged(level, pos, state);
+        if (oldProgress != entity.progress || oldCharge != entity.charge || oldFuelTimer != entity.fuelTimer) {
+            setChanged(level, pos, state);
+        }
     }
 
     private Optional<SoulInfuserRecipe> getCurrentRecipe() {

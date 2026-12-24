@@ -7,7 +7,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-
 @OnlyIn(Dist.CLIENT)
 public class SnowFogParticle extends TextureSheetParticle {
 
@@ -46,12 +45,10 @@ public class SnowFogParticle extends TextureSheetParticle {
         this.xd = vx * 1;
         this.yd = vy * 1;
         this.zd = vz * 1;
-        //this.yd += 0.1D;
         this.radius = 1.0;
         this.extra_radius = ex_radius;
         this.angularSpeed = 0.35;
         this.initialAngle = Math.random() * Math.PI * 2;
-        //this.setSpriteFromAge(spriteSet);
         this.pickSprite(spriteSet);
     }
     @Override
@@ -65,7 +62,6 @@ public class SnowFogParticle extends TextureSheetParticle {
         if (!this.removed) {
             if (this.age <= 10) this.angularSpeed *= 0.9;
             else this.angularSpeed *= 0.99;
-            //this.setSprite(this.spriteSet.get((this.age / 2) % 12 + 1, 12));
         }
 
         super.tick();

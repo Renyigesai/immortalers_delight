@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import net.minecraft.client.model.EntityModel;
-import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -44,44 +43,9 @@ public class SoulBoomModel <T extends Entity> extends EntityModel<T> {
         return LayerDefinition.create(meshdefinition, 128, 128);
     }
 
-//    public static LayerDefinition createBodyLayer() {
-//        MeshDefinition meshdefinition = new MeshDefinition();
-//        PartDefinition partdefinition = meshdefinition.getRoot();
-//
-//        PartDefinition core = partdefinition.addOrReplaceChild("core", CubeListBuilder.create().texOffs(64, 16).addBox(-4.0F, -4.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 16.0F, 0.0F));
-//
-//        PartDefinition layer = partdefinition.addOrReplaceChild("layer", CubeListBuilder.create().texOffs(88, 52).addBox(5.0F, 5.0F, 5.0F, -10.0F, -10.0F, -10.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 16.0F, 0.0F));
-//
-//        PartDefinition layer2 = partdefinition.addOrReplaceChild("layer2", CubeListBuilder.create().texOffs(48, 56).addBox(6.0F, 6.0F, 6.0F, -12.0F, -12.0F, -12.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 16.0F, 0.0F));
-//
-//        PartDefinition layer3 = partdefinition.addOrReplaceChild("layer3", CubeListBuilder.create().texOffs(64, 32).addBox(8.0F, 8.0F, 8.0F, -16.0F, -16.0F, -16.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 16.0F, 0.0F));
-//
-//        return LayerDefinition.create(meshdefinition, 128, 128);
-//    }
-
-//    public static LayerDefinition createBodyLayer() {
-//        MeshDefinition meshdefinition = new MeshDefinition();
-//        PartDefinition partdefinition = meshdefinition.getRoot();
-//
-//        PartDefinition core = partdefinition.addOrReplaceChild("core", CubeListBuilder.create().texOffs(64, 16).addBox(-4.0F, -12.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 24.0F, 0.0F));
-//
-//        PartDefinition layer = partdefinition.addOrReplaceChild("layer", CubeListBuilder.create().texOffs(88, 52).addBox(5.0F, -3.0F, 5.0F, -10.0F, -10.0F, -10.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 24.0F, 0.0F));
-//
-//        PartDefinition layer2 = partdefinition.addOrReplaceChild("layer2", CubeListBuilder.create().texOffs(48, 56).addBox(6.0F, -2.0F, 6.0F, -12.0F, -12.0F, -12.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 24.0F, 0.0F));
-//
-//        PartDefinition layer3 = partdefinition.addOrReplaceChild("layer3", CubeListBuilder.create().texOffs(64, 32).addBox(8.0F, 0.0F, 8.0F, -16.0F, -16.0F, -16.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 24.0F, 0.0F));
-//
-//        return LayerDefinition.create(meshdefinition, 128, 128);
-//    }
-
     @Override
     public void setupAnim(T entity, float limbSwing, float baseY, float ageInTicks, float netHeadYaw, float headPitch) {
         // 1. 末影水晶上下悬浮正弦波公式 (作用于所有部件的 Y 轴 offset)
-//        float wave = Mth.sin(ageInTicks * 0.15F) / 2.0F + 0.5F;
-//        wave = (wave * wave + wave) * 0.2F; // 波动位移量
-//        float hoverYOffset = (wave - 0.1F) * 16.0F; // 转换至像素单位
-//        float baseY = 16.0F + hoverYOffset;
-//
         this.core.getAllParts().forEach(ModelPart::resetPose);
         this.layer.getAllParts().forEach(ModelPart::resetPose);
         this.layer2.getAllParts().forEach(ModelPart::resetPose);
@@ -114,9 +78,6 @@ public class SoulBoomModel <T extends Entity> extends EntityModel<T> {
         // 内层 layer：不自转，对准运动方向
         this.layer.yRot = netHeadYaw * ((float)Math.PI / 180F);
         this.layer.xRot = headPitch * ((float)Math.PI / 180F);
-//        this.core.yRot = -baseAngle * 3.0F;
-//        this.core.xRot = ageInTicks * 0.05F;
-//        this.core.zRot = ageInTicks * 0.03F;
 
         //缩放
         this.core.xScale = this.quadSize;
@@ -136,11 +97,6 @@ public class SoulBoomModel <T extends Entity> extends EntityModel<T> {
     //用于方块实体渲染
     public void setupAnim(float limbSwing, float baseY, float ageInTicks, float netHeadYaw, float headPitch) {
 // 1. 末影水晶上下悬浮正弦波公式 (作用于所有部件的 Y 轴 offset)
-//        float wave = Mth.sin(ageInTicks * 0.15F) / 2.0F + 0.5F;
-//        wave = (wave * wave + wave) * 0.2F; // 波动位移量
-//        float hoverYOffset = (wave - 0.1F) * 16.0F; // 转换至像素单位
-//        float baseY = 16.0F + hoverYOffset;
-//
         this.core.getAllParts().forEach(ModelPart::resetPose);
         this.layer.getAllParts().forEach(ModelPart::resetPose);
         this.layer2.getAllParts().forEach(ModelPart::resetPose);
@@ -173,9 +129,6 @@ public class SoulBoomModel <T extends Entity> extends EntityModel<T> {
         // 内层 layer：不自转，对准运动方向
         this.layer.yRot = netHeadYaw * ((float)Math.PI / 180F);
         this.layer.xRot = headPitch * ((float)Math.PI / 180F);
-//        this.core.yRot = -baseAngle * 3.0F;
-//        this.core.xRot = ageInTicks * 0.05F;
-//        this.core.zRot = ageInTicks * 0.03F;
 
         //缩放
         this.core.xScale = this.quadSize;

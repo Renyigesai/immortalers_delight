@@ -5,7 +5,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -23,6 +22,8 @@ public class GasPoisonMobEffect extends BaseMobEffect {
     @Override
     public void applyEffectTick(LivingEntity pEntity, int amplifier) {
         super.applyEffectTick(pEntity, amplifier);
+        //随机结果两端不一致，只在服务端附加，由服务端同步
+        if (pEntity.level().isClientSide()) return;
         int i = pEntity.getRandom().nextInt(5);
         switch (i) {
             case 0 -> pEntity.addEffect(new MobEffectInstance(MobEffects.HUNGER, 100, amplifier));

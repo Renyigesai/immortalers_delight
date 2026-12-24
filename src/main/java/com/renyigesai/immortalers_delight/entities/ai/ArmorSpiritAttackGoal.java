@@ -28,7 +28,6 @@ public class ArmorSpiritAttackGoal extends MeleeAttackGoal {
         super.tick();
         if (shouldCountTillNextAttack) {
             this.cooldown = this.cooldown - 1 > 0 ? this.cooldown - 1 : 0;
-            System.out.println("这里是盔甲架的攻击AI，当前攻击前摇为：" + this.attackDelay + ", 攻击后摇为：" + this.cooldown);
         }
     }
 

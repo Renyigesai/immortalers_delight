@@ -76,14 +76,6 @@ public class PillagersKnifeItem extends ImmortalersKnifeItem {
         super.appendHoverText(pStack, pLevel, pTooltip, pFlag);
     }
 
-    /**
-     * Returns the unlocalized name of this item. This version accepts an ItemStack so different stacks can have
-     * different names based on their damage or NBT.
-     */
-//    public String getDescriptionId(ItemStack pStack) {
-//        return PotionUtils.getPotion(pStack).getName(this.getDescriptionId() + ".effect.");
-//    }
-
     public static void setCoating(ItemStack knife, ItemStack potion) {
         var customEffects = PotionUtils.getCustomEffects(potion);
         clearCoating(knife);

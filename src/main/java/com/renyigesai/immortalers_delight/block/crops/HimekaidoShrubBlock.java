@@ -2,7 +2,6 @@ package com.renyigesai.immortalers_delight.block.crops;
 
 import com.renyigesai.immortalers_delight.block.ReapCropBlock;
 import com.renyigesai.immortalers_delight.block.tree.HimekaidoTreeGrower;
-import com.renyigesai.immortalers_delight.block.tree.TravastrugglerTreeGrower;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -17,18 +16,13 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
-import com.renyigesai.immortalers_delight.world.tree.BigOakTreeGrower;
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightBlocks;
 
 import java.util.List;
-
 
 public class HimekaidoShrubBlock extends ReapCropBlock {
     public static final int FRUITED_AGE = 3;
@@ -85,8 +79,6 @@ public class HimekaidoShrubBlock extends ReapCropBlock {
          */
         if (this.getAge(state) == EXTRA_HARVEST_AGE && getGrowthSpeed(this, serverLevel, pos) >= 3.0f) {
             HimekaidoTreeGrower tree = new HimekaidoTreeGrower();
-//            tree.setHeight(8,5);
-//            tree.setLeafDistanceLimit(3);
             tree.growTree(serverLevel,serverLevel.getChunkSource().getGenerator(),pos,state,source);
         }
         else serverLevel.setBlock(pos, this.getStateForAge( this.getAge(state) + 1), 2);

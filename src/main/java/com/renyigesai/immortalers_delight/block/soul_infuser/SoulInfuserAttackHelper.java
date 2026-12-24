@@ -10,12 +10,10 @@ import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -56,7 +54,6 @@ public class SoulInfuserAttackHelper {
     private int animationType = 1;//当前进行的动画的ID
     public int getAnimationType() {return animationType;}
 
-    //    private int lastAnimation = 1;//上一个动画的id，用于判断动画状态是否发生了改变
     private int animationTime = 0;//当前动画进行的时间，这个值仅客户端，注意这个值每次切换动画都重置
     public int getAnimationTime() {return animationTime;}
 
@@ -112,7 +109,6 @@ public class SoulInfuserAttackHelper {
     //载入行为
     public void initAttackHelper() {
 
-//        System.out.println("初始化行为列表");
         this.actionMap.put(ID_AWAKEN, new AwakenAttackAction(this));
         this.actionMap.put(ID_ATTACK_FIRE_RAIN, new FireRainAttackAction(this));
         this.actionMap.put(ID_ATTACK_EXPLODE, new ExplodeAttackAction(this));
@@ -129,19 +125,15 @@ public class SoulInfuserAttackHelper {
     //客户端tick
     //用于管理动画状态和粒子
     public void AnimationTick() {
-//        System.out.println("AnimationTick：开始");
         BlockPos pos = this.blockPos;
         if (this.level == null) {
-//            System.out.println("世界是null");
             return;
         }
         if (!this.level.isClientSide()) {
-//            System.out.println("世界是服务端");
             return;
         }
         //初始化行为
         if (this.actionMap.isEmpty()) {
-//            System.out.println("行为列表是空的");
             initAttackHelper();
         }
         else {
@@ -149,24 +141,15 @@ public class SoulInfuserAttackHelper {
             if (this.actionMap.containsKey(animationType)) {
                 actionMap.get(animationType).animationTick();
             } else animationType = ID_IDLE;
-            //客户端管理死亡护甲的上限
-//            if (this.animationTime % 40 == 2) {
-//                if (this.toolEntity.isPowerMode()) this.deathArmor = 18;
-//                else this.deathArmor = 20;
-//            }
-//            System.out.println("AnimationTick：当前tick数" + animationTime + "animationType：" + animationType);
 
             this.animationTime++;
         }
-//        System.out.println("AnimationTick：结束");
     }
 
     public void checkAnimationType(int newAnimation) {
-//        BlockPos pos = this.blockPos;
         if (this.level == null) return;
         if (!level.isClientSide()) return;
 
-//        BlockState state = this.level.getBlockState(pos);
         //查当前动画状态是否和方块状态指示的动画状态相同，不同则说明切换动画了要重置
         if (animationType != newAnimation) {
             animationTime = 0;
@@ -246,20 +229,15 @@ public class SoulInfuserAttackHelper {
         this.needCheckHud = false;
         this.deathArmor = DifficultyModeUtil.isPowerBattleMode() ? 18 : 20;
         this.nextActions.add(ID_AWAKEN);
-//        System.out.println("初始化战斗：" + brokenDeathArmor + " " + deathArmor + " " + checkmateProgress);
     }
 
     //判定战斗是否结束
     public boolean needEndFighting() {
         if (this.toolEntity != null && SoulInfuserEntity.SoulInfuserEntityEvents.needExemptEntity(this.toolEntity)) {
-//            System.out.println("实体被kill了战斗结束");
             return true;
         }
         if (this.checkmateProgress >= 100) {
-//            System.out.println("进度条打满了:" + this.checkmateProgress + this.level.isClientSide());
             if (this.getBrokenDeathArmor() >= this.deathArmor) {
-//                System.out.println("死亡护甲打空了" + this.getBrokenDeathArmor() + this.level.isClientSide() + this.deathArmor);
-
                 return this.toolEntity == null || !this.toolEntity.isAlive();
             }
         }
@@ -319,7 +297,6 @@ public class SoulInfuserAttackHelper {
                         if (entry.getValue().isReady()) {
                             checkToolEntity();
                             //如果找到，设置当前攻击为对应的ID，开始攻击
-//                        System.out.println("开始攻击：" + entry.getKey());
                             attackType = entry.getKey();
                             entry.getValue().startAction();
                             //利用方块状态同步到客户端，动画状态切换为当前攻击动画
@@ -334,7 +311,6 @@ public class SoulInfuserAttackHelper {
                 //空闲时随机攻击
                 if (attackTime % 6 == 0){
                     if (level.getRandom().nextInt(5) == 0) shootSoulFireBallRandom(level,pos.above(2));
-//                    else System.out.println("运气不好");
                 } //else System.out.println("当前服务端tick数：" + attackTime);
             } else {
                 //如果当前有进行中的攻击
@@ -366,7 +342,6 @@ public class SoulInfuserAttackHelper {
             if (this.toolEntity != null) {
                 //同步仇恨
                 if (this.toolEntity.getTarget() != null) {
-//                    System.out.println("同步仇恨");
                     this.destroyTarget = toolEntity.getTarget();
                 } //else System.out.println("没锁到敌");
                 //同步血量
@@ -414,16 +389,13 @@ public class SoulInfuserAttackHelper {
 
             }
             if (this.attackTime % 10 == 1) {
-//                System.out.println("当前死亡护甲" + getBrokenDeathArmor() + " " + this.deathArmor);
                 if (this.toolEntity == null || !this.toolEntity.isAlive()) {
                     boolean f1 = this.toolEntity == null;
                     boolean f2 = !f1 && !this.toolEntity.isAlive();
-//                    System.out.println("为什么检查实体" + f1 + "还是？" + f2);
                     checkToolEntity();
                 }
             }
 
-//            System.out.println("AttackTick：当前tick数" + attackTime + "attackType：" + attackType);
             attackTime++;
         }
     }
@@ -447,7 +419,6 @@ public class SoulInfuserAttackHelper {
 
     //判定进度的变化——如果进度增加，意味着血量减少，所以返回-1；反之意味着血量增加，返回1
     public int isAddOrLost(int i) {
-//        System.out.println("查血量：传入什么？" + i + " 现在进度是什么？" + this.checkmateProgress);
         if (i != this.checkmateProgress) {
             if (i < this.checkmateProgress) {
                 this.checkmateProgress = i;
@@ -480,23 +451,10 @@ public class SoulInfuserAttackHelper {
         return false;
     }
 
-//    public boolean tryAddDeathArmor(float p) {
-//        int breakedDeathArmor = getBrokenDeathArmor();
-//        float f = (float) (deathArmor - breakedDeathArmor) / deathArmor;
-//        if (p < f) {
-//            int newOne = (int) (( 1 - p ) * deathArmor);
-//            if (newOne > breakedDeathArmor) {
-//                this.brokenDeathArmor = newOne;
-//                return true;
-//            }
-//        }
-//        return false;
-//    }
     /** 击破一层死亡护甲，这个方法仅服务端 */
     public boolean tryBreakDeathArmor(@NotNull SoulInfuserEntity entity) {
         if (!entity.isAlive()) return false;
         if (entity.level().isClientSide()) return false;
-//        System.out.println("检查死亡护甲：" + this.attackTime + " " + entity.tickCount);
         entity.setModeType(this.mode + 1);
         int breakedDeathArmor = getBrokenDeathArmor();
         float f = (float) (deathArmor - breakedDeathArmor) / deathArmor;
@@ -516,7 +474,6 @@ public class SoulInfuserAttackHelper {
                 this.checkmateProgress = (int) (100 * ((float) this.brokenDeathArmor / this.deathArmor));
             }
             entity.setIgnoreDamageTime(entity.getIgnoreDamageTime() + (isPowerful ? 2 : 6));
-//            System.out.println("成功破除死亡护甲");
             return true;
         }
         return false;
@@ -524,10 +481,8 @@ public class SoulInfuserAttackHelper {
 
     public void checkToolEntity() {
 
-//        System.out.println("检查实体");
         if (this.level instanceof ServerLevel serverLevel) {
             if (this.level.isClientSide()) {
-//                System.out.println("这TM是客户端世界");
                 return;
             }
 
@@ -536,15 +491,12 @@ public class SoulInfuserAttackHelper {
             //先试图从UUID还原绑定的实体
             if (this.toolEntity == null) {
                 if (this.toolEntityUUID != null && serverLevel.getEntity(toolEntityUUID) instanceof SoulInfuserEntity entity) {
-//                    System.out.println("从UUID还原实体");
                     this.toolEntity = entity;
                     float h = Math.max((100f-checkmateProgress) / 100, (this.deathArmor + 1f - this.brokenDeathArmor) / this.deathArmor);
                     float hp = Math.max(h * entity.getMaxHealth(),1);
                     entity.setOldHealth(hp);
                     entity.setModeType(this.mode + 1);
-//                    this.toolEntityUUID = entity.getUUID();
                 } else {
-//                    System.out.println("在附近查找实体");
                     //查找附近实体
                     List<SoulInfuserEntity> list = this.level.getEntitiesOfClass(SoulInfuserEntity.class, new AABB(this.blockPos).inflate(2), e -> e.isAlive());
                     if (!list.isEmpty()) {
@@ -555,7 +507,6 @@ public class SoulInfuserAttackHelper {
                             if (distance > infuser.distanceToSqr(this.blockPos.getCenter())) needOne = infuser;
                         }
                         if (needOne != null) {
-//                            System.out.println("找到了");
                             needOne.moveTo(this.blockPos, 0.0F, 0.0F);
                             needOne.setHomePos(this.blockPos.getCenter().add(0,-0.5,0));
                             this.toolEntity = needOne;
@@ -568,14 +519,12 @@ public class SoulInfuserAttackHelper {
                         }
 
                     } else {
-//                        System.out.println("找不到，复活");
                         //还找不到，new一个新的
                         reNewTool(serverLevel);
                     }
 
                 }
             } else if (!this.toolEntity.isAlive()) {
-//                System.out.println("战斗还没结束实体死了");
                 //战斗还没结束实体死了，也复活一个
                 reNewTool(serverLevel);
             }
@@ -584,7 +533,6 @@ public class SoulInfuserAttackHelper {
     }
 
     private void reNewTool(ServerLevel serverLevel) {
-//        System.out.println("尝试复活");
         SoulInfuserEntity entity = new SoulInfuserEntity(this.level);
         entity.moveTo(this.blockPos, 0.0F, 0.0F);
         entity.setHomePos(this.blockPos.getCenter().add(0,-0.5,0));
@@ -642,8 +590,6 @@ public class SoulInfuserAttackHelper {
                 level
         );
 
-//            fireball.shootFromRotation(livingEntity, livingEntity.getXRot(), livingEntity.getYRot(), 0.0F, 1.5F, 1.0F);
-//            fireball.setPos(spawnX, spawnY, spawn4 Z);
         level.addFreshEntity(fireball);
     }
     public void shootSoulFireBallToPos(Level level, BlockPos pos, BlockPos targetPos) {

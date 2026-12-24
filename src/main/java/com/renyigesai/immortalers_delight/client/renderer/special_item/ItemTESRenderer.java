@@ -10,30 +10,18 @@ import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
 import com.renyigesai.immortalers_delight.item.DebugItem;
 import com.renyigesai.immortalers_delight.item.weapon.BoneKnifeItem;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.ShieldModel;
-import net.minecraft.client.model.TridentModel;
 import net.minecraft.client.model.geom.EntityModelSet;
-import net.minecraft.client.model.geom.ModelLayers;
-import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.ItemModelShaper;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
-import net.minecraft.client.renderer.blockentity.SkullBlockRenderer;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.ModelManager;
-import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.Level;
-
-import javax.annotation.Nullable;
 
 public class ItemTESRenderer extends BlockEntityWithoutLevelRenderer {
     //这个类用于处理使用实体模型的物品的模型
@@ -105,12 +93,6 @@ public class ItemTESRenderer extends BlockEntityWithoutLevelRenderer {
         }
         if (item  == ImmortalersDelightItems.LARGE_COLUMN.get()) {
             if (pDisplayContext == ItemDisplayContext.GUI ||  pDisplayContext == ItemDisplayContext.GROUND || pDisplayContext == ItemDisplayContext.FIXED) {
-//                ModelManager modelManager = minecraft.getModelManager();
-//                BakedModel bakedmodel = modelManager.getModel(new ModelResourceLocation(ImmortalersDelightMod.MODID,"item/large_column_slice_in_gui", "inventory"));
-//                if (bakedmodel == this.itemModelShaper.getModelManager().getMissingModel()) System.out.println("model location is not work");
-//                BakedModel bakedmodel1 = bakedmodel.getOverrides().resolve(bakedmodel, pStack, null, null, 1);
-//                if (bakedmodel1 == null) System.out.println("bakedmodel1 is null");
-//                BakedModel usingbakedmodel = bakedmodel1 == null ? this.itemModelShaper.getModelManager().getMissingModel() : bakedmodel1;
                 ItemStack stack = //new ItemStack(ImmortalersDelightItems.WARPED_LAUREL.get());
                         new ItemStack(ImmortalersDelightItems.DEBUG_ITEM.get());
                 stack.setDamageValue(DebugItem.LARGE_COLUMN_MODEL);
@@ -121,7 +103,6 @@ public class ItemTESRenderer extends BlockEntityWithoutLevelRenderer {
                 pPoseStack.popPose();
             } else {
                 pPoseStack.pushPose();
-                //pModel = net.minecraftforge.client.ForgeHooksClient.handleCameraTransforms(pPoseStack, pModel, pDisplayContext, pLeftHand);
                 pPoseStack.scale(1.0F, -1.0F, -1.0F);
                 VertexConsumer vertexconsumer1 = ItemRenderer.getFoilBufferDirect(pBuffer, this.alfalfaDababaModel.renderType(ALFALFA_DABABA_TEXTURE), false, pStack.hasFoil());
                 this.alfalfaDababaModel.renderToBuffer(pPoseStack, vertexconsumer1, pPackedLight, pPackedOverlay, 1.0F, 1.0F, 1.0F, 1.0F);
@@ -131,20 +112,6 @@ public class ItemTESRenderer extends BlockEntityWithoutLevelRenderer {
         }
     }
 
-//    public BakedModel getModel(ItemStack pStack, @Nullable Level pLevel, @Nullable LivingEntity pEntity, int pSeed) {
-//        BakedModel bakedmodel;
-//        if (pStack.is(Items.TRIDENT)) {
-//            bakedmodel = this.itemModelShaper.getModelManager().getModel(TRIDENT_IN_HAND_MODEL);
-//        } else if (pStack.is(Items.SPYGLASS)) {
-//            bakedmodel = this.itemModelShaper.getModelManager().getModel(SPYGLASS_IN_HAND_MODEL);
-//        } else {
-//            bakedmodel = this.itemModelShaper.getItemModel(pStack);
-//        }
-//
-//        ClientLevel clientlevel = pLevel instanceof ClientLevel ? (ClientLevel)pLevel : null;
-//        BakedModel bakedmodel1 = bakedmodel.getOverrides().resolve(bakedmodel, pStack, clientlevel, pEntity, pSeed);
-//        return bakedmodel1 == null ? this.itemModelShaper.getModelManager().getMissingModel() : bakedmodel1;
-//    }
     private static void applyChargeAnimation(PoseStack poseStack, ItemDisplayContext context, float charge) {
         if (charge <= 0.5f) {
             return;

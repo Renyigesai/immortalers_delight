@@ -58,13 +58,6 @@ public class PillagerKnifeAddPotionRecipe extends EnchantalCoolerRecipe {
         return result;
     }
 
-    /**
-     * Used to determine if this recipe can fit in a grid of the given width/height
-     */
-//    public boolean canCraftInDimensions(int pWidth, int pHeight) {
-//        return pWidth >= 2 && pHeight >= 2;
-//    }
-
     @Override
     public @NotNull RecipeType<?> getType() {return Type.INSTANCE;}
     @Override

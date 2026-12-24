@@ -2,7 +2,6 @@ package com.renyigesai.immortalers_delight.block.food;
 
 import com.mojang.datafixers.util.Pair;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightFoodProperties;
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightMobEffect;
 import com.renyigesai.immortalers_delight.init.PoweredFoodProperties;
 import com.renyigesai.immortalers_delight.item.DrinkItem;
 import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;

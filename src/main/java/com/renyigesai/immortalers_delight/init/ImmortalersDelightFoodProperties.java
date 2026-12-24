@@ -301,20 +301,6 @@ public class ImmortalersDelightFoodProperties {
             .effect(() ->new MobEffectInstance(MobEffects.NIGHT_VISION,1800),1F)
             .effect(() -> new MobEffectInstance(ImmortalersDelightMobEffect.LINGERING_INFUSION.get(),540),1F).alwaysEat().build();
 
-//    public static final FoodProperties ICED_BLACK_TEA = new FoodProperties.Builder()
-//            .effect(() ->new MobEffectInstance(MobEffects.DAMAGE_BOOST,1440,2),1F)
-//            .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,1200,1),1F)
-//            .effect(() -> new MobEffectInstance(MobEffects.JUMP,20,3),1F).alwaysEat().build();
-
-//    public static final FoodProperties PEARLIPEARL_MILK_TEA = new FoodProperties.Builder()
-//            .effect(() ->new MobEffectInstance(MobEffects.DAMAGE_BOOST,2000,1),1F)
-//            .effect(() ->new MobEffectInstance(MobEffects.SATURATION,3),1F)
-//            .effect(() -> new MobEffectInstance(ImmortalersDelightMobEffect.RESISTANCE_TO_SURROUNDINGS.get(),2000,1),1F).alwaysEat().build();
-
-    //    public static final FoodProperties PEARLIPEARL_MILK_GREEN = new FoodProperties.Builder()
-//            .effect(() ->new MobEffectInstance(MobEffects.MOVEMENT_SPEED,1600,1),1F)
-//            .effect(() ->new MobEffectInstance(MobEffects.SATURATION,1,2),1F)
-//            .effect(() -> new MobEffectInstance(ImmortalersDelightMobEffect.RESISTANCE_TO_SURROUNDINGS.get(),4200),1F).alwaysEat().build();
     public static final FoodProperties PEARLIPEARL_MILK_GREEN = new FoodProperties.Builder()
             .alwaysEat()
             .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED,1600,1),1F)
@@ -480,7 +466,6 @@ public class ImmortalersDelightFoodProperties {
             .effect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE,600),1F)
             .effect(()->new MobEffectInstance(ImmortalersDelightMobEffect.VITALITY.get(),1200),1F)
             .build();
-    //public static final FoodProperties LEISAMBOO_TEA_CAKE  = new FoodProperties.Builder().nutrition(5).saturationMod(0.6F).effect(()->new MobEffectInstance(ImmortalersDelightMobEffect.RESISTANCE_TO_SURROUNDINGS.get(),600),1F).build();
     public static final FoodProperties SCARLET_GELATO  = new FoodProperties.Builder()
             .nutrition(6).saturationMod(0.6f)
             .effect(()-> new MobEffectInstance(MobEffects.REGENERATION,600,1),1.0F)
@@ -593,7 +578,6 @@ public class ImmortalersDelightFoodProperties {
             .build();
 
 
-    /*======================================================Powered=====================================================*/
     public static final FoodProperties TROPICAL_FRUITY_CYCLONE_POWERED = new FoodProperties.Builder()
             .nutrition(4).saturationMod(1.25F)
             .effect(()-> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,4000,1),1.0F)

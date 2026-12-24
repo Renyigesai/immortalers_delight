@@ -30,12 +30,6 @@ public class RiseBlockParticle extends Particle {
 
     private final BlockState blockState;
     private final float scale;
-//    private final float rotSpeedX;
-//    private final float rotSpeedY;
-//    private final float rotSpeedZ;
-//    private float rotX;
-//    private float rotY;
-//    private float rotZ;
 
     protected RiseBlockParticle(ClientLevel level, double x, double y, double z,
                                 double xSpeed, double ySpeed, double zSpeed,
@@ -48,18 +42,11 @@ public class RiseBlockParticle extends Particle {
         this.hasPhysics = true; // 开启方块碰撞检测，用于落地判断
 
         // 初速度：保证有一定向上的冲量
-//        this.xd = xSpeed + (this.random.nextDouble() * 2.0 - 1.0) * 0.1;
-//        this.zd = zSpeed + (this.random.nextDouble() * 2.0 - 1.0) * 0.1;
         this.yd = Math.max(ySpeed, 0.3) + this.random.nextDouble() * 0.2;
 
         this.friction = 0.98F;
         this.scale = 1;
         this.setSize(0.25F, 0.25F);
-
-        // 随机旋转速度，增加“被震起”的杂乱感
-//        this.rotSpeedX = (this.random.nextFloat() - 0.5F) * 40F;
-//        this.rotSpeedY = (this.random.nextFloat() - 0.5F) * 40F;
-//        this.rotSpeedZ = (this.random.nextFloat() - 0.5F) * 40F;
 
         // 寿命兜底（若一直不落地，也会在一段时间后消失）
         this.lifetime = 40 + this.random.nextInt(20);
@@ -96,10 +83,6 @@ public class RiseBlockParticle extends Particle {
             this.yd *= this.friction;
             this.zd *= this.friction;
 
-            // 只在空中旋转
-//            this.rotX += this.rotSpeedX;
-//            this.rotY += this.rotSpeedY;
-//            this.rotZ += this.rotSpeedZ;
         }
     }
 
@@ -123,11 +106,6 @@ public class RiseBlockParticle extends Particle {
         PoseStack poseStack = new PoseStack();
         poseStack.pushPose();
         poseStack.translate(relX, relY, relZ);
-
-//        poseStack.translate(0.0, 0.0, 0.0);
-//        poseStack.mulPose(com.mojang.math.Axis.XP.rotationDegrees(this.rotX + this.rotSpeedX * pPartialTicks));
-//        poseStack.mulPose(com.mojang.math.Axis.YP.rotationDegrees(this.rotY + this.rotSpeedY * pPartialTicks));
-//        poseStack.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(this.rotZ + this.rotSpeedZ * pPartialTicks));
 
         poseStack.scale(this.scale, this.scale, this.scale);
         poseStack.translate(-0.5, -0.5, -0.5);

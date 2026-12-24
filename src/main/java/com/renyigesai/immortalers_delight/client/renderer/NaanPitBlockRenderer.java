@@ -12,7 +12,6 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.entity.BrushableBlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -52,26 +51,6 @@ public class NaanPitBlockRenderer implements BlockEntityRenderer<SuspiciousAshPi
 
     private float[] translations(Direction pDirection, int pDustedLevel) {
         float[] afloat = new float[]{0.5F, 0.0F, 0.5F};
-//        float f = (float)pDustedLevel / 10.0F * 0.75F;
-//        switch (pDirection) {
-//            case EAST:
-//                afloat[0] = 0.73F + f;
-//                break;
-//            case WEST:
-//                afloat[0] = 0.25F - f;
-//                break;
-//            case UP:
-//                afloat[1] = 0.25F + f;
-//                break;
-//            case DOWN:
-//                afloat[1] = -0.23F - f;
-//                break;
-//            case NORTH:
-//                afloat[2] = 0.25F - f;
-//                break;
-//            case SOUTH:
-//                afloat[2] = 0.73F + f;
-//        }
 
         return afloat;
     }

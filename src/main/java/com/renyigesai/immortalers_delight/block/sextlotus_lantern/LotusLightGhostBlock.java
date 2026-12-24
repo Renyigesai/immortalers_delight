@@ -36,7 +36,6 @@ public class LotusLightGhostBlock extends Block implements SimpleWaterloggedBloc
                 .noOcclusion()
                 .air() // 标记为 air，让寻路和内部判定视作空气
                 .replaceable() // 告诉 FlowingFluid：我和火把一样可以被随意替换/流过
-//                .liquid()      // 标记为流体属性，流体寻路算法会把它当空气层计算下坡坡度
                 .lightLevel(state -> 15) // 发出 15 级光照
         );
         this.registerDefaultState(this.stateDefinition.any()
@@ -99,21 +98,6 @@ public class LotusLightGhostBlock extends Block implements SimpleWaterloggedBloc
         return Shapes.empty();
     }
 
-//    @Override
-//    public BlockState updateShape(BlockState pState, Direction pFacing, BlockState pFacingState, LevelAccessor pLevel, BlockPos pCurrentPos, BlockPos pFacingPos) {
-//        System.out.println("光源方块updateShape");
-//        if (pState.getValue(WATERLOGGED)) {
-//            pLevel.scheduleTick(pCurrentPos, Fluids.WATER, Fluids.WATER.getTickDelay(pLevel));
-//        }
-//        int neighborDist = getDistanceAt(pFacingState);
-//        // 如果邻居发生变化，计划在 1 tick 后重新计算距离
-//        if (neighborDist + 1 < pState.getValue(DISTANCE) || neighborDist == MAX_DISTANCE) {
-//            System.out.println("光源方块准备计划刻更新");
-//            pLevel.scheduleTick(pCurrentPos, this, 1);
-//        } else System.out.println("光源方块新距离" + neighborDist);
-//        return pState;
-//    }
-
 
     /**
      * @return whether this block needs random ticking.
@@ -127,7 +111,6 @@ public class LotusLightGhostBlock extends Block implements SimpleWaterloggedBloc
      */
     public void randomTick(BlockState pState, ServerLevel pLevel, BlockPos pPos, RandomSource pRandom) {
         if (this.decaying(pState)) {
-//            dropResources(pState, pLevel, pPos);
             pLevel.removeBlock(pPos, false);
         }
 
@@ -179,55 +162,7 @@ public class LotusLightGhostBlock extends Block implements SimpleWaterloggedBloc
         }
     }
 
-//    @Override
-//    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-//        int i = MAX_DISTANCE;
-//        BlockPos.MutableBlockPos mutablePos = new BlockPos.MutableBlockPos();
-//
-//        for (Direction direction : Direction.values()) {
-//            mutablePos.setWithOffset(pos, direction);
-//            BlockState neighborState = level.getBlockState(mutablePos);
-//            i = Math.min(i, getDistanceAt(neighborState) + 1);
-//            if (i == 1) break;
-//        }
-//
-//        if (i >= MAX_DISTANCE) {
-//            // 距离已断开，直接腐烂蒸发（变回空气或水）
-//            BlockState replaceState = state.getValue(WATERLOGGED)
-//                    ? Fluids.WATER.defaultFluidState().createLegacyBlock()
-//                    : Blocks.AIR.defaultBlockState();
-//
-//            level.setBlock(pos, replaceState, Block.UPDATE_ALL);
-//        } else {
-//            level.setBlock(pos, state.setValue(DISTANCE, i), 2); // 仅更新状态，不触发强物理更新
-//        }
-//    }
-//    @Override
-//    public void tick(BlockState pState, ServerLevel pLevel, BlockPos pPos, RandomSource pRandom) {
-//        int i = MAX_DISTANCE;
-//        BlockPos.MutableBlockPos mutablePos = new BlockPos.MutableBlockPos();
-//
-//        for (Direction direction : Direction.values()) {
-//            mutablePos.setWithOffset(pPos, direction);
-//            BlockState neighborState = pLevel.getBlockState(mutablePos);
-//            i = Math.min(i, getDistanceAt(neighborState) + 1);
-//            if (i == 1) break;
-//        }
-//
-//        if (i >= MAX_DISTANCE) {
-//            // 距离已断开，直接腐烂蒸发（变回空气或水）
-//            if (pState.getValue(WATERLOGGED)) {
-//                pLevel.setBlock(pPos, Blocks.WATER.defaultBlockState(), 3);
-//            } else {
-//                pLevel.removeBlock(pPos, false);
-//            }
-//        } else {
-//            pLevel.setBlock(pPos, pState.setValue(DISTANCE, i), 2); // 仅更新状态，不触发强物理更新
-//        }
-//    }
-
     private static int getDistanceAt(BlockState neighborState) {
-        System.out.println("光源方块getDistanceAt" + neighborState);
         // 判断是否为源头：你的月莲灯方块
         if (neighborState.getBlock() instanceof SextlotusLanternBlock) {
             return 0;

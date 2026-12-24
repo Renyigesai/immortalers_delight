@@ -6,23 +6,18 @@ import com.renyigesai.immortalers_delight.init.ImmortalersDelightMobEffect;
 import it.unimi.dsi.fastutil.objects.Object2IntArrayMap;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.Nullable;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -30,7 +25,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -198,7 +192,6 @@ public class SpikeTrapBlock extends HorizontalDirectionalBlock implements Boneme
         BlockPos blockpos = pPos.below();
         BlockState blockstate = pLevel.getBlockState(blockpos);
         // 判断下方方块是否是大型垂滴叶、大型垂滴叶茎或者可放置大型垂滴叶的方块
-        //return blockstate.is(this) || blockstate.is(Blocks.BIG_DRIPLEAF_STEM) || blockstate.is(BlockTags.BIG_DRIPLEAF_PLACEABLE);
         return true;
     }
 
@@ -214,7 +207,6 @@ public class SpikeTrapBlock extends HorizontalDirectionalBlock implements Boneme
             }
 
             // 如果上方方块是大型垂滴叶，返回大型垂滴叶茎的状态
-            //return pDirection == Direction.UP && pNeighborState.is(this) ? Blocks.BIG_DRIPLEAF_STEM.withPropertiesOf(pState) : super.updateShape(pState, pDirection, pNeighborState, pLevel, pPos, pNeighborPos);
             //如果上方不是空气，返回激活状态
             boolean isGround = pDirection == Direction.UP && isFaceFull(pNeighborState.getCollisionShape(pLevel, pPos.above()), Direction.DOWN);
             if (isGround) {
@@ -239,30 +231,15 @@ public class SpikeTrapBlock extends HorizontalDirectionalBlock implements Boneme
         // 获取上方方块的状态
         BlockState blockstate = pLevel.getBlockState(pPos.above());
         // 判断上方方块是否可以被替换
-        //return canReplace(blockstate);
         return  false;
     }
 
     // 判断使用骨粉是否成功的方法，这里总是返回true
     public boolean isBonemealSuccess(Level pLevel, RandomSource pRandom, BlockPos pPos, BlockState pState) {
-        //return true;
         return false;
     }
 
     public void performBonemeal(ServerLevel pLevel, RandomSource pRandom, BlockPos pPos, BlockState pState) {
-//        // 获取上方方块的位置和状态
-//        BlockPos blockpos = pPos.above();
-//        BlockState blockstate = pLevel.getBlockState(blockpos);
-//        // 如果上方可以放置方块
-//        if (canPlaceAt(pLevel, blockpos, blockstate)) {
-//            // 获取当前方块的朝向
-//            Direction direction = pState.getValue(FACING);
-//            // 放置茎方块
-//            SpikeTrapBlock.place(pLevel, pPos, pState.getFluidState(), direction);
-//            // 放置叶子方块
-//            place(pLevel, blockpos, blockstate.getFluidState(), direction);
-//        }
-
     }
 
     // 当有实体进入方块时的处理方法

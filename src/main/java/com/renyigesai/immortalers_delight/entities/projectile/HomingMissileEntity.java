@@ -104,7 +104,6 @@ public class HomingMissileEntity extends Projectile {
         Vec3 currentDirection = currentMovement.normalize();
 
         // 4. 向量线性插值（LERP）模拟受限的转向角速度
-        // newDir = current + (desired - current) * TURN_RATE
         Vec3 steerVector = desiredDirection.subtract(currentDirection).scale(TURN_RATE);
         Vec3 newDirection = currentDirection.add(steerVector).normalize();
 

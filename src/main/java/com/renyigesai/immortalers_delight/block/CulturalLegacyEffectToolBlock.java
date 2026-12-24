@@ -2,43 +2,24 @@ package com.renyigesai.immortalers_delight.block;
 
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.ParticleUtils;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.storage.loot.LootParams;
-import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.enchanting.EnchantmentLevelSetEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import vectorwing.farmersdelight.common.registry.ModSounds;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.OptionalInt;
 
 @Mod.EventBusSubscriber
 public class CulturalLegacyEffectToolBlock extends ReapCropBlock{
@@ -110,28 +91,6 @@ public class CulturalLegacyEffectToolBlock extends ReapCropBlock{
     public boolean canSurvive(BlockState pState, LevelReader pLevel, BlockPos pPos) {
         return (true);
     }
-
-//    @SubscribeEvent
-//    public void onEnchantmentLevelSet(EnchantmentLevelSetEvent event) {
-//        if (event == null || event.isCanceled()) {
-//            return;
-//        }
-//
-//        // 获取世界和附魔台的位置
-//        Level level = event.getLevel();
-//        BlockPos pos = event.getPos();
-//
-//        // 以附魔台为中心，检查 5*5 范围内的方块
-//        int goldBlockCount = maxAgeToolBlocksInRange(level, pos, 2); // 2 表示从中心到边缘的距离
-//
-//        if (goldBlockCount > 0) {
-//            // 如果有金,根据金块数量计算新的附魔等级
-//            int newLevel = calculateNewLevel(event.getEnchantLevel(), goldBlockCount);
-//
-//            // 设置新的附魔等级
-//            event.setEnchantLevel(newLevel);
-//        }
-//    }
 
     /**
      * 处理指定范围内的指定方块

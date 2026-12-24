@@ -52,12 +52,6 @@ public class AlfalfaPopsicleRingEffectRenderer {
         MultiBufferSource.BufferSource bufferSource = mc.renderBuffers().bufferSource();
 
         if (shouldRenderEffect(mc.player)) renderRingForPlayer(poseStack, bufferSource, mc.player, cameraPos, partialTick);
-        // 遍历世界中的所有玩家（若只想针对本地玩家渲染，可直接使用 mc.player）
-//        for (Player player : mc.level.players()) {
-//            if (shouldRenderEffect(player)) {
-//
-//            }
-//        }
     }
 
     private static boolean shouldRenderEffect(Player player) {

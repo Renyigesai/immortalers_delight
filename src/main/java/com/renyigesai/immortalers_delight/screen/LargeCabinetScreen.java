@@ -3,7 +3,6 @@ package com.renyigesai.immortalers_delight.screen;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.math.Axis;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightMenuTypes;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.GameRenderer;
@@ -19,16 +18,6 @@ public class LargeCabinetScreen extends AbstractContainerScreen<LargeCabinetMenu
         this.imageWidth = 230;
         this.imageHeight = 258;
     }
-    // 对应提供的玉米与木框 GUI 贴图路径（图片建议分辨率 256x256 或 512x512）
-//    private static final ResourceLocation GUI_TEXTURE = new ResourceLocation("yourmod", "textures/gui/container/large_cabinet.png");
-
-//    public LargeCabinetScreen(LargeCabinetMenu menu, Inventory playerInventory, Component title) {
-//        super(menu, playerInventory, title);
-//        // 适应 12 列与 9 行以及玩家背包所需的尺寸
-//        this.imageWidth = 232;
-//        this.imageHeight = 268;
-//        this.inventoryLabelY = 172; // "物品栏" 文本渲染位置
-//    }
 
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
@@ -43,8 +32,6 @@ public class LargeCabinetScreen extends AbstractContainerScreen<LargeCabinetMenu
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         RenderSystem.setShaderTexture(0, GUI_TEXTURE);
 
-//        int left = this.leftPos;
-//        int top = this.topPos;
         // 计算 GUI 的左上角位置
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
@@ -53,13 +40,6 @@ public class LargeCabinetScreen extends AbstractContainerScreen<LargeCabinetMenu
         guiGraphics.blit(GUI_TEXTURE, x, y, 0, 0, this.imageWidth, this.imageHeight,512,512);
     }
 
-//    @Override
-//    protected void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {
-//        // 渲染容器标题
-//        guiGraphics.drawString(this.font, this.title, 8, 6, 4210752, false);
-//        // 渲染下方玩家背包标题（居中对齐到背包槽位）
-//        guiGraphics.drawString(this.font, this.playerInventoryTitle, 35, this.inventoryLabelY, 4210752, false);
-//    }
     @Override
     protected void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {
         // 注意：AbstractContainerScreen 在调用 renderLabels 前，
@@ -120,9 +100,4 @@ public class LargeCabinetScreen extends AbstractContainerScreen<LargeCabinetMenu
         guiGraphics.pose().popPose();
     }
 
-//    @Override
-//    protected void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
-//        // 背景绘制逻辑
-//        guiGraphics.blit(GUI_TEXTURE, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
-//    }
 }

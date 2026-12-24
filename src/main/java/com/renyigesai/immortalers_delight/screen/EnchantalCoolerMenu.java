@@ -11,10 +11,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.items.IItemHandler;
@@ -71,6 +70,30 @@ public class EnchantalCoolerMenu extends AbstractContainerMenu {
         });
         // 添加玩家物品栏
         layoutPlayerInventorySlots(8, 84);
+
+        // 仅向打开菜单的玩家同步进度与燃料
+        addDataSlot(new DataSlot() {
+            @Override
+            public int get() {
+                return blockEntity.cookingTotalTime;
+            }
+
+            @Override
+            public void set(int value) {
+                blockEntity.cookingTotalTime = value;
+            }
+        });
+        addDataSlot(new DataSlot() {
+            @Override
+            public int get() {
+                return blockEntity.residualDye;
+            }
+
+            @Override
+            public void set(int value) {
+                blockEntity.residualDye = value;
+            }
+        });
     }
 
     public static EnchantalCoolerMenu create(int windowId, Inventory playerInventory, FriendlyByteBuf data) {
@@ -148,6 +171,13 @@ public class EnchantalCoolerMenu extends AbstractContainerMenu {
             }
         }
         return originalStack;
+    }
+
+    @Override
+    public void removed(Player player) {
+        super.removed(player);
+        //快速移动会原地修改物品栈而不触发物品栏通知，关闭菜单时补一次保存标记
+        if (!player.level().isClientSide) blockEntity.setChanged();
     }
 
     @Override

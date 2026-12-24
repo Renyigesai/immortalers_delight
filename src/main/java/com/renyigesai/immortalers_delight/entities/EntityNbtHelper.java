@@ -1,6 +1,5 @@
 package com.renyigesai.immortalers_delight.entities;
 
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightMobEffect;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
@@ -8,11 +7,9 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -33,7 +30,6 @@ public class EntityNbtHelper {
 
         if (!hurtOne.level().isClientSide) {
             if (attacker != null){
-                //float damage = evt.getAmount();
                 // 检查实体是否是玩家，如果是则不处理（可根据需求调整）
                 if (attacker instanceof Player) {
                     return;
@@ -57,7 +53,6 @@ public class EntityNbtHelper {
                                 // 计算方向矢量
                                 Vec3 directionVector = sourceEntityPos.subtract(hurtEntityPos);
                                 hurtOne.setDeltaMovement(hurtOne.getDeltaMovement().add(directionVector));
-                                /*System.out.println("生物具有特定的NBT标签 {Tags: [test]}");*/
                                 break;
                             }
                         }
@@ -67,10 +62,4 @@ public class EntityNbtHelper {
         }
     }
 
-//    @SubscribeEvent
-//    public static void onPlayerDig(PlayerEvent.BreakSpeed event) {
-//        //这里是把挖掘速度设置为目标方块的硬度，也就是众生平等
-//        //这个代码仅用于展示事件中可用的方法
-//        event.setNewSpeed(event.getState().getDestroySpeed(event.getEntity().level(),event.getPosition().get()));
-//    }
 }

@@ -1,11 +1,9 @@
 package com.renyigesai.immortalers_delight.entities.projectile;
 
 import com.renyigesai.immortalers_delight.client.particle.IntParticleOption;
-import com.renyigesai.immortalers_delight.client.particle.ShockWaveParticleOption;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightEntities;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightParticleTypes;
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightParticles;
 import com.renyigesai.immortalers_delight.item.RedgoldConversion;
 import com.renyigesai.immortalers_delight.potion.ErythrovelitisMobEffect;
 import net.minecraft.core.BlockPos;

@@ -7,6 +7,7 @@ import com.renyigesai.immortalers_delight.recipe.EnchantalCoolerRecipe;
 import com.renyigesai.immortalers_delight.recipe.PillagerKnifeAddPotionRecipe;
 import com.renyigesai.immortalers_delight.screen.EnchantalCoolerMenu;
 import com.renyigesai.immortalers_delight.util.ItemUtils;
+import com.renyigesai.immortalers_delight.util.InputRecipeCache;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -18,7 +19,6 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.Containers;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.WorldlyContainer;
@@ -27,7 +27,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -36,7 +35,6 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
-import net.minecraftforge.items.wrapper.SidedInvWrapper;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -44,7 +42,14 @@ import java.util.*;
 
 public class EnchantalCoolerBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer {
 
-    private final ItemStackHandler inventory = new ItemStackHandler(7);// 7个槽位
+    // 7个槽位
+    private final ItemStackHandler inventory = new ItemStackHandler(7) {
+        @Override
+        protected void onContentsChanged(int slot) {
+            setChanged();
+        }
+    };
+    private final InputRecipeCache<EnchantalCoolerRecipe> recipeCache = new InputRecipeCache<>(5);
     public int cookingTotalTime;
     public int residualDye;
     public int loadVersion = 11;
@@ -145,7 +150,10 @@ public class EnchantalCoolerBlockEntity extends BaseContainerBlockEntity impleme
     @Override
     public ItemStack removeItem(int slot, int amount) {
         ItemStack stack = inventory.getStackInSlot(slot);
-        return stack.isEmpty() ? ItemStack.EMPTY : stack.split(amount);
+        if (stack.isEmpty()) return ItemStack.EMPTY;
+        ItemStack removed = stack.split(amount);
+        setChanged();
+        return removed;
     }
 
     @Override
@@ -298,21 +306,29 @@ public class EnchantalCoolerBlockEntity extends BaseContainerBlockEntity impleme
     }
 
     public static void craftTick(Level level, BlockPos pos, BlockState state, EnchantalCoolerBlockEntity blockEntity) {
-        boolean flag = false;
+        int oldTime = blockEntity.cookingTotalTime;
+        int oldDye = blockEntity.residualDye;
         if (!blockEntity.isFuelEmpty() && blockEntity.hasInput()){
-            flag = true;
             blockEntity.craftItem();
         }
         if (blockEntity.fuelSupplement()){
-            flag = true;
             blockEntity.fillFuel();
         }
-        if (flag){
+        boolean dyeChanged = oldDye != blockEntity.residualDye;
+        if (dyeChanged || oldTime != blockEntity.cookingTotalTime){
             setChanged(level, pos, state);
-            if (!level.isClientSide) {
-                level.sendBlockUpdated(pos, state, state, 3);
-            }
         }
+        //客户端方块只关心燃料量与是否在工作，具体进度由打开的菜单同步，不需要每tick发送方块实体数据
+        boolean workingChanged = (oldTime > 0) != (blockEntity.cookingTotalTime > 0);
+        if (!level.isClientSide && (dyeChanged || workingChanged)) {
+            level.sendBlockUpdated(pos, state, state, 3);
+        }
+    }
+
+    // 优先匹配掠夺者刀具涂药的特殊配方
+    private Optional<EnchantalCoolerRecipe> findRecipe() {
+        Optional<PillagerKnifeAddPotionRecipe> specialRecipe = findSpecialRecipe();
+        return specialRecipe.isPresent() ? Optional.of(specialRecipe.get()) : getCurrentRecipe();
     }
 
     private Optional<EnchantalCoolerRecipe> getCurrentRecipe() {
@@ -356,13 +372,12 @@ public class EnchantalCoolerBlockEntity extends BaseContainerBlockEntity impleme
     }
 
     private void craftItem() {
-        Optional<PillagerKnifeAddPotionRecipe> specialRecipe = findSpecialRecipe();
-        Optional<EnchantalCoolerRecipe> recipeOptional = getCurrentRecipe();
-        if (specialRecipe.isEmpty() && recipeOptional.isEmpty()) {
+        Optional<EnchantalCoolerRecipe> recipeOptional = recipeCache.get(level, inventory, this::findRecipe);
+        if (recipeOptional.isEmpty()) {
             cookingTotalTime = 0;
             return;
         }
-        EnchantalCoolerRecipe recipe =specialRecipe.isEmpty() ? recipeOptional.get() : specialRecipe.get();
+        EnchantalCoolerRecipe recipe = recipeOptional.get();
         SimpleContainer inputs = getInput(true);
         ItemStack resultItem = recipe.assemble(inputs,level.registryAccess()).copy();
         ItemStack outputStack = inventory.getStackInSlot(5);

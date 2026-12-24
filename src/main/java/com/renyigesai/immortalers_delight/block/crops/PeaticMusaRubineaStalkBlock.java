@@ -41,13 +41,6 @@ public class PeaticMusaRubineaStalkBlock extends StemBlock {
     public PeaticMusaRubineaStalkBlock(StemGrownBlock pFruit, Supplier<Item> pSeedSupplier, Properties pProperties) {
         super(pFruit, pSeedSupplier, pProperties);
     }
-//    public CretaceousZeaMaysBlock(Properties p_52247_) {
-//        super(p_52247_);
-//    }
-//    @Override
-//    protected ItemLike getBaseSeedId() {
-//        return ImmortalersDelightItems.CRETACEOUS_ZEA_MAYS.get();
-//    }
 
     /**
      * 仙人掌的碰撞箱，注册的时候记得不要加.noCollission()

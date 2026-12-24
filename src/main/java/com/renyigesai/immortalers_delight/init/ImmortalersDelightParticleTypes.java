@@ -53,7 +53,6 @@ public class ImmortalersDelightParticleTypes {
                     }
             );
     public static final RegistryObject<SimpleParticleType> MOONLIGHT_BEAM = REGISTRY.register("moonlight_beam", () -> new SimpleParticleType(false));
-    //public static final RegistryObject<SimpleParticleType> INFERNAL_FORGING_SCREEN_LAYER = REGISTRY.register("infernal_forging_screen_layer", () -> new SimpleParticleType(false));
 
 
     public static final RegistryObject<ParticleType<ScreenLayerParticleOption>> INFERNAL_FORGING_SCREEN_LAYER =

@@ -1,18 +1,13 @@
 package com.renyigesai.immortalers_delight.block.food;
 
-import com.google.common.collect.ImmutableMap;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightBlocks;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
-import com.renyigesai.immortalers_delight.util.task.TimekeepingTask;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -37,15 +32,9 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
-import vectorwing.farmersdelight.common.tag.ModTags;
 import vectorwing.farmersdelight.common.utility.ItemUtils;
 
-import java.util.Map;
-import java.util.Objects;
-
 public class RotatingRoastMeatBlock extends BaseEntityBlock {
-//    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
-
     public static final IntegerProperty BITES = IntegerProperty.create("bites",0,4);
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     public static final EnumProperty<State> STATE = EnumProperty.create("state", State.class);
@@ -104,27 +93,6 @@ public class RotatingRoastMeatBlock extends BaseEntityBlock {
     public boolean isRandomlyTicking(BlockState pState) {
         return true;
     }
-//    @Override
-//    public void randomTick(BlockState pState, ServerLevel pLevel, BlockPos pPos, RandomSource pRandom) {
-//        if (pState.getValue(LIT)){
-//            if (TimekeepingTask.getImmortalTickTime() % 5000 < 1000){
-//
-//            }
-//        }
-//    }
-//    @Override
-//    public void animateTick(BlockState pState, Level pLevel, BlockPos pPos, RandomSource pRandom) {
-//        super.animateTick(pState, pLevel, pPos, pRandom);
-//        if (pState.getValue(LIT)) {
-//            if (pRandom.nextInt(10) == 0) {
-//                BlockPos blockpos = pPos.above();
-//                BlockState blockstate = pLevel.getBlockState(blockpos);
-//                if (!isFaceFull(blockstate.getCollisionShape(pLevel, blockpos), Direction.UP)) {
-//                    pLevel.addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, (double) pPos.getX() + 0.5D, (double) pPos.getY() + 0.5D, (double) pPos.getZ() + 0.5D, (double) (pRandom.nextFloat() / 2.0F), 5.0E-5D, (double) (pRandom.nextFloat() / 2.0F));
-//                }
-//            }
-//        }
-//    }
 
     private boolean isHeated(Level level, BlockPos pos) {
         BlockState state = level.getBlockState(pos.below());

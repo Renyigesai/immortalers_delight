@@ -1,6 +1,5 @@
 package com.renyigesai.immortalers_delight.world.feature;
 
-import com.mojang.serialization.Codec;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;

@@ -36,7 +36,6 @@ public class SurveyorFangModel<T extends SurveyorFangEntity> extends Hierarchica
     @Override
     public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
         this.root().getAllParts().forEach(ModelPart::resetPose);
-        //this.animate(entity.attackAnimationState, SurveyorFangAnimation.ATTACK,ageInTicks, 1.0f);
         // 步骤1：调整动画进度曲线，让开合动画“先快后慢”
         // pLimbSwing（0~1）→ f（0~1）：通过三次方运算，让动画前期变化快，后期趋于平缓
         float f = limbSwing * 2.4f;
@@ -52,25 +51,11 @@ public class SurveyorFangModel<T extends SurveyorFangEntity> extends Hierarchica
         else f = f * f * f; // 上升动画使用三次方曲线，先快后慢
         if (f < -2.4f) f = -2.4f;
 
-        // 步骤2：上下颚旋转（开合动画）
-        // Math.PI ≈ 3.14（180度），尖牙初始状态是闭合的（上下颚呈180度）
-        // f * 0.35F * PI：开合角度最大约63度（0.35*180）
-        //this.upperJaw.zRot = (float)Math.PI - f * 0.35F * (float)Math.PI; // 上颚向上张开
-        //this.lowerJaw.zRot = (float)Math.PI + f * 0.35F * (float)Math.PI; // 下颚向下张开
-
         // 步骤3：尖牙整体上下移动（破土动画）
         // 结合正弦曲线，让尖牙在开合的同时上下摆动，模拟“破土而出”的震动感
         // pLimbSwing*2.7F：调整正弦曲线频率，让摆动更自然；*0.6*12：调整摆动幅度
         float f1 = (limbSwing + Mth.sin(limbSwing * 2.7F)) * 0.6F * 12.0F;
-//        if (lastTick != entity.tickCount) {
-//            lastTick = entity.tickCount;
-//            System.out.println("f1:" + f1);
-//            System.out.println("f:" + f);
-//            System.out.println("lastTick:" + lastTick);
-//        }
         this.bone.y = -28.0F - f * 18.0f; // 上颚Y轴位移
-        //this.lowerJaw.y = this.upperJaw.y; // 下颚与上颚同步位移
-        //this.base.y = this.upperJaw.y; // 尖牙底座与上颚同步位移
     }
 
     public void upSideDown() {

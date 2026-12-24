@@ -1,6 +1,5 @@
 package com.renyigesai.immortalers_delight.block.soul_infuser;
 
-import com.renyigesai.immortalers_delight.client.particle.IntParticleOption;
 import com.renyigesai.immortalers_delight.entities.living.EphemoceraEntity;
 import com.renyigesai.immortalers_delight.entities.living.SoulfugueEntity;
 import com.renyigesai.immortalers_delight.entities.projectile.SoulFireBombEntity;
@@ -19,7 +18,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.Level;

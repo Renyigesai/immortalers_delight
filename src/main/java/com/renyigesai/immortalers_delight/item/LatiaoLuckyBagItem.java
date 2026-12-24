@@ -2,7 +2,6 @@ package com.renyigesai.immortalers_delight.item;
 
 import com.renyigesai.immortalers_delight.util.ItemUtils;
 import com.renyigesai.immortalers_delight.util.WorldUtils;
-import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;

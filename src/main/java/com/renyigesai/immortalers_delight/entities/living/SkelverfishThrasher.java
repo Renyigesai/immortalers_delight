@@ -1,30 +1,20 @@
 package com.renyigesai.immortalers_delight.entities.living;
 
 import com.renyigesai.immortalers_delight.entities.ai.SkelverfishThrasherAttackGoal;
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightEntities;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Silverfish;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
@@ -89,7 +79,6 @@ public class SkelverfishThrasher extends SkelverfishBase{
     private void setUpAnimationState(){
         if (attackAnimationDuration >= 0) /*System.out.println("当前骷髅虫的ID为："+this.getId()+"，attackAnimationDuration:"+attackAnimationDuration)*/;
         if (this.attackAnimationDuration < 0){
-            /*System.out.println("当前重击虫,ID为 "+this.getId()+" 将结束攻击动画");*/
             attackAnimationState.stop();
         }
         if (this.isAggressive() && this.attackAnimationDuration <= 0){
@@ -100,11 +89,9 @@ public class SkelverfishThrasher extends SkelverfishBase{
     }
     @Override
     public boolean doHurtTarget(Entity pEntity) {
-        //boolean flag = super.doHurtTarget(pEntity);
         float f = (float)this.getAttributeValue(Attributes.ATTACK_DAMAGE);
         float f1 = (int)f > 0 ? f / 2.0F + (float)this.random.nextInt((int)f) : f;
         boolean flag = pEntity.hurt(this.damageSources().mobAttack(this), f1);
-        //if (f1 > f) flag = pEntity.hurt(this.damageSources().mobAttack(this), f1);
         if (flag) {
             double d2;
             if (pEntity instanceof LivingEntity livingentity) {

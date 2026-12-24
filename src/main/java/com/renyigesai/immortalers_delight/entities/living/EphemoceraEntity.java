@@ -184,7 +184,6 @@ public class EphemoceraEntity extends FlyingMob implements TraceableEntity {
             Vec3 phantomPos = entity.position().add(0, entity.getBbHeight() / 2, 0);
             LivingEntity target = entity.getTarget();
             if (target != null) {
-//                if (entity.getOwner() != null)
                     entity.setBeamTarget(target.blockPosition().above((int) target.getEyeHeight()));
 
                 if (entity.level() instanceof ServerLevel serverLevel) {

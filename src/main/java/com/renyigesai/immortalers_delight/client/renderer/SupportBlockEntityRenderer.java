@@ -9,19 +9,12 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.entity.ItemRenderer;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
 public class SupportBlockEntityRenderer implements BlockEntityRenderer<SupportBlockEntity> {
     public SupportBlockEntityRenderer(BlockEntityRendererProvider.Context pContext){
@@ -39,7 +32,6 @@ public class SupportBlockEntityRenderer implements BlockEntityRenderer<SupportBl
         pPoseStack.popPose();
 
         pPoseStack.pushPose();
-        //pPoseStack.translate(1,0,0);
         BlockRenderDispatcher blockRenderDispatcher = Minecraft.getInstance().getBlockRenderer();
         BlockState state = ImmortalersDelightBlocks.SUPPORT_BLOCK.get().defaultBlockState().setValue(SupportBlock.LIT, true);
         blockRenderDispatcher.renderSingleBlock(state,pPoseStack,pBuffer,pPackedLight,pPackedOverlay);
@@ -47,14 +39,4 @@ public class SupportBlockEntityRenderer implements BlockEntityRenderer<SupportBl
 
     }
 
-//    @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD,value = Dist.CLIENT)
-//    public class ClientEventHandler {
-//        @SubscribeEvent
-//        public static void onClientEvent(FMLClientSetupEvent event){
-//            event.enqueueWork(()->{
-//                BlockEntityRenderers.register(ImmortalersDelightBlocks.SUPPORT_BLOCK_ENTITY.get(),SupportBlockEntityRenderer::new);
-//            });
-//        }
-//
-//    }
 }

@@ -171,8 +171,6 @@ public class HugeSmokeParticle extends Particle {
         // 创建一个旋转矩阵，实现烟雾特效的转动效果
         float f2 = (float)this.age + pPartialTicks;
         posestack.mulPose(Axis.YP.rotationDegrees(Mth.sin(f2 * 0.015F) * 180.0F));
-//        posestack.mulPose(Axis.XP.rotationDegrees(Mth.cos(f2 * 0.01F) * 180.0F));
-//        posestack.mulPose(Axis.ZP.rotationDegrees(Mth.sin(f2 * 0.015F) * 360.0F));
 
         // 获取渲染缓冲区源
         MultiBufferSource.BufferSource multibuffersource$buffersource = Minecraft.getInstance().renderBuffers().bufferSource();
@@ -207,10 +205,6 @@ public class HugeSmokeParticle extends Particle {
             float f2 = this.quadSize * (f1 * f * 10 * this.lifetime / 64);
             return f2 > 1f ? 1 : f2;
         } else {
-//            if (f > 0.5f) {
-//                f -= 0.5f;
-//                return this.quadSize * (1.3F + f * 0.6f);
-//            } else return this.quadSize * (0.8F + f);
             return this.quadSize + 0.5f * Mth.sin((f - 0.05f) * 0.5f * (float)Math.PI);
         }
     }
@@ -227,7 +221,6 @@ public class HugeSmokeParticle extends Particle {
 
         // 根据正弦函数计算透明度（实现淡入淡出效果：0→1→0）
         float f1 = 0.05f;
-        //float f1_layer = f1;
 
         if (f < 0.5f) {
             f1 += 0.8f;

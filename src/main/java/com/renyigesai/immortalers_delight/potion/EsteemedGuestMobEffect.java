@@ -1,5 +1,6 @@
 package com.renyigesai.immortalers_delight.potion;
 
+import com.renyigesai.immortalers_delight.util.ParticleUtil;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightMobEffect;
 import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
@@ -10,7 +11,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -31,13 +31,11 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -95,8 +93,9 @@ public class EsteemedGuestMobEffect extends BaseMobEffect {
             MobEffectInstance esteemedGuest = hurtOne.getEffect(ImmortalersDelightMobEffect.ESTEEMED_GUEST.get());
             if (esteemedGuest != null && esteemedGuest.getEffect() instanceof BaseMobEffect baseMobEffect && evt.getSource().getEntity() instanceof LivingEntity attacker) {
                 int lv = baseMobEffect.getTruthUsingAmplifier(esteemedGuest.getAmplifier());
-                //lv++;
-                float workHealth = (hurtOne.getMaxHealth() * lv) / (2 * (lv + 1)) > 3 * (lv + 1) ? 3 * (lv + 1) : (hurtOne.getMaxHealth() * lv / (2 * (lv + 1)));
+                //普通模式下I级（lv=0）的触发血线会算出0导致永不触发，因此血线至少按lv=1计算
+                int healthLv = isPowerful ? lv : Math.max(lv, 1);
+                float workHealth = Math.min(hurtOne.getMaxHealth() * healthLv / (2 * (healthLv + 1)), 3 * (healthLv + 1));
                 if (isPowerful) {
                     if (hurtOne.getHealth() - evt.getAmount() < workHealth) {
                         spawnPiglinFriends(hurtOne.level(),attacker,hurtOne,lv,esteemedGuest.getAmplifier());
@@ -189,8 +188,8 @@ public class EsteemedGuestMobEffect extends BaseMobEffect {
                         mob.getBrain().setMemoryWithExpiry(MemoryModuleType.ANGRY_AT, piglin.getUUID(), 600);
                         mob.getBrain().setMemoryWithExpiry(MemoryModuleType.ATTACK_TARGET, piglin, 600);
                         if (mob instanceof Warden warden) {
-                            warden.increaseAngerAt(target, AngerLevel.ANGRY.getMinimumAnger() + 20, false);
-                            warden.setAttackTarget(target);
+                            warden.increaseAngerAt(piglin, AngerLevel.ANGRY.getMinimumAnger() + 20, false);
+                            warden.setAttackTarget(piglin);
                         }
                     }
                 }
@@ -259,24 +258,9 @@ public class EsteemedGuestMobEffect extends BaseMobEffect {
 
         private static void spawnParticle(Level level, BlockPos pPos, int type) {
             if (level instanceof ServerLevel serverLevel) {
-                Vec3 center = new Vec3(pPos.getX() + 0.5, pPos.getY() + 0.5, pPos.getZ() + 0.5);
-                double radius = 1.5;
-                for (int i = 0; i < 16; i++) {
-                    double angle = 2 * Math.PI * Math.random();
-                    double r = radius * Math.sqrt(Math.random());
-                    double x = center.x + r * Math.cos(angle);
-                    double z = center.z + r * Math.sin(angle);
-                    double y = center.y + angle * 0.5;
-                    if (type == 0) {
-                        serverLevel.sendParticles(
-                                ParticleTypes.ANGRY_VILLAGER, x, y, z, 1, 0, 0, 0, 0.025
-                        );
-                    }if (type == 1) {
-                        serverLevel.sendParticles(
-                                ParticleTypes.WITCH, x, y, z, 1, 0, 0, 0, 0.025
-                        );
-                    }
-                }
+                double halfHeight = Math.PI / 2;
+                ParticleUtil.sendCloud(serverLevel, type == 1 ? ParticleTypes.WITCH : ParticleTypes.ANGRY_VILLAGER,
+                        pPos.getX() + 0.5, pPos.getY() + 0.5 + halfHeight, pPos.getZ() + 0.5, 16, 1.5, halfHeight);
             }
         }
     }

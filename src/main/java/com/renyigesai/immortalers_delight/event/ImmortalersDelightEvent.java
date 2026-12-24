@@ -1,44 +1,41 @@
 package com.renyigesai.immortalers_delight.event;
 
-import com.google.common.base.Function;
-import com.google.common.collect.Maps;
 import com.renyigesai.immortalers_delight.Config;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
-import com.renyigesai.immortalers_delight.init.ImmortalersDelightBlocks;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightItems;
 import com.renyigesai.immortalers_delight.item.CustomTooltipItem;
+import com.renyigesai.immortalers_delight.item.food.obsidian_walnut.BakedObsidianWalnutItem;
+import com.renyigesai.immortalers_delight.item.food.obsidian_walnut.BlazingObsidianWalnutItem;
 import com.renyigesai.immortalers_delight.util.DifficultyModeUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraftforge.event.entity.living.ShieldBlockEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.furnace.FurnaceFuelBurnTimeEvent;
+import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.registries.RegistryObject;
 
 import java.util.List;
+import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.Supplier;
 
 @Mod.EventBusSubscriber
 
 public class ImmortalersDelightEvent {
+
+    //核桃倒计时只在本次运行中有效，关闭世界时清空，避免残留到下一个存档
+    @SubscribeEvent
+    public static void onServerStopped(ServerStoppedEvent event) {
+        BakedObsidianWalnutItem.itemLifeTick.clear();
+        BlazingObsidianWalnutItem.itemLifeTick.clear();
+    }
 
     @SubscribeEvent
     public static void furnaceFuelBurnTimeEvent(FurnaceFuelBurnTimeEvent event) {
@@ -67,8 +64,11 @@ public class ImmortalersDelightEvent {
         }
     }
     
+    //燃料表，首次查询时填充（此时物品已完成注册）
+    private static volatile Map<Item,Integer> fuelCache;
     private static Map<Item,Integer> getFuels(){
-        Map<Item,Integer> fuels = Maps.newLinkedHashMap();
+        if (fuelCache != null) return fuelCache;
+        Map<Item,Integer> fuels = new HashMap<>();
         fuels.put(ImmortalersDelightItems.A_BUSH_LOG.get(),1200);
         fuels.put(ImmortalersDelightItems.STRIPPED_A_BUSH_LOG.get(),1200);
         fuels.put(ImmortalersDelightItems.A_BUSH_WOOD.get(),1200);
@@ -77,6 +77,7 @@ public class ImmortalersDelightEvent {
         fuels.put(ImmortalersDelightItems.A_BUSH_CABINET.get(),1200);
         fuels.put(ImmortalersDelightItems.MOON_OIL.get(),1600);
         fuels.put(ImmortalersDelightItems.ANCIENT_FIBER.get(),100);
+        fuelCache = fuels;
         return fuels;
     }
 

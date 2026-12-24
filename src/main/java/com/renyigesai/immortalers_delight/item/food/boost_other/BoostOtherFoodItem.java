@@ -1,6 +1,5 @@
 package com.renyigesai.immortalers_delight.item.food.boost_other;
 
-import com.renyigesai.immortalers_delight.item.EnchantAbleFoodItem;
 import com.renyigesai.immortalers_delight.item.PowerfulAbleFoodItem;
 import com.renyigesai.immortalers_delight.potion.PrehistoricPowersMobEffect;
 import net.minecraft.nbt.CompoundTag;

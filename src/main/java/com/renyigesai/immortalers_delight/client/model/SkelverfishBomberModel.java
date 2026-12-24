@@ -3,7 +3,6 @@ package com.renyigesai.immortalers_delight.client.model;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.renyigesai.immortalers_delight.entities.living.SkelverfishBomber;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;

@@ -13,8 +13,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -45,18 +43,14 @@ public class ClimbingRopeItem extends Item {
 
             if (player.horizontalCollision) {
                 BlockPos pos = player.blockPosition().relative(player.getDirection(),1);
-//            if (player.tickCount % 5 == 0) {
                 if (level.getBlockState(pos).is(BlockTags.LOGS)
                         || level.getBlockState(pos).is(BlockTags.BAMBOO_BLOCKS)
                         || level.getBlockState(pos).is(Blocks.BAMBOO)
                         ||level.getBlockState(pos).is(ImmortalersDelightBlocks.TRAVASTRUGGLER_LOG.get())) {
-//                    playerCanClimb.put(player.getUUID())
                     Vec3 initialVec = player.getDeltaMovement();
                     Vec3 climbVec = new Vec3(initialVec.x, 0.2D, initialVec.z);
                     player.setDeltaMovement(climbVec.scale(0.96D));
                 }
-//                level.getEntity()
-//            }
                 return;
             }
         }

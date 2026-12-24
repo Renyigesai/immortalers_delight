@@ -1,6 +1,5 @@
 package com.renyigesai.immortalers_delight.entities.living;
 
-import net.minecraft.client.model.SilverfishModel;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
@@ -10,7 +9,6 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.animal.WaterAnimal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Silverfish;
 import net.minecraft.world.entity.player.Player;
@@ -37,17 +35,6 @@ public class SkelverfishAmbusher extends SkelverfishBase{
                 .add(Attributes.ATTACK_DAMAGE, 2.0D);
     }
 
-//    public boolean doHurtTarget(Entity pEntity) {
-//        if (!super.doHurtTarget(pEntity)) {
-//            return false;
-//        } else {
-//            if (pEntity instanceof LivingEntity livingEntity) {
-//                livingEntity.setHealth((LivingEntity))
-//            }
-//
-//            return true;
-//        }
-//    }
     @Override
     public void tick() {
         super.tick();

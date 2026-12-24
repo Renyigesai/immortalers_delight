@@ -1,6 +1,5 @@
 package com.renyigesai.immortalers_delight.client.renderer;
 
-
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.Util;
@@ -19,15 +18,6 @@ public class ModRenderTypes extends RenderStateShard {
     private ModRenderTypes(String name, Runnable setup, Runnable clear) {
         super(name, setup, clear);
     }
-//    private static final Function<ResourceLocation, RenderType> EYES = Util.memoize((p_286170_) -> {
-//        RenderStateShard.TextureStateShard renderstateshard$texturestateshard = new RenderStateShard.TextureStateShard(p_286170_, false, false);
-//        return create("eyes", DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 256, false, true, RenderType.CompositeState.builder()
-//                .setShaderState(RENDERTYPE_EYES_SHADER)
-//                .setTextureState(renderstateshard$texturestateshard)
-//                .setTransparencyState(ADDITIVE_TRANSPARENCY)
-//                .setWriteMaskState(COLOR_WRITE)
-//                .createCompositeState(false));
-//    });
     /**
      * 自定义暗色发光/能量体通道：
      * 1. 采用 TRANSLUCENT_TRANSPARENCY（常规 Alpha 混合），完整保留深色、暗部灰度和半透明过渡；

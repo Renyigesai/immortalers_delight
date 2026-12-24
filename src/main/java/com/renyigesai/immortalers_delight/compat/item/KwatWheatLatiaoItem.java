@@ -2,11 +2,9 @@ package com.renyigesai.immortalers_delight.compat.item;
 
 import com.doggystudio.chirencqr.ltc.server.item.UpgradableLatiaoItem;
 import com.doggystudio.chirencqr.ltc.server.misc.EnumLatiaoGrade;
-import com.mojang.datafixers.util.Pair;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightMobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;

@@ -3,21 +3,14 @@ package com.renyigesai.immortalers_delight.item;
 import com.renyigesai.immortalers_delight.ImmortalersDelightMod;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightMobEffect;
 import com.renyigesai.immortalers_delight.init.ImmortalersDelightTags;
-import com.renyigesai.immortalers_delight.potion.CulturalLegacyMobEffect;
-import com.renyigesai.immortalers_delight.potion.VulnerableMobEffect;
 import com.renyigesai.immortalers_delight.potion.immortaleffects.StunEffect;
-import com.renyigesai.immortalers_delight.util.task.TimekeepingTask;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DiggerItem;
@@ -25,24 +18,15 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-import javax.annotation.Nonnull;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
-
 
 public class ImmortalersHammerItem extends DiggerItem {
 
@@ -88,7 +72,6 @@ public class ImmortalersHammerItem extends DiggerItem {
     @Override
     public boolean mineBlock(ItemStack pStack, Level pLevel, BlockState pState, BlockPos pPos, LivingEntity pEntityLiving) {
         if (!pLevel.isClientSide && pState.getBlock() == Blocks.MELON) {
-            //System.out.println("Melon");
         }
 
         return super.mineBlock(pStack, pLevel, pState, pPos, pEntityLiving);
@@ -154,14 +137,10 @@ public class ImmortalersHammerItem extends DiggerItem {
             if (!hurtOne.level().isClientSide() && event.getSource().getEntity() instanceof LivingEntity attacker) {
                 if (attacker.getMainHandItem().getItem() instanceof ImmortalersHammerItem hammer) {
                     //易伤
-//                    VulnerableMobEffect.addEffectWithFrequencyLimit(
-//                            hurtOne,
                             hurtOne.addEffect(new MobEffectInstance(ImmortalersDelightMobEffect.VULNERABLE.get(), GIDDINESS_TIME[hammer.getTier().getLevel()] + 50, 1));
-//                            (byte) 1
-//                    );
 
                     //非玩家攻击眩晕
-                    if (StunEffect.getEntityMap().get(hurtOne.getUUID()) != null || attacker instanceof Player) return;
+                    if (StunEffect.hasEffect(hurtOne) || attacker instanceof Player) return;
                     float f = (float) GIDDINESS_TIME[hammer.getTier().getLevel()] / 50;
                     if (attacker.getRandom().nextFloat() < f) {
                         StunEffect.applyImmortalEffect(hurtOne, GIDDINESS_TIME[hammer.getTier().getLevel()], 0);
